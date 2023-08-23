@@ -181,7 +181,7 @@ def PlotOneBrake(sequence, fileID, segID):
     ax2.grid(False)
     ax2.set_ylabel('Motor/Resv-1 Current (A)', color=color)  # we already handled the x-label with ax1
     ax2.tick_params(axis='y', labelcolor=color)
-    ax2.set_ylim([0,60])
+    ax2.set_ylim([0, 10])
 
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
