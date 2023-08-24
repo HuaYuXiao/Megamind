@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-from tsmoothie.smoother import *
 import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.dates as mdates
@@ -100,32 +99,27 @@ def seg_car(df):
     return CarSeg_list
 
 
-def PlotOneBrake(sequence, fileID, segID):
-    fig_L = 12
-    fig_W = 5
-    fontsize = 1.5 
-    linewidth = 2
-
-    sns.set(rc={'figure.figsize': (fig_L, fig_W)})
-    sns.set(font_scale=fontsize)
+def plt_fig(sequence, fileID, segID):
+    sns.set(rc={'figure.figsize': (12, 5)})
+    sns.set(font_scale=1.5)
     fig, ax1 = plt.subplots()
     color = 'tab:blue'
 
     lns1 = ax1.plot(sequence['Door'], 
                     linestyle='-',
-                    linewidth=linewidth, 
+                    linewidth=2, 
                     color='#1F77B4', 
                     label='Door')
     
     lns2 = ax1.plot(sequence['Brake'], 
                     linestyle='-',
-                    linewidth=linewidth, 
+                    linewidth=2, 
                     color='#2C9F2C', 
                     label='Brake')
     
     lns3 = ax1.plot(sequence['Safety'], 
                     linestyle='-',
-                    linewidth=linewidth, 
+                    linewidth=2, 
                     color='#9467BD', 
                     label='Safety')
 
@@ -139,20 +133,14 @@ def PlotOneBrake(sequence, fileID, segID):
 
     lns4 = ax2.plot(sequence['Motor'], 
                     linestyle='-',
-                    linewidth=linewidth, 
+                    linewidth=2, 
                     color=color, 
                     label='Motor')
     
-    lns5 = ax2.plot(sequence['Resv-1'], 
-                linestyle='-',
-                linewidth=linewidth, 
-                color='#bbe81a', 
-                label='Resv-1')
-    
     ax2.grid(False)
-    ax2.set_ylabel('Motor/Resv-1 Current (A)', color=color)  # we already handled the x-label with ax1
+    ax2.set_ylabel('Motor Current (A)', color=color)  # we already handled the x-label with ax1
     ax2.tick_params(axis='y', labelcolor=color)
-    ax2.set_ylim([0, 10])
+    ax2.set_ylim([0, 50])
 
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
@@ -161,12 +149,11 @@ def PlotOneBrake(sequence, fileID, segID):
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
     # set all labels in one legend
-    lns = lns1 + lns2+lns3+lns4+lns5
+    lns = lns1 + lns2+lns3+lns4
     labs = [l.get_label() for l in lns]
 
     ax1.legend(lns, labs, ncol=4, loc='upper center')
 
-    plt.title('Current Signals:' + str(sequence.index[0]) +'---' + str(sequence.index[-1]))
+    plt.title(str(sequence.index[0]) +'->' + str(sequence.index[-1]))
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
-    ax1.set_xlabel(fileID + '-' + '#' + str(segID) + ' [Duration:' + str(duration) + 's]')
-
+    ax1.set_xlabel(fileID+ '#' + str(segID) + ' duration:' + str(duration) + 's')

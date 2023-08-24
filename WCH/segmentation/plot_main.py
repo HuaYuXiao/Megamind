@@ -32,7 +32,7 @@ def process(floor, month):
         seq['Time'] = pd.to_datetime(seq['Time'])
         seq=seq.set_index('Time')
 
-        PlotOneBrake(seq, f'WCH_{floor}_{month}', i)
+        plt_fig(seq, f'WCH_{floor}_{month}', i)
 
         plt.savefig('WCH_'+floor+'_'+month+'_#'+str(i)+'.png', bbox_inches='tight')
         plt.close('all')
