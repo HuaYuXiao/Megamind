@@ -4,6 +4,7 @@ import pickle
 import warnings
 import os
 from tqdm import tqdm
+import matplotlib as mpl
 
 
 from function_WCH import *
@@ -30,12 +31,15 @@ def process(floor, month):
     for file_name in tqdm(glob.glob('*.csv')):            
         df = pd.read_csv(file_name, engine='python', index_col=False)
 
-        CarSeg_list, DoorSeg_list = Data_offlinesegment(df)
+        df = preprocess(df)
 
-        CarSeg_list1 += CarSeg_list
+        DoorSeg_list = seg_door(df, floor)
         DoorSeg_list1 += DoorSeg_list
 
-    print(f'len(CarSeg_list1): {len(CarSeg_list1)}, len(DoorSeg_list1): {len(DoorSeg_list1)}')
+        CarSeg_list = seg_car(df)
+        CarSeg_list1 += CarSeg_list
+        
+    print(f'len(Car): {len(CarSeg_list1)}, len(Door): {len(DoorSeg_list1)}')
 
     os.chdir(output_directory)
     # Save the list
@@ -47,6 +51,7 @@ def process(floor, month):
 
 if __name__ == '__main__':
     warnings.filterwarnings('ignore')
+    mpl.rcParams['agg.path.chunksize'] = 10000
 
     # 楼层和月份的列表
     floors = ['L1', 'L2', 'L9']

@@ -4,28 +4,9 @@ from tsmoothie.smoother import *
 import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.dates as mdates
-import matplotlib as mpl
 
 
-mpl.rcParams['agg.path.chunksize'] = 10000
-
-list_raw=['Motor',
-          'Brake',
-          'Safety',
-          'Door',
-          'Resv-1',
-          'Resv-2',
-          'Resv-3',
-          'FFT-Motor Freq',
-          'FFT-Motor Mag',
-          'FFT-Resv1 Freq',
-          'FFT-Resv1 Mag',
-          'FFT-Resv2 Freq',
-          'FFT-Resv2 Mag',
-          'Distance']
-
-
-def Data_offlinesegment(df):
+def preprocess(df):
     df = df.iloc[3600*20*0:3600*20*24]
     df['Time'] = pd.to_datetime(df['Time'],
                                      errors='coerce', 
@@ -37,11 +18,10 @@ def Data_offlinesegment(df):
     df['Brake'] = df['Brake'].interpolate()
     df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
     df['Door'] = df['Door'].interpolate()
-    df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
     
     # convert object to float
-    for i in list_raw:
-        df[i]=df[i].astype('float')
+    for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
+        df[i] = df[i].astype('float')
     
     # remove the outliers
     df.loc[df['Distance'] >= 100,'Distance'] = np.nan
@@ -50,48 +30,30 @@ def Data_offlinesegment(df):
     # calculate the abs velocity
     df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
     
-    df.loc[df['Motor'] < 0.15,'Motor'] = 0
-    df.loc[df['Brake'] < 0.15,'Brake'] = 0
-    df.loc[df['Door'] < 0.025,'Door'] = 0
-    df.loc[df['Safety'] < 0,'Safety'] = 0
-
-    # df.loc[df['Resv-1'] < 0.1,'Resv-1'] = 0
-
-    df.loc[df['Resv-2'] < 0.1,'Resv-2'] = 0
-    df.loc[df['Resv-3'] < 0,'Resv-3'] = 0
-    df.loc[df['Distance'] < 0,'Distance'] = 0
-    df.loc[df['Velocity'] < 0,'Velocity'] = 0
+    # df.loc[df['Motor'] < 0.15,'Motor'] = 0
+    # df.loc[df['Brake'] < 0.15,'Brake'] = 0
+    # df.loc[df['Door'] < 0.025,'Door'] = 0
+    # df.loc[df['Safety'] < 0,'Safety'] = 0
+    # df.loc[df['Distance'] < 0,'Distance'] = 0
+    # df.loc[df['Velocity'] < 0,'Velocity'] = 0
        
-    CarSeg_list = []
+    return df
+
+
+def seg_door(df, floor):
     DoorSeg_list = []
     
-    # -1 indicates brake close and 1 indicates brake open
-    df['carseg_flag'] = np.sign(df['Brake']-0.3)
-    df['doorseg_flag'] = np.sign(df['Door']-0.01)
+    if floor == 'L1' or floor == 'L2':
+        df['doorseg_flag'] = np.sign(df['Door']-0.01)
+    elif floor == 'L9':
+        df['doorseg_flag'] = np.sign(0.2-df['Safety'])
 
-    carseg_group = df[df['carseg_flag'] == 1].groupby((df['carseg_flag'] != 1).cumsum())
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
     
-    for _, v in carseg_group:
-        # Car motion cycle list
-        CarSeg_list.append(v)  
-
     for _, v in doorseg_group:
         # Door motion cycle list
         DoorSeg_list.append(v)  
-
-    # 删除第一个不完整的car cycle
-    if len(CarSeg_list)>0:
-        if CarSeg_list[0].iloc[0]['Brake']>0.5:    
-            del (CarSeg_list[0])
-            
-    # 删除最后一个不完整的car cycle     
-    if len(CarSeg_list)>0:            
-        if CarSeg_list[-1].iloc[-1]['Brake']>0.5:    
-            del (CarSeg_list[-1])
          
-    # 删除car segment中小于3s的cycle        
-    CarSeg_list = list(filter(lambda x: len(x)>60, CarSeg_list))
     # 删除door segment中为空的cycle        
     DoorSeg_list = list(filter(lambda x: len(x)>0, DoorSeg_list))
     # 删除door segment中首尾segment     
@@ -107,7 +69,35 @@ def Data_offlinesegment(df):
     
     DoorSeg_list = list(filter(lambda x: len(x)>100, DoorSeg_list))
          
-    return CarSeg_list, DoorSeg_list
+    return DoorSeg_list
+
+
+def seg_car(df):
+    CarSeg_list = []
+    
+    # -1 indicates brake close and 1 indicates brake open
+    df['carseg_flag'] = np.sign(df['Brake']-0.3)
+
+    carseg_group = df[df['carseg_flag'] == 1].groupby((df['carseg_flag'] != 1).cumsum())
+    
+    for _, v in carseg_group:
+        # Car motion cycle list
+        CarSeg_list.append(v)  
+
+    # 删除第一个不完整的car cycle
+    if len(CarSeg_list)>0:
+        if CarSeg_list[0].iloc[0]['Brake']>0.5:    
+            del (CarSeg_list[0])
+            
+    # 删除最后一个不完整的car cycle     
+    if len(CarSeg_list)>0:            
+        if CarSeg_list[-1].iloc[-1]['Brake']>0.5:    
+            del (CarSeg_list[-1])
+         
+    # 删除car segment中小于3s的cycle        
+    CarSeg_list = list(filter(lambda x: len(x)>60, CarSeg_list))
+         
+    return CarSeg_list
 
 
 def PlotOneBrake(sequence, fileID, segID):

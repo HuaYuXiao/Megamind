@@ -19,7 +19,7 @@ def process(floor, month):
         os.makedirs(fig_path)
     # 检查文件夹是否非空
     elif os.listdir(fig_path):  
-        print('\033[33m'+fig_path+' is not empty\033[0m')
+        print(fig_path+' is not empty')
         # return
     
     os.chdir(pickle_path)
