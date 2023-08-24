@@ -20,7 +20,7 @@ def process(floor, month):
     # 检查文件夹是否非空
     elif os.listdir(fig_path):  
         print('\033[33m'+fig_path+' is not empty\033[0m')
-        return
+        # return
     
     os.chdir(pickle_path)
     with open(f'WCH_{floor}_Door_{month}', 'rb') as f:
@@ -32,7 +32,7 @@ def process(floor, month):
         seq['Time'] = pd.to_datetime(seq['Time'])
         seq=seq.set_index('Time')
 
-        PlotOneBrake(seq, 'WCH_{floor}_{month}', i)
+        PlotOneBrake(seq, f'WCH_{floor}_{month}', i)
 
         plt.savefig('WCH_'+floor+'_'+month+'_#'+str(i)+'.png', bbox_inches='tight')
         plt.close('all')

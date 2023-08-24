@@ -4,10 +4,8 @@ import pickle
 import warnings
 import os
 from tqdm import tqdm
-from multiprocessing import Pool
 
 
-from paras_lift import *
 from function_WCH import *
 
 
@@ -21,19 +19,8 @@ def process(floor, month):
         os.makedirs(output_directory)
     # 检查文件夹是否非空
     elif os.listdir(output_directory):  
-        print(f"{output_directory} is not empty, skip")
-        return
-
-    # Segment df
-    if floor == 'L1':
-        paras = paras_WCHEWL1
-    if floor == 'L2':
-        paras = paras_WCHEWL2
-    elif floor == 'L9':
-        paras = paras_WCHWWL9
-    else:
-        print(f"Unknown floor: {floor}")
-        return
+        print(f"{output_directory} is not empty")
+        # return
 
     CarSeg_list1 = []
     DoorSeg_list1 = []
@@ -64,11 +51,6 @@ if __name__ == '__main__':
     # 楼层和月份的列表
     floors = ['L1', 'L2', 'L9']
     months = ['202301', '202302', '202303', '202304', '202305', '202306']
-
-    # # 创建一个进程池，根据CPU核心数来设置进程数
-    # with Pool(processes=os.cpu_count()) as pool:
-    #     # 并行运行不同的楼层和月份组合
-    #     pool.starmap(process, [(floor, month) for floor in floors for month in months])
 
     for floor in floors:
         for month in months:

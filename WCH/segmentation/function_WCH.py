@@ -67,16 +67,16 @@ def Data_offlinesegment(df):
     
     # -1 indicates brake close and 1 indicates brake open
     df['carseg_flag'] = np.sign(df['Brake']-0.3)
-    df['doorseg_flag'] = np.sign(0.3 - df['Brake']) 
+    df['doorseg_flag'] = np.sign(df['Door']-0.01)
 
     carseg_group = df[df['carseg_flag'] == 1].groupby((df['carseg_flag'] != 1).cumsum())
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
     
-    for k, v in carseg_group:
+    for _, v in carseg_group:
         # Car motion cycle list
         CarSeg_list.append(v)  
 
-    for k, v in doorseg_group:
+    for _, v in doorseg_group:
         # Door motion cycle list
         DoorSeg_list.append(v)  
 
@@ -140,7 +140,7 @@ def PlotOneBrake(sequence, fileID, segID):
                     label='Safety')
 
     ax1.tick_params(axis='y', labelcolor=color)
-    ax1.set_ylim([0,1.6])
+    ax1.set_ylim([0, 0.4])
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color)
 
     # instantiate a second axes that shares the same x-axis
@@ -162,7 +162,7 @@ def PlotOneBrake(sequence, fileID, segID):
     ax2.grid(False)
     ax2.set_ylabel('Motor/Resv-1 Current (A)', color=color)  # we already handled the x-label with ax1
     ax2.tick_params(axis='y', labelcolor=color)
-    ax2.set_ylim([0,60])
+    ax2.set_ylim([0, 10])
 
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
