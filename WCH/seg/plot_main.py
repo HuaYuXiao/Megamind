@@ -32,7 +32,7 @@ def process(floor, month):
         seq['Time'] = pd.to_datetime(seq['Time'])
         seq=seq.set_index('Time')
 
-        plt_fig(seq, f'WCH_{floor}_{month}', i)
+        plt_fig(seq, f'WCH {floor} {month}', i)
 
         plt.savefig('WCH_'+floor+'_'+month+'_#'+str(i)+'.png', bbox_inches='tight')
         plt.close('all')
@@ -44,7 +44,7 @@ if __name__ == '__main__':
     # 楼层和月份的列表
     floors = ['L1', 'L2', 'L9']
     months = ['202301', '202302', '202303', '202304', '202305', '202306']
-
+    
     for floor in floors:
         for month in months:
             try:
@@ -55,6 +55,3 @@ if __name__ == '__main__':
                 print("\033[31mTypeError: a bytes-like object is required, not '_io.BufferedReader'\033[0m")
             except ModuleNotFoundError:
                 print("\033[31mModuleNotFoundError: No module named 'pandas.core.indexes.numeric'\033[0m")
-            # except _pickle.UnpicklingError:
-            #     print('\033[31m_pickle.UnpicklingError: invalid load key, '\x00'.\033[0m')
-            #     continue

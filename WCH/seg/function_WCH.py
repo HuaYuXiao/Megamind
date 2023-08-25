@@ -6,7 +6,8 @@ import matplotlib.dates as mdates
 
 
 def preprocess(df):
-    df = df.iloc[3600*20*0:3600*20*24]
+    df = df['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']
+
     df['Time'] = pd.to_datetime(df['Time'],
                                      errors='coerce', 
                                      format='%Y-%m-%d %H:%M:%S:%f')
@@ -21,20 +22,9 @@ def preprocess(df):
     # convert object to float
     for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
         df[i] = df[i].astype('float')
-    
-    # remove the outliers
-    df.loc[df['Distance'] >= 100,'Distance'] = np.nan
-    df.loc[df['Distance'] == 0,'Distance'] = np.nan
 
     # calculate the abs velocity
     df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
-    
-    # df.loc[df['Motor'] < 0.15,'Motor'] = 0
-    # df.loc[df['Brake'] < 0.15,'Brake'] = 0
-    # df.loc[df['Door'] < 0.025,'Door'] = 0
-    # df.loc[df['Safety'] < 0,'Safety'] = 0
-    # df.loc[df['Distance'] < 0,'Distance'] = 0
-    # df.loc[df['Velocity'] < 0,'Velocity'] = 0
        
     return df
 
@@ -42,8 +32,10 @@ def preprocess(df):
 def seg_door(df, floor):
     DoorSeg_list = []
     
-    if floor == 'L1' or floor == 'L2':
+    if floor == 'L1':
         df['doorseg_flag'] = np.sign(df['Door']-0.01)
+    elif floor == 'L2':
+        df['doorseg_flag'] = (np.sign(df['Door']-0.01)+np.sign(0.1-df['Brake']))/2
     elif floor == 'L9':
         df['doorseg_flag'] = np.sign(0.2-df['Safety'])
 
@@ -154,6 +146,6 @@ def plt_fig(sequence, fileID, segID):
 
     ax1.legend(lns, labs, ncol=4, loc='upper center')
 
-    plt.title(str(sequence.index[0]) +'->' + str(sequence.index[-1]))
+    plt.title(str(sequence.index[0]) +' -> ' + str(sequence.index[-1]))
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
-    ax1.set_xlabel(fileID+ '#' + str(segID) + ' duration:' + str(duration) + 's')
+    ax1.set_xlabel(fileID+ ' #' + str(segID) + ' duration:' + str(duration) + 's')
