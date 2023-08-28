@@ -100,12 +100,12 @@ def draw_KDE(y_data, month, KDE_path):
     plt.xlabel('score')
     plt.ylabel('Probability Density')
     plt.title('Probability Density Plot of '+month)
-    plt.text(10, 1.4, f'   mean   = {str(mean)}')
-    plt.text(10, 1.3, f'percent5  = {str(percent5)}')
-    plt.text(10, 1.2, f'percent25 = {str(percent25)}')
-    plt.text(10, 1.1, f'  median  = {str(median)}')
-    plt.text(10, 1,   f'percent75 = {str(percent75)}')
-    plt.text(10, 0.9, f'percent95 = {str(percent95)}')
+    plt.text(7, 1.4, f'   mean   = {str(mean)}')
+    plt.text(7, 1.3, f'percent5  = {str(percent5)}')
+    plt.text(7, 1.2, f'percent25 = {str(percent25)}')
+    plt.text(7, 1.1, f'  median  = {str(median)}')
+    plt.text(7, 1,   f'percent75 = {str(percent75)}')
+    plt.text(7, 0.9, f'percent95 = {str(percent95)}')
 
     os.chdir(KDE_path)
     plt.savefig(f'KDE_{month}.png')
@@ -119,6 +119,7 @@ def process(month, scatter_path, KDE_path):
     draw_KDE(whole_score, month, KDE_path)
 
     return whole_score
+
 
 if __name__ == '__main__':
     warnings.filterwarnings('ignore')

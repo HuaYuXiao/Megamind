@@ -6,21 +6,6 @@ from tqdm import trange
 import platform
 
 
-def check_platform():
-    # Get the name of the current operating system
-    os_name = platform.system()
-
-    # Check the operating system
-    if os_name == "Windows":
-        return 0
-    elif os_name == "Linux":
-        return 1
-    elif os_name == "Darwin":
-        return 2
-    else:
-        print("Unknown operating system:", os_name)
-
-
 def get_abbomal(file_name):
     abnormal_list = []
 
@@ -175,12 +160,12 @@ if __name__ == '__main__':
     window_size = 120
     input_size = 400
 
-    if check_platform() == 0:
+    if platform.system() == 'Windows':
         pickle_path = r'E:\QMH\L3\pro_door\pickle'
         fig_path = r'E:\QMH\L3\pro_door\figure_watch'
         normal_path = r'E:\QMH\L3\pro_door\data\normal'
         index_path = r'E:\QMH\L3\pro_door\data\index'
-    elif check_platform() == 2: 
+    elif platform.system() == 'Darwin': 
         pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/pickle'
         fig_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/figure_test'
         normal_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/data/normal'
