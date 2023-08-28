@@ -22,8 +22,8 @@ if __name__ == '__main__':
     # Define the loss functions
     criterion = nn.MSELoss().cuda()
 
-    normal_path = r'E:\QMH\L3\pro_door_new\data\normal'
-    model_path = r'E:\QMH\L3\pro_door_new\model\v11'
+    normal_path = r'E:\QMH\L3\pro_door\data\normal'
+    model_path = r'E:\QMH\L3\pro_door\model\v12'
 
     # Set the current working directory
     os.chdir(normal_path)
@@ -74,9 +74,9 @@ if __name__ == '__main__':
 
     # Set the current working directory
     os.chdir(model_path)
-    with open('model_QMH_L3_door_v11.pt', 'wb') as f:
+    with open('model_QMH_L3_door_v12.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('loss_QMH_L3_door_v11.png')
+    plt.savefig('loss_QMH_L3_door_v12.png')

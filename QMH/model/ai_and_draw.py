@@ -54,9 +54,6 @@ def find_df(csv_path, first_data, last_data):
                 
     
 def draw_extend(df, month, segID, each_score=0, each_cnt=0):
-    fig_L =25
-    fig_W = 15
-    fontsize = 1.5
     linewidth = 2
     color_left = 'tab:blue'
     color_right = 'tab:red'
@@ -67,8 +64,8 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
 
     duration = (df['Time'].iloc[-1] - df['Time'].iloc[0]).total_seconds()
 
-    sns.set(rc={'figure.figsize': (fig_L, fig_W)})
-    sns.set(font_scale=fontsize)
+    sns.set(rc={'figure.figsize': (25, 15)})
+    sns.set(font_scale=1.5)
     fig, (ax1, ax3) = plt.subplots(2,1, sharex=True)
 
     lns1 = ax1.plot(df['Door'], linestyle='-', linewidth=linewidth, color='#1F77B4', label='Door')
@@ -157,7 +154,7 @@ if __name__ == '__main__':
     warnings.filterwarnings('ignore')
 
     month = '202209'
-    draw_flag = True
+    draw_flag = False
     abnormal_threshold = 5
 
     batch_size = 1024

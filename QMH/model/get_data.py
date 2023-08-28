@@ -176,10 +176,10 @@ if __name__ == '__main__':
     input_size = 400
 
     if check_platform() == 0:
-        pickle_path = r'E:\QMH\L3\pro_door_new\pickle'
-        fig_path = r'E:\QMH\L3\pro_door_new\figure_watch'
-        normal_path = r'E:\QMH\L3\pro_door_new\data\normal'
-        index_path = r'E:\QMH\L3\pro_door_new\data\index'
+        pickle_path = r'E:\QMH\L3\pro_door\pickle'
+        fig_path = r'E:\QMH\L3\pro_door\figure_watch'
+        normal_path = r'E:\QMH\L3\pro_door\data\normal'
+        index_path = r'E:\QMH\L3\pro_door\data\index'
     elif check_platform() == 2: 
         pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/pickle'
         fig_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/figure_test'

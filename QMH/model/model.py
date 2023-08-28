@@ -2,12 +2,6 @@ import torch
 import torch.nn as nn
 
 
-# input_size = 400
-# lstm_size = 200    
-# fc_size = 100  
-# batch_size = 2048
-
-
 class ai_model(nn.Module):
     def __init__(self, input_size, lstm_size, fc_size, batch_size):
         super(ai_model, self).__init__()
