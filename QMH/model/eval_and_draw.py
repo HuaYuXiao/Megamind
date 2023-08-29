@@ -184,6 +184,7 @@ if __name__ == '__main__':
     test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
 
     whole_score = []
+    
     k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()

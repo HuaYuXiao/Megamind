@@ -1,10 +1,7 @@
 import os
-import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
-import seaborn as sns
 import warnings
-from tqdm import trange
 import torch
 import torch.nn as nn
 from torch.utils import data
@@ -30,7 +27,9 @@ def get_abbomal(month):
     return abnormal_list
 
 
-def get_score(normal):
+def get_score(normal, index):
+    index = index.values.tolist()
+    
     os.chdir(r'E:\QMH\L3\pro_Door\model\v12')
     ai_model = torch.load('model_QMH_L3_door_v12.pt')
     ai_model = ai_model.cuda()
@@ -39,7 +38,7 @@ def get_score(normal):
     test_data = torch.FloatTensor(np.array(normal))
     test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
 
-    abnormal_index = []
+    whole_score = []
 
     k = 0
     for each_data in tqdm(test_iter):
@@ -53,12 +52,44 @@ def get_score(normal):
             s = float(s)
             s = round(s, 3)
 
-            if s > abnormal_threshold:
-                abnormal_index.append(k)
+            whole_score.append(s)
 
-    print(abnormal_index)
+    abnormal_index = []
 
-    return abnormal_index
+    cnt = 0
+    for each_score in whole_score:
+        if each_score > abnormal_threshold:
+            abnormal_index.append(index[cnt])
+        cnt += 1
+
+    abnormal_index = [item for sublist in abnormal_index for item in sublist]
+
+    # 使用 set 来去除重复的值，并将其转换回列表
+    abnormal_evaluate = list(set(abnormal_index))
+
+    print(abnormal_evaluate)
+
+    return abnormal_evaluate
+
+
+def compare(abnormal_actual, abnormal_evaluate):
+    # 将列表转换为集合
+    set_actual = set(abnormal_actual)
+    set_evaluate = set(abnormal_evaluate)
+
+    # 正确
+    common_elements = set_actual.intersection(set_evaluate)
+    AF_PF = len(common_elements)
+
+    # 错判
+    unique_to_actual = set_actual.difference(set_evaluate)
+    AF_PT = len(unique_to_actual)
+
+    # 误判
+    unique_to_evaluate = set_actual.difference(set_actual)
+    AT_PF = len(unique_to_evaluate)
+
+    return AF_PF, AF_PT, AT_PF
 
 
 if __name__ == '__main__':
@@ -74,13 +105,17 @@ if __name__ == '__main__':
     for each_month in month:
         print('processing: ', each_month)
 
-        abnormal_list = get_abbomal(each_month)
+        abnormal_actual = get_abbomal(each_month)
 
         os.chdir(r'E:\QMH\L3\pro_Door\data\normal')
         normal_name = f'normal_QMH_L3_Door_{each_month}.csv'
         normal = pd.read_csv(normal_name)
 
-        eval_abnomal = get_score(normal)
-    
+        os.chdir(r'E:\QMH\L3\pro_Door\data\index')
+        index_name = f'index_QMH_L3_Door_{each_month}.csv'
+        index = pd.read_csv(index_name)
 
+        abnomal_evaluate = get_score(normal, index)
+    
+        AF_PF, AF_PT, AT_PF = compare(abnormal_actual, abnomal_evaluate)
 
