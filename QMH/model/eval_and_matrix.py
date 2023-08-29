@@ -5,7 +5,6 @@ import warnings
 import torch
 import torch.nn as nn
 from torch.utils import data
-from tqdm import tqdm
 
 
 def get_abbomal(month):
@@ -57,7 +56,7 @@ def get_score(normal, index):
     whole_score = []
 
     k = 0
-    for each_data in tqdm(test_iter):
+    for each_data in test_iter:
         each_data = each_data.cuda()
         y_pred = ai_model(each_data)
         y_pred = y_pred.squeeze()
@@ -83,7 +82,7 @@ def get_score(normal, index):
     # 使用 set 来去除重复的值，并将其转换回列表
     abnormal_evaluate = list(set(abnormal_index))
 
-    print(abnormal_evaluate)
+    # print(abnormal_evaluate)
 
     return abnormal_evaluate
 
@@ -107,11 +106,26 @@ def compare(abnormal_actual, abnormal_evaluate, row_count):
 
     matrix = [[AF_PF, AT_PF], [AF_PT, row_count-AF_PF-AT_PF-AF_PT]]
 
-    print(matrix)
+    # print(matrix)
 
     matrix = np.array(matrix)
 
     return matrix
+
+
+def print_matrix(matrix):
+    print(matrix)
+
+    precesie = matrix[0, 0]/(matrix[0, 0]+matrix[0, 1])
+    precesie = round(precesie, 3)
+
+    recall = matrix[0, 0]/(matrix[0, 0]+matrix[1, 0])
+    recall = round(recall, 3)
+
+    F1 = 2/(1/precesie+1/recall)
+    F1 = round(F1, 3)
+
+    print(precesie, recall, F1)
 
 
 if __name__ == '__main__':
@@ -121,35 +135,44 @@ if __name__ == '__main__':
 
     month = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 
-    abnormal_threshold = 5
+    threshold_list = [4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.75, 6]
 
-    batch_size = 1024
-    criterion = nn.MSELoss(reduction='sum').cuda()
+    for abnormal_threshold in threshold_list:
+        print('abnormal_threshold =', abnormal_threshold)
 
-    matrix_pt1 = np.zeros((2, 2))
-    matrix_all = np.zeros((2, 2))
+        batch_size = 1024
+        criterion = nn.MSELoss(reduction='sum').cuda()
 
-    for each_month in month:
-        print('processing: ', each_month)
+        matrix_pt1 = np.zeros((2, 2))
+        matrix_all = np.zeros((2, 2))
 
-        abnormal_pt1, abnormal_all, row_count = get_abbomal(each_month)
+        for each_month in month:
+            abnormal_pt1, abnormal_all, row_count = get_abbomal(each_month)
 
-        os.chdir(r'E:\QMH\L3\pro_Door\data\normal')
-        normal_name = f'normal_QMH_L3_Door_{each_month}.csv'
-        normal = pd.read_csv(normal_name)
+            os.chdir(r'E:\QMH\L3\pro_Door\data\normal')
+            normal_name = f'normal_QMH_L3_Door_{each_month}.csv'
+            normal = pd.read_csv(normal_name)
 
-        os.chdir(r'E:\QMH\L3\pro_Door\data\index')
-        index_name = f'index_QMH_L3_Door_{each_month}.csv'
-        index = pd.read_csv(index_name)
+            os.chdir(r'E:\QMH\L3\pro_Door\data\index')
+            index_name = f'index_QMH_L3_Door_{each_month}.csv'
+            index = pd.read_csv(index_name)
 
-        abnomal_evaluate = get_score(normal, index)
-    
-        each_matrix_pt1 = compare(abnormal_pt1, abnomal_evaluate, row_count)
-        each_matrix_all = compare(abnormal_all, abnomal_evaluate, row_count)
+            abnomal_evaluate = get_score(normal, index)
 
-        matrix_pt1 += each_matrix_pt1
-        matrix_all += each_matrix_all
+            each_matrix_pt1 = compare(abnormal_pt1, abnomal_evaluate, row_count)
+            each_matrix_all = compare(abnormal_all, abnomal_evaluate, row_count)
 
-    print(matrix_pt1)
-    print(matrix_all)
+            matrix_pt1 += each_matrix_pt1
+            matrix_all += each_matrix_all
 
+        print_matrix(matrix_pt1)
+
+        print_matrix(matrix_all)
+
+        matrix_mix = np.zeros((2, 2))
+        matrix_mix[0, 1] = matrix_all[0, 1]
+        matrix_mix[1, 0] = matrix_pt1[1, 0]
+        matrix_mix[0, 0] = 2356-matrix_mix[1, 0]
+        matrix_mix[1, 1] = 339785-matrix_mix[0, 0]-matrix_mix[0, 1]-matrix_mix[1, 0]
+        
+        print_matrix(matrix_mix)
