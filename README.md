@@ -1,1 +1,1 @@
-# A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder
+# 一种基于自编码器的电梯异常检测自监督方法
