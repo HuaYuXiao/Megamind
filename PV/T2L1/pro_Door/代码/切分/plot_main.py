@@ -24,7 +24,7 @@ def plt_fig(sequence, fileID, segID):
                     label='Safety')
 
     ax1.tick_params(axis='y', labelcolor=color)
-    ax1.set_ylim([0, 0.4])
+    ax1.set_ylim([0, 0.8])
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color)
 
     # instantiate a second axes that shares the same x-axis

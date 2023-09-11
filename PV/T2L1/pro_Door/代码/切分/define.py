@@ -22,7 +22,7 @@ normal_path = r'E:\PV\T2L1\pro_Door\数据\normal'
 index_path = r'E:\PV\T2L1\pro_Door\数据\index'
 
 
-threshold_max = 0.15
+threshold_max = 0.4
 input_size = 50
 floors = ['T2L1']
-months = ['202301', '202302', '202303', '202304', '202305', '202306']
+months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']
