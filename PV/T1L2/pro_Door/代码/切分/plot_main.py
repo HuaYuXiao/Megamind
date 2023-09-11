@@ -50,11 +50,15 @@ def plt_fig(sequence, fileID, segID):
     lns = lns1 + lns2 + lns3 + lns4
     labs = [l.get_label() for l in lns]
 
-    ax1.legend(lns, labs, ncol=4, loc='upper center')
+    # ax1.legend(lns, labs, ncol=4, loc='upper center')
+    ax1.legend(lns, labs)
 
     plt.title(str(sequence.index[0]) + ' -> ' + str(sequence.index[-1]))
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
     ax1.set_xlabel(fileID + ' #' + str(segID) + ' duration:' + str(duration) + 's')
+
+    plt.savefig(f'{fileID}_#'+str(segID)+'.png', bbox_inches='tight')
+    plt.close('all')
 
 
 def process(floor, month):
@@ -82,12 +86,8 @@ def process(floor, month):
 
         plt_fig(seq, file_name, i)
 
-        plt.savefig(f'{file_name}_#'+str(i)+'.png', bbox_inches='tight')
-        plt.close('all')
-
 
 if __name__ == '__main__':
-    for floor in floors:
-        for month in months:
-            print('processing:', floor, month)
-            process(floor, month)
+    for month in months:
+        print('processing:', floor, month)
+        process(floor, month)
