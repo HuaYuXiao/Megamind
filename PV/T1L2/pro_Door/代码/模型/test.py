@@ -1,4 +1,4 @@
-from define import *
+from 代码.切分.define import *
 
 
 def plot_short(test_seq, file_name, i, j):

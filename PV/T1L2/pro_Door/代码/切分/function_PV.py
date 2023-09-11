@@ -38,7 +38,7 @@ def seg_door(df, floor):
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
     
     for _, v in doorseg_group:
-        if max(v) > threshold_max:
+        if max(v['Door']) > threshold_max:
             DoorSeg_list.append(v)
          
     return DoorSeg_list

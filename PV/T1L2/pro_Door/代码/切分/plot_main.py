@@ -1,5 +1,4 @@
 from define import *
-# from function_PV import *
 
 
 def plt_fig(sequence, fileID, segID):
@@ -59,7 +58,6 @@ def plt_fig(sequence, fileID, segID):
 
 
 def process(floor, month):
-    print('processing: ', floor, month)
     pickle_path = fr'E:\PV\{floor}\{month}\pickle'
     fig_path = fr'E:\PV\{floor}\{month}\fig_door'
     
@@ -91,4 +89,5 @@ def process(floor, month):
 if __name__ == '__main__':
     for floor in floors:
         for month in months:
+            print('processing:', floor, month)
             process(floor, month)

@@ -1,5 +1,5 @@
-from define import *
 from function_PV import *
+
 
 
 def process(floor, month):
