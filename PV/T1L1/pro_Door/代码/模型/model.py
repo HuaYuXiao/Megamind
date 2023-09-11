@@ -1,5 +1,4 @@
-import torch
-import torch.nn as nn
+from define import *
 
 
 class ai_model(nn.Module):
@@ -17,6 +16,7 @@ class ai_model(nn.Module):
         self.Decoder_LSTM = nn.LSTM(self.lstm_size, self.input_size, num_layers=1, batch_first=True)
 
         self.relu = nn.ReLU()
+
 
     def forward(self, input_x):
         input_x = input_x.view(len(input_x), 1, -1)
