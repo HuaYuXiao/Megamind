@@ -50,7 +50,6 @@ def plt_fig(sequence, file_name, segID):
     lns = lns1 + lns2 + lns3 + lns4
     labs = [l.get_label() for l in lns]
 
-    # ax1.legend(lns, labs, ncol=4, loc='upper center')
     ax1.legend(lns, labs)
 
     start = str(sequence.index[0])

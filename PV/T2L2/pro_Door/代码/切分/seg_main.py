@@ -31,8 +31,6 @@ def seg_door(df):
     
     for _, v in doorseg_group:
         if max(v['Door']) > threshold_max:
-            # 删除该列数据在0.05到0.06之间的行，保留其他行
-            # v = v[(v['Door'] < 0.06) | (v['Door'] > 0.12)]
             DoorSeg_list.append(v)
          
     return DoorSeg_list
@@ -75,7 +73,7 @@ def process(floor, month):
 
         df = preprocess(df)
         DoorSeg_list += seg_door(df)
-        CarSeg_list += seg_car(df)
+        # CarSeg_list += seg_car(df)
 
     print(f'Door: {len(DoorSeg_list)}, Car: {len(CarSeg_list)}')
     # Save the list
@@ -85,8 +83,8 @@ def process(floor, month):
     with open(f'PV_{floor}_Car_{month}', 'wb') as f:
         pickle.dump(CarSeg_list, f)    
     os.chdir(pickle_path)
-    with open(f'PV_{floor}_Door_{month}', 'wb') as f:
-        pickle.dump(DoorSeg_list, f)
+    # with open(f'PV_{floor}_Door_{month}', 'wb') as f:
+    #     pickle.dump(DoorSeg_list, f)
 
 
 if __name__ == '__main__':

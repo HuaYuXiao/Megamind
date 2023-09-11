@@ -16,13 +16,13 @@ warnings.filterwarnings('ignore')
 mpl.rcParams['agg.path.chunksize'] = 10000
 
 
-pickle_path = r'E:\PV\T2L1\pro_Door\数据\pickle'
-fig_path = r'E:\PV\T2L1\pro_Door\观察'
-normal_path = r'E:\PV\T2L1\pro_Door\数据\normal'
-index_path = r'E:\PV\T2L1\pro_Door\数据\index'
+pickle_path = r'E:\PV\T2L2\pro_Door\数据\pickle'
+fig_path = r'E:\PV\T2L2\pro_Door\观察'
+normal_path = r'E:\PV\T2L2\pro_Door\数据\normal'
+index_path = r'E:\PV\T2L2\pro_Door\数据\index'
 
 
-threshold_max = 0.4
+threshold_max = 0.1
 input_size = 50
-floor = 'T2L1'
+floor = 'T2L2'
 months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']
