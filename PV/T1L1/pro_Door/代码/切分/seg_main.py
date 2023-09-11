@@ -23,7 +23,7 @@ def preprocess(df):
     return df
 
 
-def seg_door(df, floor):
+def seg_door(df):
     DoorSeg_list = []
 
     df['doorseg_flag'] = (df['Door'] > 0.1) & (df['Brake'] < 0.1)
@@ -63,18 +63,18 @@ def process(floor, month):
     # 检查文件夹是否非空
     elif os.listdir(output_directory):
         print(f"{output_directory} is not empty")
-        # return
+        return
 
-    CarSeg_list = []
     DoorSeg_list = []
+    CarSeg_list = []
 
     os.chdir(input_directory)
     # 使用tqdm来显示进度条和文件名
     for file_name in tqdm(glob.glob('*.csv')):
         df = pd.read_csv(file_name, engine='python', index_col=False)
         df = preprocess(df)
-        DoorSeg_list += seg_door(df, floor)
-#        CarSeg_list += seg_car(df)
+        DoorSeg_list += seg_door(df)
+        CarSeg_list += seg_car(df)
 
     print(f'Door: {len(DoorSeg_list)}, Car: {len(CarSeg_list)}')
     # Save the list
