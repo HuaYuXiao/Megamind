@@ -1,14 +1,15 @@
-from 代码.切分.define import *
+from define import *
 
 
-def plot_short(test_seq, i):
-    plt.plot(test_seq, color='blue', label='Original Sequence')
+def plot_short(test_seq, file_name, i, j):
+    plt.plot(test_seq)
+    plt.ylim(0, 0.8)
     # 设置标题和图例
-    plt.title(str(i)+' '+str(len(test_seq)))
+    plt.title(f'{file_name}_{i}-{j}')
 
     # 显示图形
-    os.chdir(fig_path)
-    plt.savefig(str(i)+' '+str(len(test_seq))+'.png')
+    os.chdir(watch_path)
+    plt.savefig(f'{file_name}_{i}-{j}.png')
     plt.close('all')
 
 
@@ -17,59 +18,51 @@ def save_csv(file_name, normal, index):
     normal = pd.DataFrame(normal)
     os.chdir(normal_path)
     normal.to_csv('normal_'+file_name+'.csv', index=False)
-    print('normal saved')
 
     index = pd.DataFrame(index)
     os.chdir(index_path)
     index.to_csv('index_'+file_name+'.csv', index=False)
-    print('index saved')
 
 
-def pre_data(path_name, file_name):
-    # 改变当前工作目录到指定的路径
-    os.chdir(path_name)
-    # 读取pickle文件
-    dataset_raw = pd.read_pickle(file_name)
+def process(floor, month):
+    os.chdir(pickle_path)
+    file_name = f'PV_{floor}_Door_{month}'
+    with open(file_name, 'rb') as f:
+        dataset = pickle.load(f)
 
     normal = []
     index = []
 
-    for i in trange(len(dataset_raw)):
-        seq = dataset_raw[i]
-        test_seq = seq['Door']
+    for i in trange(len(dataset)):
+        seq = dataset[i]
+        test_seq = seq['Door'].tolist()
 
-        if max(test_seq) < threshold_max:
-            continue
-
-        if test_flag:
-            plot_short(test_seq, i)
-
-        normalize = test_seq.copy()
-        # if not isinstance(normalize, list):
-        normalize = normalize.tolist()
-
-        normal += normalize
-        index.append(i)
-
-    normal = np.array(normal)
-    # normal = np.reshape(normal, (-1, input_size))
-    normal = pd.DataFrame(normal)
-    # 将NaN值替换为0
-    normal.fillna(0, inplace=True)
+        # 先初筛一遍，提升工作效率
+        if max(test_seq) > threshold_max:
+            for j in range(0, len(test_seq), input_size):
+                # 获取当前小段
+                segment = test_seq[j:j + input_size]
+                # 检查segment是否为空，将满足条件的小段加入normal列表
+                if segment:
+                    # 检查列表长度是否小于50，使用列表相加操作符 "+" 来补零
+                    if len(segment) < input_size:
+                        num_zeros_to_add = input_size-len(segment)
+                        segment += [0]*num_zeros_to_add
+                    normal += segment
+                    index.append(i)
+                    
+                    if test_flag:
+                        plot_short(segment, file_name, i, int(j/input_size))
 
     if not test_flag:
+        normal = np.array(normal).reshape(-1, input_size)
         save_csv(file_name, normal, index)
 
 
 if __name__ == '__main__':
     # 是否为测试情况，测试只画图不存csv
-    test_flag = True
+    test_flag = False
 
-    # 判断是否为空的阈值
-    threshold_max = 0.2
-    input_size = 300
-
-    for file_name in os.listdir(pickle_path):
-        if file_name.find('.') == -1:
-            print(file_name)
-            pre_data(pickle_path, file_name)
+    for month in months:
+        print('processing:', floor, month)
+        process(floor, month)
