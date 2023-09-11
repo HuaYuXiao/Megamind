@@ -2,17 +2,28 @@ from define import *
 from model import ai_model
 
 
-if __name__ == '__main__':
+def get_train_data():
     # Set the current working directory
     os.chdir(normal_path)
-    # Read the CSV files
-    data1 = pd.read_csv('normal_QMH_L3_Door_202304.csv')
-    data2 = pd.read_csv('normal_QMH_L3_Door_202305.csv')
-    data3 = pd.read_csv('normal_QMH_L3_Door_202306.csv')
-    # Concatenate the data and convert it to PyTorch FloatTensor
-    train_data = torch.FloatTensor(np.array(pd.concat([data1, data2, data3], ignore_index=True)))
+    # 获取文件夹下所有的.csv文件
+    csv_files = [f for f in os.listdir(normal_path) if f.endswith('.csv')]
+    # 初始化一个空的DataFrame
+    train_data = pd.DataFrame()
+    # 逐个读取并整合.csv文件
+    for csv_file in csv_files:
+        each_data = pd.read_csv(csv_file)
+        train_data = train_data.append(each_data, ignore_index=True)
+    # 将整合后的数据转换为PyTorch FloatTensor
+    train_data = torch.FloatTensor(np.array(train_data))
+
     # Create data loaders for training and testing
     train_iter = data.DataLoader(train_data, batch_size, shuffle=True, drop_last=True)
+
+    return train_iter
+
+
+if __name__ == '__main__':
+    train_iter = get_train_data()
 
     # Create an instance of the LSTM AutoEncoder model
     ai_model = ai_model(input_size, lstm_size, fc_size, batch_size)
@@ -27,6 +38,8 @@ if __name__ == '__main__':
     ai_model.train()
     # Training loop
     for i in trange(epoch):
+        # Reset the loss list for the next epoch
+        losses = []
         for x in train_iter:
             # Move the input data to the GPU
             x = x.cuda()  
@@ -46,9 +59,7 @@ if __name__ == '__main__':
             optimizer.step()  
 
         # Compute the mean loss for the current epoch
-        epoch_loss.append(np.mean(losses))  
-        # Reset the loss list for the next epoch
-        losses = [] 
+        epoch_loss.append(np.mean(losses))
 
     # Set the current working directory
     os.chdir(model_path)
