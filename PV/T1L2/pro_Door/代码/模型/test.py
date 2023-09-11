@@ -45,11 +45,11 @@ def process(floor, month):
                 # 获取当前小段
                 segment = test_seq[j:j + input_size]
                 # 检查segment是否为空，将满足条件的小段加入normal列表
-                if segment and max(segment) > threshold_max:
+                if segment:
                     # 检查列表长度是否小于50，使用列表相加操作符 "+" 来补零
-                    if len(segment) < 50:
-                        num_zeros_to_add = 50 - len(segment)
-                        segment += [0] * num_zeros_to_add
+                    if len(segment) < input_size:
+                        num_zeros_to_add = input_size-len(segment)
+                        segment += [0]*num_zeros_to_add
                     normal += segment
                     index.append(i)
                     
@@ -57,9 +57,7 @@ def process(floor, month):
                         plot_short(segment, file_name, i, int(j/input_size))
 
     if not test_flag:
-        normal = np.array(normal)
-        normal = np.reshape(normal, (-1, input_size))
-        normal = pd.DataFrame(normal)
+        normal = np.array(normal).reshape(-1, input_size)
         # 将NaN值替换为0
         normal.fillna(0, inplace=True)
         save_csv(file_name, normal, index)

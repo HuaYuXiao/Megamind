@@ -12,7 +12,7 @@ def process(floor, month):
     # 检查文件夹是否非空
     elif os.listdir(output_directory):
         print(f"{output_directory} is not empty")
-        return
+        # return
 
     CarSeg_list = []
     DoorSeg_list = []

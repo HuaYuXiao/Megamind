@@ -16,5 +16,6 @@ warnings.filterwarnings('ignore')
 mpl.rcParams['agg.path.chunksize'] = 10000
 
 
+threshold_max = 0.15
 floors = ['T1L2']
 months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']
