@@ -1,7 +1,7 @@
 from define import *
 
 
-def plt_fig(sequence, fileID, segID):
+def plt_fig(sequence, file_name, segID):
     fig, ax1 = plt.subplots()
     color = 'tab:blue'
 
@@ -24,7 +24,7 @@ def plt_fig(sequence, fileID, segID):
                     label='Safety')
 
     ax1.tick_params(axis='y', labelcolor=color)
-    ax1.set_ylim([0, 0.8])
+    ax1.set_ylim([0, 0.9])
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color)
 
     # instantiate a second axes that shares the same x-axis
@@ -50,11 +50,18 @@ def plt_fig(sequence, fileID, segID):
     lns = lns1 + lns2 + lns3 + lns4
     labs = [l.get_label() for l in lns]
 
-    ax1.legend(lns, labs, ncol=4, loc='upper center')
+    # ax1.legend(lns, labs, ncol=4, loc='upper center')
+    ax1.legend(lns, labs)
 
-    plt.title(str(sequence.index[0]) + ' -> ' + str(sequence.index[-1]))
+    start = str(sequence.index[0])
+    end   = str(sequence.index[-1])
+
+    plt.title(f'{start} -> {end}')
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
-    ax1.set_xlabel(fileID + ' #' + str(segID) + ' duration:' + str(duration) + 's')
+    ax1.set_xlabel(f'{file_name} #{segID} duration: {duration}s')
+
+    plt.savefig(f'{file_name}_#{segID}.png')
+    plt.close('all')
 
 
 def process(floor, month):
@@ -82,12 +89,8 @@ def process(floor, month):
 
         plt_fig(seq, file_name, i)
 
-        plt.savefig(f'{file_name}_#'+str(i)+'.png', bbox_inches='tight')
-        plt.close('all')
-
 
 if __name__ == '__main__':
-    for floor in floors:
-        for month in months:
-            print('processing:', floor, month)
-            process(floor, month)
+    for month in months:
+        print('processing:', floor, month)
+        process(floor, month)
