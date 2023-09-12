@@ -1,14 +1,17 @@
-import os
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-import seaborn as sns
-import warnings
-from tqdm import trange
-import torch
-import torch.nn as nn
-from torch.utils import data
-from tqdm import tqdm
+from define import *
+
+
+def get_data(month):
+    os.chdir(normal_path)
+    normal_name = f'normal_PV_T1L1_Door_{month}.csv'
+    normal = pd.read_csv(normal_name)
+
+    os.chdir(index_path)
+    index_name = f'index_PV_T1L1_Door_{month}.csv'
+    index = pd.read_csv(index_name)
+    index = index.values.tolist()
+
+    return normal, index
 
 
 def find_df(csv_path, first_data, last_data):
@@ -16,7 +19,7 @@ def find_df(csv_path, first_data, last_data):
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace("QM L3_", "").replace(".csv", "")
+        file_date = filename.replace("PV Tower 1 L1_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()  
 
@@ -25,8 +28,9 @@ def find_df(csv_path, first_data, last_data):
         if file_date == date:
             os.chdir(csv_path)
             # 读取CSV文件中的数据
-            df = pd.read_csv(filename, index_col = False)  
+            df = pd.read_csv(filename, index_col = False)
 
+            df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
             df['Time'] = pd.to_datetime(df['Time'], errors='coerce', format='%Y-%m-%d %H:%M:%S:%f')
             df = df.set_index('Time')
 
@@ -34,7 +38,7 @@ def find_df(csv_path, first_data, last_data):
             df = df.loc[first_data : last_data]
 
             # convert object to float
-            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Resv-1', 'Resv-2', 'Resv-3', 'Distance']:
+            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
 
             df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
@@ -53,7 +57,7 @@ def find_df(csv_path, first_data, last_data):
             return df
                 
     
-def draw_extend(df, month, segID, each_score=0, each_cnt=0):
+def draw_extend(df, month, segID, each_score=0):
     linewidth = 2
     color_left = 'tab:blue'
     color_right = 'tab:red'
@@ -96,9 +100,9 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper, ncol=4, loc='upper center')
 
-    plt.title('QMH | '+month+' | Door | #' + str(segID) +' | '+
+    plt.title('PV T1L1 | '+month+' | Door | #' + str(segID) +' | '+
               str(df['Time'].iloc[0]) +'->' + str(df['Time'].iloc[-1])+
-              ' | duration: '+str(duration)+'s | score: '+str(each_score)+' ,'+str(each_cnt)+' | problem: '+problem)
+              ' | duration: '+str(duration)+'s | score: '+str(each_score)+' | problem: '+problem)
 
 
     lns5 = ax3.plot(df['Distance'], linestyle='-', linewidth=linewidth, color=color_left, label='Distance')
@@ -134,49 +138,30 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     lns6 = ax4.plot(df['Velocity'], linestyle='-', linewidth=linewidth, color=color_right, label='Velocity')
     ax4.grid(False)
 
-
     ax4.set_ylabel('Velocity (m/s)', color=color_right)
     ax4.tick_params(axis='y', labelcolor=color_right)
     ax4.set_ylim([0, 1.5])
-
 
     lns_lower = lns5 + lns6
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower, ncol=2, loc='upper center')
 
-
     os.chdir(save_path)
-    plt.savefig('QMH_'+month + '_Door_#' + str(segID))
+    plt.savefig('PV T1L1_'+month + '_Door_#' + str(segID))
     plt.close('all')
 
 
-if __name__ == '__main__':
-    warnings.filterwarnings('ignore')
+def process(month):
+    csv_path = fr'E:\PV\T1L1\{month}\rawcsv'
+    save_path = fr'E:\PV\T1L1\{month}\figure_AI'
 
-    month = '202209'
-    draw_flag = False
-    abnormal_threshold = 5
+    os.chdir(pickle_path)
+    doorseg_raw = pd.read_pickle(f'PV_T1L1_Door_{month}')
 
-    batch_size = 1024
-    criterion = nn.MSELoss(reduction='sum').cuda()
+    normal, index = get_data(month)
 
-    csv_path = r'E:\QMH\L3\202303\rawcsv'
-    save_path = r'E:\QMH\L3\202303\figure_reconstruct'
-
-    os.chdir(r'D:\pro_door_new\pickle')
-    doorseg_raw = pd.read_pickle('QMH_L3_Door_202303')
-
-    os.chdir(r'D:\pro_door_new\data\normal')
-    normal_name = 'normal_QMH_L3_Door_202303.csv'
-    normal = pd.read_csv(normal_name)
-
-    os.chdir(r'D:\pro_door_new\data\index')
-    index_name = 'index_QMH_L3_Door_202303.csv'
-    index = pd.read_csv(index_name)
-    index = index.values.tolist()
-
-    os.chdir(r'D:\pro_door_new\model\v11')
-    ai_model = torch.load('model_QMH_L3_door_v11.pt')
+    os.chdir(model_path)
+    ai_model = torch.load('PV_T1L1_Door_v1.pt')
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -184,7 +169,7 @@ if __name__ == '__main__':
     test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
 
     whole_score = []
-    
+
     k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
@@ -194,6 +179,7 @@ if __name__ == '__main__':
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
+            s = float(s)
             s = round(s, 3)
 
             whole_score.append(s)
@@ -202,16 +188,16 @@ if __name__ == '__main__':
                 # 画异常图
                 if s > abnormal_threshold:
                     # 设置图像大小为12x5英寸
-                    plt.figure(figsize=(12, 5))  
+                    plt.figure(figsize=(12, 5))
 
                     plt.plot(each_data[i].cpu().detach().numpy())
                     plt.plot(y_pred[i].cpu().detach().numpy())
 
-                    plt.title('#'+ str(k)+' '+str(s))
+                    plt.title('#' + str(k) + ' ' + str(s))
                     plt.legend(['origin', 'reconstruct'])
 
                     os.chdir(save_path)
-                    plt.savefig('#'+ str(k) +'.png')
+                    plt.savefig('#' + str(k) + '.png')
                     plt.close()
 
     abnormal_index = []
@@ -225,37 +211,39 @@ if __name__ == '__main__':
         cnt += 1
 
     abnormal_index = [item for sublist in abnormal_index for item in sublist]
-    score = [float(array) if array.ndim == 0 else [float(item) for item in array] for array in score]
 
-    print(len(abnormal_index), normal_name)
+    print(len(abnormal_index))
     print(abnormal_index)
     print(score)
-    
+
     for loop in trange(len(abnormal_index)):
         each_id = abnormal_index[loop]
         each_seq = doorseg_raw[each_id]
         each_score = score[loop]
 
-        # 获取DataFrame中某一列非零项的个数
-        nonzero_count = len(each_seq[each_seq['Door'] > 0])
+        # 获取第一个数据
+        first_data = each_seq['Time'].iloc[0]
+        # 将first_data向前推迟30秒
+        first_data = first_data - pd.Timedelta(seconds=30)
+        first_data = first_data.strftime('%Y-%m-%d %H:%M:%S')
 
-        if nonzero_count > len(each_seq) / 2:
-            # 获取第一个数据
-            first_data = each_seq['Time'].iloc[0]
-            # 将first_data向前推迟30秒
-            first_data = first_data - pd.Timedelta(seconds=30)
-            first_data = first_data.strftime('%Y-%m-%d %H:%M:%S')
+        # 获取最后一个数据
+        last_data = each_seq['Time'].iloc[-1]
+        # 将last_data向后推迟30秒
+        last_data = last_data + pd.Timedelta(seconds=30)
+        last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
 
-            # 获取最后一个数据
-            last_data = each_seq['Time'].iloc[-1]
-            # 将last_data向后推迟30秒
-            last_data = last_data + pd.Timedelta(seconds=30)
-            last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
-
-            df = find_df(csv_path, first_data, last_data)
-            draw_extend(df, month, each_id, each_score)
-
-        else:
-            print(each_id, 'error: unexpected NaN')
+        df = find_df(csv_path, first_data, last_data)
+        draw_extend(df, month, each_id, each_score)
 
         loop += 1
+
+
+if __name__ == '__main__':
+    draw_flag = True
+
+    # criterion = nn.MSELoss(reduction='sum').cuda()
+
+    for month in months:
+        print('processing:', floor, month)
+        process(month)
