@@ -35,5 +35,6 @@ batch_size = 1024
 epoch = 100
 lr = 0.001
 criterion = nn.MSELoss().cuda()
+abnormal_threshold = 7
 floor = 'T1L1'
 months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']

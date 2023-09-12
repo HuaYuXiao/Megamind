@@ -57,14 +57,12 @@ def find_df(csv_path, first_data, last_data):
             return df
                 
     
-def draw_extend(df, month, segID, each_score=0):
+def draw_extend(df, month, segID, each_score, save_path):
     linewidth = 2
     color_left = 'tab:blue'
     color_right = 'tab:red'
 
     length = len(df['Time'])
-    each_score = round(each_score, 3)
-    problem = 'door stutter'
 
     duration = (df['Time'].iloc[-1] - df['Time'].iloc[0]).total_seconds()
 
@@ -79,33 +77,28 @@ def draw_extend(df, month, segID, each_score=0):
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=color_left)
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color_left)
-    ax1.set_ylim([0, 2])
-
+    ax1.set_ylim([0, 0.8])
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()  
     
-    lns4 = ax2.plot(df['Motor'], linestyle='-', linewidth=linewidth, color=color_right, label='Motor')
+    lns4 = ax2.plot(df['Motor'], linestyle='-', linewidth=2, color=color_right, label='Motor')
     ax2.grid(False)
     # we already handled the x-label with ax1
     ax2.set_ylabel('Motor Current (A)', color=color_right)
     ax2.tick_params(axis='y', labelcolor=color_right)
-    ax2.set_ylim([0, 60])
-
-    # Set x-axis major ticks to weekly interval, on Mondays
-    # ax2.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MONDAY))
+    ax2.set_ylim([0, 30])
 
     # set all labels in one legend
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
-    ax1.legend(lns_upper, labs_upper, ncol=4, loc='upper center')
+    ax1.legend(lns_upper, labs_upper)
 
-    plt.title('PV T1L1 | '+month+' | Door | #' + str(segID) +' | '+
+    plt.title('PV | T1L1 | Door | #' + str(segID) +' | '+
               str(df['Time'].iloc[0]) +'->' + str(df['Time'].iloc[-1])+
-              ' | duration: '+str(duration)+'s | score: '+str(each_score)+' | problem: '+problem)
+              ' | duration: '+str(duration)+'s | score: '+str(each_score))
 
-
-    lns5 = ax3.plot(df['Distance'], linestyle='-', linewidth=linewidth, color=color_left, label='Distance')
+    lns5 = ax3.plot(df['Distance'], linestyle='-', linewidth=2, color=color_left, label='Distance')
     ax3.grid(False)
     ax3.tick_params(axis='y', labelcolor=color_left)
     ax3.set_ylabel('Distance (m)', color=color_left)
@@ -135,16 +128,16 @@ def draw_extend(df, month, segID, each_score=0):
 
     ax4 = ax3.twinx()  
     
-    lns6 = ax4.plot(df['Velocity'], linestyle='-', linewidth=linewidth, color=color_right, label='Velocity')
+    lns6 = ax4.plot(df['Velocity'], linestyle='-', linewidth=2, color=color_right, label='Velocity')
     ax4.grid(False)
 
     ax4.set_ylabel('Velocity (m/s)', color=color_right)
     ax4.tick_params(axis='y', labelcolor=color_right)
-    ax4.set_ylim([0, 1.5])
+    ax4.set_ylim([0, 2])
 
     lns_lower = lns5 + lns6
     labs_lower = [l.get_label() for l in lns_lower]
-    ax4.legend(lns_lower, labs_lower, ncol=2, loc='upper center')
+    ax4.legend(lns_lower, labs_lower)
 
     os.chdir(save_path)
     plt.savefig('PV T1L1_'+month + '_Door_#' + str(segID))
@@ -179,6 +172,7 @@ def process(month):
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
+            s *= 1000
             s = float(s)
             s = round(s, 3)
 
@@ -188,7 +182,7 @@ def process(month):
                 # 画异常图
                 if s > abnormal_threshold:
                     # 设置图像大小为12x5英寸
-                    plt.figure(figsize=(12, 5))
+                    plt.figure()
 
                     plt.plot(each_data[i].cpu().detach().numpy())
                     plt.plot(y_pred[i].cpu().detach().numpy())
@@ -216,7 +210,7 @@ def process(month):
     print(abnormal_index)
     print(score)
 
-    for loop in trange(len(abnormal_index)):
+    for loop in range(len(abnormal_index)):
         each_id = abnormal_index[loop]
         each_seq = doorseg_raw[each_id]
         each_score = score[loop]
@@ -234,15 +228,13 @@ def process(month):
         last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
 
         df = find_df(csv_path, first_data, last_data)
-        draw_extend(df, month, each_id, each_score)
+        draw_extend(df, month, each_id, each_score, save_path)
 
-        loop += 1
+        # loop += 1
 
 
 if __name__ == '__main__':
     draw_flag = True
-
-    # criterion = nn.MSELoss(reduction='sum').cuda()
 
     for month in months:
         print('processing:', floor, month)
