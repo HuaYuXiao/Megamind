@@ -163,7 +163,7 @@ def process(month):
 
     whole_score = []
 
-    k = 0
+    k = -1
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
         y_pred = ai_model(each_data)
@@ -181,17 +181,16 @@ def process(month):
             if draw_flag:
                 # 画异常图
                 if s > abnormal_threshold:
-                    # 设置图像大小为12x5英寸
                     plt.figure()
 
                     plt.plot(each_data[i].cpu().detach().numpy())
                     plt.plot(y_pred[i].cpu().detach().numpy())
 
-                    plt.title('#' + str(k) + ' ' + str(s))
+                    plt.title(f'#{k} {s}')
                     plt.legend(['origin', 'reconstruct'])
 
                     os.chdir(save_path)
-                    plt.savefig('#' + str(k) + '.png')
+                    plt.savefig(f'#{k}.png')
                     plt.close()
 
     abnormal_index = []
