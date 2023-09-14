@@ -147,16 +147,24 @@ def process(month, first_data, last_data):
     first_data = pd.to_datetime(first_data, format='%Y-%m-%d %H:%M:%S')
     last_data = pd.to_datetime(last_data, format='%Y-%m-%d %H:%M:%S')
 
-    # 遍历时间范围内的每个10分钟时间段，并调用 process 函数
-    for time_slot_start in tqdm(time_intervals(first_data, last_data, interval_minutes)):
-        time_slot_end = time_slot_start + timedelta(minutes=interval_minutes)
-        df = find_df(csv_path, time_slot_start.strftime('%Y-%m-%d %H:%M'), time_slot_end.strftime('%Y-%m-%d %H:%M'))
+    # 遍历时间范围内的每个30秒时间段，并调用 process 函数
+    current_time = first_data
+    while current_time < last_data:
+        time_slot_start = current_time
+        time_slot_end = time_slot_start + timedelta(seconds=interval_seconds)
+
+        # 调用 find_df 和 draw_extend 函数
+        df = find_df(csv_path, time_slot_start.strftime('%Y-%m-%d %H:%M:%S'),
+                     time_slot_end.strftime('%Y-%m-%d %H:%M:%S'))
         draw_extend(df, save_path)
+
+        # 推移时间段至下一个30秒
+        current_time += timedelta(seconds=interval_seconds)
 
 
 if __name__ == '__main__':
     month = '202307'
-    first_data = '2023-07-06 18:48'
-    last_data = '2023-07-06 19:36'
+    first_data = '2023-07-06 18:48:00'
+    last_data = '2023-07-06 19:18:30'
 
     process(month, first_data, last_data)

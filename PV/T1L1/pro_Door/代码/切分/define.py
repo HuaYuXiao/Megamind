@@ -23,7 +23,7 @@ normal_path = r'E:\PV\T1L1\pro_Door\数据\normal'
 index_path = r'E:\PV\T1L1\pro_Door\数据\index'
 
 
-interval_minutes = 1
+interval_seconds = 30
 threshold_max = 0.2
 input_size = 50
 floor = 'T1L1'
