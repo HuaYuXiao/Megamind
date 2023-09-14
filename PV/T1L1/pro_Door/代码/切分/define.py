@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.dates as mdates
 from tqdm import trange
+from datetime import datetime, timedelta
 
 
 warnings.filterwarnings('ignore')
@@ -17,11 +18,12 @@ mpl.rcParams['agg.path.chunksize'] = 10000
 
 
 pickle_path = r'E:\PV\T1L1\pro_Door\数据\pickle'
-fig_path = r'E:\PV\T1L1\pro_Door\数据\观察'
+watch_path = r'E:\PV\T1L1\pro_Door\数据\观察'
 normal_path = r'E:\PV\T1L1\pro_Door\数据\normal'
 index_path = r'E:\PV\T1L1\pro_Door\数据\index'
 
 
+interval_minutes = 1
 threshold_max = 0.2
 input_size = 50
 floor = 'T1L1'
