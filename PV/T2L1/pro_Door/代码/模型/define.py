@@ -20,21 +20,21 @@ warnings.filterwarnings('ignore')
 mpl.rcParams['agg.path.chunksize'] = 10000
 
 
-pickle_path = r'E:\PV\T2L1\pro_Door\数据\pickle'
-watch_path = r'E:\PV\T2L1\pro_Door\观察'
-normal_path = r'E:\PV\T2L1\pro_Door\数据\normal'
-index_path = r'E:\PV\T2L1\pro_Door\数据\index'
-model_path = r'E:\PV\T2L1\pro_Door\模型\v1'
+pickle_path = r'E:\PV\T1L1\pro_Door\数据\pickle'
+watch_path = r'E:\PV\T1L1\pro_Door\观察'
+normal_path = r'E:\PV\T1L1\pro_Door\数据\normal'
+index_path = r'E:\PV\T1L1\pro_Door\数据\index'
+model_path = r'E:\PV\T1L1\pro_Door\模型\v1'
 
 
-threshold_max = 0.4
-input_size = 50
-lstm_size = 30
-fc_size = 10
+threshold_max = 0.2
+input_size = 25
+lstm_size = 15
+fc_size = 5
 batch_size = 1024
 epoch = 100
 lr = 0.001
 criterion = nn.MSELoss().cuda()
 abnormal_threshold = 7
-floor = 'T2L1'
+floor = 'T1L1'
 months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']

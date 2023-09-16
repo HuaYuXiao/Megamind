@@ -3,7 +3,7 @@ from define import *
 
 def plot_short(test_seq, file_name, i, j):
     plt.plot(test_seq)
-    plt.ylim(0, 1.8)
+    plt.ylim(0, 0.8)
     # 设置标题和图例
     plt.title(f'{file_name}_{i}-{j}')
 
@@ -16,19 +16,15 @@ def plot_short(test_seq, file_name, i, j):
 def save_csv(file_name, normal, index):
     # 将数据保存到csv文件中
     normal = pd.DataFrame(normal)
-    # 将NaN值替换为0
-    normal.fillna(0, inplace=True)
     os.chdir(normal_path)
     normal.to_csv('normal_'+file_name+'.csv', index=False)
-    print('normal saved')
 
     index = pd.DataFrame(index)
     os.chdir(index_path)
     index.to_csv('index_'+file_name+'.csv', index=False)
-    print('index saved')
 
 
-def process(month):
+def process(floor, month):
     os.chdir(pickle_path)
     file_name = f'PV_{floor}_Door_{month}'
     with open(file_name, 'rb') as f:
@@ -47,7 +43,7 @@ def process(month):
                 # 获取当前小段
                 segment = test_seq[j:j + input_size]
                 # 检查segment是否为空，将满足条件的小段加入normal列表
-                if segment and max(segment) > threshold_max:
+                if segment:
                     # 检查列表长度是否小于50，使用列表相加操作符 "+" 来补零
                     if len(segment) < input_size:
                         num_zeros_to_add = input_size-len(segment)
@@ -69,4 +65,4 @@ if __name__ == '__main__':
 
     for month in months:
         print('processing:', floor, month)
-        process(month)
+        process(floor, month)
