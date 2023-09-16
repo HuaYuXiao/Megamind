@@ -16,6 +16,8 @@ def plot_short(test_seq, file_name, i, j):
 def save_csv(file_name, normal, index):
     # 将数据保存到csv文件中
     normal = pd.DataFrame(normal)
+    # 将NaN值替换为0
+    normal.fillna(0, inplace=True)
     os.chdir(normal_path)
     normal.to_csv('normal_'+file_name+'.csv', index=False)
     print('normal saved')
@@ -26,7 +28,7 @@ def save_csv(file_name, normal, index):
     print('index saved')
 
 
-def process(floor, month):
+def process(month):
     os.chdir(pickle_path)
     file_name = f'PV_{floor}_Door_{month}'
     with open(file_name, 'rb') as f:
@@ -58,15 +60,13 @@ def process(floor, month):
 
     if not test_flag:
         normal = np.array(normal).reshape(-1, input_size)
-        # 将NaN值替换为0
-        normal.fillna(0, inplace=True)
         save_csv(file_name, normal, index)
 
 
 if __name__ == '__main__':
     # 是否为测试情况，测试只画图不存csv
-    test_flag = True
+    test_flag = False
 
     for month in months:
         print('processing:', floor, month)
-        process(floor, month)
+        process(month)
