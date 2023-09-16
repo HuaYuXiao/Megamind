@@ -45,7 +45,7 @@ def process(floor, month):
                 # 获取当前小段
                 segment = test_seq[j:j + input_size]
                 # 检查segment是否为空，将满足条件的小段加入normal列表
-                if segment:
+                if segment and max(segment) > threshold_max:
                     # 检查列表长度是否小于50，使用列表相加操作符 "+" 来补零
                     if len(segment) < input_size:
                         num_zeros_to_add = input_size-len(segment)

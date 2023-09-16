@@ -27,10 +27,10 @@ index_path = r'E:\PV\T2L1\pro_Door\数据\index'
 model_path = r'E:\PV\T2L1\pro_Door\模型\v1'
 
 
-threshold_max = 0.2
-input_size = 25
-lstm_size = 15
-fc_size = 5
+threshold_max = 0.4
+input_size = 50
+lstm_size = 30
+fc_size = 10
 batch_size = 1024
 epoch = 100
 lr = 0.001
