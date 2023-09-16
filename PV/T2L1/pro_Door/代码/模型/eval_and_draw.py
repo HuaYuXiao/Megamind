@@ -91,17 +91,17 @@ def draw_extend(df, month, segID, each_score, save_path):
     ax3.grid(False)
     ax3.tick_params(axis='y', labelcolor=color_left)
     ax3.set_ylabel('Distance (m)', color=color_left)
-    ax3.set_ylim([0, 30])
+    ax3.set_ylim([0, 50])
     plt.xticks()
 
     ax4 = ax3.twinx()  
     
-    lns6 = ax4.plot(df['Velocity'], linestyle='-', linewidth=2, color=color_right, label='Velocity')
+    lns6 = ax4.plot(df['Velocity'], color=color_right, label='Velocity')
     ax4.grid(False)
 
     ax4.set_ylabel('Velocity (m/s)', color=color_right)
     ax4.tick_params(axis='y', labelcolor=color_right)
-    ax4.set_ylim([0, 2])
+    ax4.set_ylim([0, 2.2])
     lns_lower = lns5 + lns6
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower)
@@ -142,7 +142,7 @@ def process(month, model_version):
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
-            s = float(s*500)
+            s = float(s*1000)
             s = round(s, 3)
 
             whole_score.append(s)
@@ -202,7 +202,7 @@ def process(month, model_version):
 
 if __name__ == '__main__':
     draw_flag = True
-    model_version = 'PV_T2L1_Door_v3.pt'
+    model_version = 'PV_T2L1_Door_v5.pt'
 
     for month in months:
         print('processing:', floor, month)

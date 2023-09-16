@@ -61,9 +61,9 @@ if __name__ == '__main__':
         epoch_loss.append(np.mean(losses))
 
     os.chdir(model_path)
-    with open('PV_T2L1_Door_v4.pt', 'wb') as f:
+    with open('PV_T2L1_Door_v5.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('PV_T2L1_Door_v4.png')
+    plt.savefig('PV_T2L1_Door_v5.png')

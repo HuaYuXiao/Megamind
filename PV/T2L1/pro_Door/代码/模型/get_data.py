@@ -65,7 +65,7 @@ def process(month):
 
 if __name__ == '__main__':
     # 是否为测试情况，测试只画图不存csv
-    test_flag = True
+    test_flag = False
 
     for month in months:
         print('processing:', floor, month)
