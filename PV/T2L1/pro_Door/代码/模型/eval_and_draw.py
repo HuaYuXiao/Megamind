@@ -85,9 +85,7 @@ def draw_extend(df, month, segID, each_score, save_path):
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
 
-    plt.title('PV | T2L1 | Door | #' + str(segID) +' | '+
-              str(df.index[0]) +'->' + str(df.index[-1])+
-              '| score: '+str(each_score))
+    plt.title('PV | T2L1 | Door | #' + str(segID) +' | score: '+str(each_score))
 
     lns5 = ax3.plot(df['Distance'], color=color_left, label='Distance')
     ax3.grid(False)
@@ -104,10 +102,10 @@ def draw_extend(df, month, segID, each_score, save_path):
     ax4.set_ylabel('Velocity (m/s)', color=color_right)
     ax4.tick_params(axis='y', labelcolor=color_right)
     ax4.set_ylim([0, 2])
-
     lns_lower = lns5 + lns6
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower)
+    ax4.set_xlabel(str(df.index[0]) + '->' + str(df.index[-1]))
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
@@ -144,7 +142,7 @@ def process(month, model_version):
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
-            s = float(s*1000)
+            s = float(s*500)
             s = round(s, 3)
 
             whole_score.append(s)
