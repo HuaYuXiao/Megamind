@@ -94,11 +94,7 @@ def draw_extend(df, month, segID, each_score, save_path):
     ax3.tick_params(axis='y', labelcolor=color_left)
     ax3.set_ylabel('Distance (m)', color=color_left)
     ax3.set_ylim([0, 30])
-
     plt.xticks()
-
-    # otherwise the right y-label is slightly clipped
-    fig.tight_layout()
 
     ax4 = ax3.twinx()  
     
@@ -112,13 +108,15 @@ def draw_extend(df, month, segID, each_score, save_path):
     lns_lower = lns5 + lns6
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower)
+    # otherwise the right y-label is slightly clipped
+    fig.tight_layout()
 
     os.chdir(save_path)
     plt.savefig('PV T2L1_'+month + '_Door_#' + str(segID))
     plt.close('all')
 
 
-def process(month):
+def process(month, model_version):
     csv_path = fr'E:\PV\T2L1\{month}\rawcsv'
     save_path = fr'E:\PV\T2L1\{month}\figure_AI'
 
@@ -128,7 +126,7 @@ def process(month):
     normal, index = get_data(month)
 
     os.chdir(model_path)
-    ai_model = torch.load('PV_T2L1_Door_v1.pt')
+    ai_model = torch.load(model_version)
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -195,13 +193,11 @@ def process(month):
         first_data = each_seq.index[0]
         # 将first_data向前推迟30秒
         first_data = first_data - pd.Timedelta(seconds=30)
-        first_data = first_data.strftime('%Y-%m-%d %H:%M:%S')
 
         # 获取最后一个数据
         last_data = each_seq.index[-1]
         # 将last_data向后推迟30秒
         last_data = last_data + pd.Timedelta(seconds=30)
-        last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
 
         df = find_df(csv_path, first_data, last_data)
         draw_extend(df, month, each_id, each_score, save_path)
@@ -209,7 +205,8 @@ def process(month):
 
 if __name__ == '__main__':
     draw_flag = True
+    model_version = 'PV_T2L1_Door_v2.pt'
 
     for month in months:
         print('processing:', floor, month)
-        process(month)
+        process(month, model_version)
