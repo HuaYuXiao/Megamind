@@ -3,11 +3,11 @@ from define import *
 
 def get_data(month):
     os.chdir(normal_path)
-    normal_name = f'normal_PV_T1L1_Door_{month}.csv'
+    normal_name = f'normal_PV_T2L1_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(index_path)
-    index_name = f'index_PV_T1L1_Door_{month}.csv'
+    index_name = f'index_PV_T2L1_Door_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
@@ -19,7 +19,7 @@ def find_df(csv_path, first_data, last_data):
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace("PV Tower 1 L1_", "").replace(".csv", "")
+        file_date = filename.replace("PV Tower 2 L1_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()  
 
@@ -52,27 +52,18 @@ def find_df(csv_path, first_data, last_data):
             # calculate the abs velocity
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
 
-            df = df.reset_index(level = 0)
-
             return df
                 
     
 def draw_extend(df, month, segID, each_score, save_path):
-    linewidth = 2
     color_left = 'tab:blue'
     color_right = 'tab:red'
 
-    length = len(df['Time'])
-
-    duration = (df['Time'].iloc[-1] - df['Time'].iloc[0]).total_seconds()
-
-    sns.set(rc={'figure.figsize': (25, 15)})
-    sns.set(font_scale=1.5)
     fig, (ax1, ax3) = plt.subplots(2,1, sharex=True)
 
-    lns1 = ax1.plot(df['Door'], linestyle='-', linewidth=linewidth, color='#1F77B4', label='Door')
-    lns2 = ax1.plot(df['Brake'], linestyle='-', linewidth=linewidth, color='#2C9F2C', label='Brake')
-    lns3 = ax1.plot(df['Safety'], linestyle='-', linewidth=linewidth, color='#9467BD', label='Safety')
+    lns1 = ax1.plot(df['Door'], color='#1F77B4', label='Door')
+    lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
+    lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
 
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=color_left)
@@ -82,7 +73,7 @@ def draw_extend(df, month, segID, each_score, save_path):
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()  
     
-    lns4 = ax2.plot(df['Motor'], linestyle='-', linewidth=2, color=color_right, label='Motor')
+    lns4 = ax2.plot(df['Motor'], color=color_right, label='Motor')
     ax2.grid(False)
     # we already handled the x-label with ax1
     ax2.set_ylabel('Motor Current (A)', color=color_right)
@@ -94,37 +85,16 @@ def draw_extend(df, month, segID, each_score, save_path):
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
 
-    plt.title('PV | T1L1 | Door | #' + str(segID) +' | '+
-              str(df['Time'].iloc[0]) +'->' + str(df['Time'].iloc[-1])+
-              ' | duration: '+str(duration)+'s | score: '+str(each_score))
+    plt.title('PV | T2L1 | Door | #' + str(segID) +' | '+
+              str(df.index[0]) +'->' + str(df.index[-1])+
+              '| score: '+str(each_score))
 
-    lns5 = ax3.plot(df['Distance'], linestyle='-', linewidth=2, color=color_left, label='Distance')
+    lns5 = ax3.plot(df['Distance'], color=color_left, label='Distance')
     ax3.grid(False)
     ax3.tick_params(axis='y', labelcolor=color_left)
     ax3.set_ylabel('Distance (m)', color=color_left)
     ax3.set_ylim([0, 30])
-
-    ax3.set_xticks([0, 
-                    0.125*length,
-                    0.25*length,
-                    0.375*length,
-                    0.5*length,
-                    0.625*length,
-                    0.75*length,
-                    0.875*length,
-                    length])
-    ax3.set_xticklabels([(df['Time'].iloc[0]).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.125*duration))).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.25*duration))).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.375*duration))).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.5*duration))).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.625*duration))).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.75*duration))).strftime('%H:%M:%S'),
-                         (df['Time'].iloc[0]+pd.Timedelta(seconds=int(0.875*duration))).strftime('%H:%M:%S'),                                                  
-                         (df['Time'].iloc[-1]).strftime('%H:%M:%S')])
-
-    # otherwise the right y-label is slightly clipped
-    fig.tight_layout()
+    plt.xticks()
 
     ax4 = ax3.twinx()  
     
@@ -138,23 +108,25 @@ def draw_extend(df, month, segID, each_score, save_path):
     lns_lower = lns5 + lns6
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower)
+    # otherwise the right y-label is slightly clipped
+    fig.tight_layout()
 
     os.chdir(save_path)
-    plt.savefig('PV T1L1_'+month + '_Door_#' + str(segID))
+    plt.savefig('PV T2L1_'+month + '_Door_#' + str(segID))
     plt.close('all')
 
 
-def process(month):
-    csv_path = fr'E:\PV\T1L1\{month}\rawcsv'
-    save_path = fr'E:\PV\T1L1\{month}\figure_AI'
+def process(month, model_version):
+    csv_path = fr'E:\PV\T2L1\{month}\rawcsv'
+    save_path = fr'E:\PV\T2L1\{month}\figure_AI'
 
     os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'PV_T1L1_Door_{month}')
+    doorseg_raw = pd.read_pickle(f'PV_T2L1_Door_{month}')
 
     normal, index = get_data(month)
 
     os.chdir(model_path)
-    ai_model = torch.load('PV_T1L1_Door_v1.pt')
+    ai_model = torch.load(model_version)
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -172,8 +144,7 @@ def process(month):
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
-            s *= 1000
-            s = float(s)
+            s = float(s*1000)
             s = round(s, 3)
 
             whole_score.append(s)
@@ -189,6 +160,8 @@ def process(month):
                     plt.title(f'#{k} {s}')
                     plt.legend(['origin', 'reconstruct'])
 
+                    if not os.path.exists(save_path):
+                        os.makedirs(save_path)
                     os.chdir(save_path)
                     plt.savefig(f'#{k}.png')
                     plt.close()
@@ -212,29 +185,27 @@ def process(month):
     for loop in range(len(abnormal_index)):
         each_id = abnormal_index[loop]
         each_seq = doorseg_raw[each_id]
+        each_seq = each_seq.set_index('Time')
         each_score = score[loop]
 
         # 获取第一个数据
-        first_data = each_seq['Time'].iloc[0]
+        first_data = each_seq.index[0]
         # 将first_data向前推迟30秒
         first_data = first_data - pd.Timedelta(seconds=30)
-        first_data = first_data.strftime('%Y-%m-%d %H:%M:%S')
 
         # 获取最后一个数据
-        last_data = each_seq['Time'].iloc[-1]
+        last_data = each_seq.index[-1]
         # 将last_data向后推迟30秒
         last_data = last_data + pd.Timedelta(seconds=30)
-        last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
 
         df = find_df(csv_path, first_data, last_data)
         draw_extend(df, month, each_id, each_score, save_path)
 
-        # loop += 1
-
 
 if __name__ == '__main__':
     draw_flag = True
+    model_version = 'PV_T2L1_Door_v3.pt'
 
     for month in months:
         print('processing:', floor, month)
-        process(month)
+        process(month, model_version)
