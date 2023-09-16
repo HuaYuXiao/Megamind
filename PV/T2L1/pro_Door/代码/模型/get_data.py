@@ -3,7 +3,7 @@ from define import *
 
 def plot_short(test_seq, file_name, i, j):
     plt.plot(test_seq)
-    plt.ylim(0, 1.8)
+    plt.ylim(0, 1)
     # 设置标题和图例
     plt.title(f'{file_name}_{i}-{j}')
 
@@ -65,7 +65,7 @@ def process(month):
 
 if __name__ == '__main__':
     # 是否为测试情况，测试只画图不存csv
-    test_flag = False
+    test_flag = True
 
     for month in months:
         print('processing:', floor, month)

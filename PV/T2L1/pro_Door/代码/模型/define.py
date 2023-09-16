@@ -28,10 +28,10 @@ model_path = r'E:\PV\T2L1\pro_Door\模型'
 
 
 threshold_max = 0.4
-input_size = 50
-lstm_big_size = 25
-lstm_small_size = 12
-fc_size = 5
+input_size = 200
+lstm_big_size = 100
+lstm_small_size = 50
+fc_size = 25
 batch_size = 1024
 epoch = 100
 lr = 0.001
