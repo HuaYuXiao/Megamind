@@ -31,7 +31,7 @@ def seg_door(df):
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
 
     for _, v in doorseg_group:
-        if max(v['Door'])>threshold_max and len(v)>1:
+        if max(v['Door']) > threshold_max and len(v) > duration_threshold:
             DoorSeg_list.append(v)
 
     return DoorSeg_list
@@ -52,7 +52,7 @@ def seg_car(df):
     return CarSeg_list
 
 
-def process(floor, month):
+def process(month):
     input_directory = fr'E:\PV\{floor}\{month}\rawcsv'
     output_directory = fr'E:\PV\{floor}\{month}\pickle'
 
@@ -87,4 +87,4 @@ def process(floor, month):
 if __name__ == '__main__':
     for month in months:
         print('processing:', floor, month)
-        process(floor, month)
+        process(month)
