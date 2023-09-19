@@ -1,14 +1,4 @@
-import os
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-import seaborn as sns
-import warnings
-from tqdm import trange
-import torch
-import torch.nn as nn
-from torch.utils import data
-from tqdm import tqdm
+from define import *
 
 
 def find_df(csv_path, first_data, last_data):
@@ -64,7 +54,7 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
 
     duration = (df['Time'].iloc[-1] - df['Time'].iloc[0]).total_seconds()
 
-    sns.set(rc={'figure.figsize': (25, 15)})
+    sns.set(rc={'图片.figsize': (25, 15)})
     sns.set(font_scale=1.5)
     fig, (ax1, ax3) = plt.subplots(2,1, sharex=True)
 
@@ -151,14 +141,8 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
 
 
 if __name__ == '__main__':
-    warnings.filterwarnings('ignore')
-
     month = '202209'
     draw_flag = False
-    abnormal_threshold = 5
-
-    batch_size = 1024
-    criterion = nn.MSELoss(reduction='sum').cuda()
 
     csv_path = r'E:\QMH\L3\202303\rawcsv'
     save_path = r'E:\QMH\L3\202303\figure_reconstruct'
@@ -202,7 +186,7 @@ if __name__ == '__main__':
                 # 画异常图
                 if s > abnormal_threshold:
                     # 设置图像大小为12x5英寸
-                    plt.figure(figsize=(12, 5))  
+                    plt.figure(figsize=(12, 5))
 
                     plt.plot(each_data[i].cpu().detach().numpy())
                     plt.plot(y_pred[i].cpu().detach().numpy())

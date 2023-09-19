@@ -24,7 +24,7 @@ if __name__ == '__main__':
     criterion = nn.MSELoss().cuda()
 
     normal_path = r'/数据\normal'
-    model_path = r'E:\QMH\L3\pro_door\model\v12'
+    model_path = r'/模型\v12'
 
     # Set the current working directory
     os.chdir(normal_path)
