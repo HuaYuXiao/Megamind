@@ -1,30 +1,9 @@
-from tqdm import trange
-from matplotlib import pyplot as plt
-from torch.utils import data
-import pandas as pd
-import numpy as np
-import torch
-import torch.nn as nn
-import os
-import torch.optim as optim
-
-
+from define import *
 from model import ai_model
 
 
 if __name__ == '__main__':
-    # Set the 模型 hyperparameters
-    input_size = 400
-    lstm_size = 200    
-    fc_size = 100  
-    batch_size = 1024
-    epoch = 100
-    lr = 0.001
-    # Define the loss functions
-    criterion = nn.MSELoss().cuda()
-
-    normal_path = r'/数据\normal'
-    model_path = r'/模型\v12'
+    model_path = r'E:\QMH\L3\pro_Door\模型\v12'
 
     # Set the current working directory
     os.chdir(normal_path)
@@ -75,9 +54,9 @@ if __name__ == '__main__':
 
     # Set the current working directory
     os.chdir(model_path)
-    with open('model_QMH_L3_door_v12.pt', 'wb') as f:
+    with open('QMH_L3_door_v13.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('loss_QMH_L3_door_v12.png')
+    plt.savefig('QMH_L3_door_v13.png')

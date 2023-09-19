@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from tqdm import trange
 from tqdm import tqdm
+import torch.optim as optim
 
 
 warnings.filterwarnings('ignore')
@@ -22,6 +23,14 @@ omit_path = r'E:\QMH\L3\pro_Door\图片\漏报'
 
 
 batch_size = 1024
+# Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 abnormal_threshold = 4.75
+# Set the 模型 hyperparameters
+input_size = 400
+lstm_size = 200
+fc_size = 100
+batch_size = 1024
+epoch = 100
+lr = 0.001
