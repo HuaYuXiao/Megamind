@@ -11,10 +11,13 @@ import warnings
 warnings.filterwarnings('ignore')
 
 pickle_path = r'E:\QMH\L3\pro_Door\pickle'
-fig_path = r'E:\QMH\L3\pro_Door\figure_pt2'
+pt1_path = r'E:\QMH\L3\pro_Door\figure_pt1'
+pt2_path = r'E:\QMH\L3\pro_Door\figure_pt2'
 
 
-# 判断是否为空的阈值
+threshold_length = 200
+threshold_lower = 0.2
+threshold_upper = 0.9
 threshold_max = 1
 window_size = 120
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']

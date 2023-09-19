@@ -1,29 +1,4 @@
-import os
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-import seaborn as sns
-import warnings
-from tqdm import trange
-import platform
-import torch.nn as nn
-from torch.utils import data
-from tqdm import tqdm
-
-
-def check_platform():
-    # Get the name of the current operating system
-    os_name = platform.system()
-
-    # Check the operating system
-    if os_name == "Windows":
-        return 0
-    elif os_name == "Linux":
-        return 1
-    elif os_name == "Darwin":
-        return 2
-    else:
-        print("Unknown operating system:", os_name)
+from define import *
 
 
 def find_df(csv_path, first_data, last_data):
@@ -82,7 +57,7 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
 
     duration = (df['Time'].iloc[-1] - df['Time'].iloc[0]).total_seconds()
 
-    sns.set(rc={'figure.figsize': (fig_L, fig_W)})
+    sns.set(rc={'图片.figsize': (fig_L, fig_W)})
     sns.set(font_scale=fontsize)
     fig, (ax1, ax3) = plt.subplots(2,1, sharex=True)
 
@@ -217,29 +192,13 @@ def find_subseq(seq):
     return each_score, each_cnt
 
 
-if __name__=='__main__':
-    warnings.filterwarnings('ignore')
+def process(month):
 
-    # 判断是否卡顿的國值，200对应10s
-    threshold_length = 200
-    threshold_lower= 0.2
-    threshold_upper = 0.9
 
-    month = '202209'
-
-    if check_platform() == 0:
-        pickle_path = r'E:\QMH\L3\pro_Door\pickle'
-        pickle_name = f'QMH_L3_Door_{month}'
-        csv_path = fr'E:\QMH\L3\{month}\rawcsv'
-        fig_path = fr'E:\QMH\L3\pro_Door\figure_pt1\{month}'
-    elif check_platform() == 2: 
-        pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/pickle'
+    pickle_name = f'QMH_L3_Door_{month}'
+    csv_path = fr'E:\QMH\L3\{month}\rawcsv'
 
     os.chdir(pickle_path)
-    # for file_name in os.listdir(pickle_path):
-    #     if file_name.find('.') == -1:
-    #         print(file_name)
-    #         read_dataset(file_name)
     doorseg_raw = pd.read_pickle(pickle_name)
     abnormal_index, score = read_dataset(doorseg_raw)
 
@@ -273,6 +232,7 @@ if __name__=='__main__':
         loop += 1
 
 
-
-
-
+if __name__ == '__main__':
+    for month in months:
+        print('processing', month)
+        process(month)

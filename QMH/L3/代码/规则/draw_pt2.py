@@ -94,7 +94,7 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
 
     duration = (df['Time'].iloc[-1] - df['Time'].iloc[0]).total_seconds()
 
-    sns.set(rc={'figure.figsize': (fig_L, fig_W)})
+    sns.set(rc={'图片.figsize': (fig_L, fig_W)})
     sns.set(font_scale=fontsize)
     fig, (ax1, ax3) = plt.subplots(2,1, sharex=True)
 
@@ -168,7 +168,7 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower, ncol=2, loc='upper center')
 
-    os.chdir(fig_path)
+    os.chdir(pt2_path)
     plt.savefig('QMH_'+month + '_Door_#' + str(segID))
     plt.close('all')
 
