@@ -65,7 +65,7 @@ def Data_offlinesegment(df, paras, symbol):
         df[i]=df[i].astype('float')
     # print(df.dtypes)
     
-    # use Kalman Filtering to smooth the data 
+    # use Kalman Filtering to smooth the 数据
     smoother = KalmanSmoother(component='level_trend',component_noise={'level': 0.1, 'trend': 0.1})    
     
     # remove the outliers

@@ -1,11 +1,4 @@
-import os
-import pandas as pd
-from tqdm import trange
-import platform
-import matplotlib.pyplot as plt
-import numpy as np
-import seaborn as sns
-import warnings
+from define import *
 
 
 def test_dataset(dataset_raw):
@@ -43,6 +36,9 @@ def find_subseq(test_seq):
 
 
 def find_df(csv_path, first_data, last_data):
+    first_data = first_data.strftime('%Y-%m-%d %H:%M:%S')
+    last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
+
     # 获取文件夹下所有文件列表
     file_list = os.listdir(csv_path)
 
@@ -56,7 +52,7 @@ def find_df(csv_path, first_data, last_data):
         if file_date == date:
             os.chdir(csv_path)
             # 读取CSV文件中的数据
-            df = pd.read_csv(filename, index_col = False)  
+            df = pd.read_csv(filename, index_col=False)
 
             df['Time'] = pd.to_datetime(df['Time'], errors='coerce', format='%Y-%m-%d %H:%M:%S:%f')
             df = df.set_index('Time')
@@ -111,7 +107,6 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color_left)
     ax1.set_ylim([0, 1.6])
 
-
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()  
     
@@ -122,9 +117,6 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     ax2.tick_params(axis='y', labelcolor=color_right)
     ax2.set_ylim([0, 60])
 
-    # Set x-axis major ticks to weekly interval, on Mondays
-    # ax2.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MONDAY))
-
     # set all labels in one legend
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
@@ -133,7 +125,6 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     plt.title('QMH | '+month+' | Door | #' + str(segID) +' | '+
               str(df['Time'].iloc[0]) +'->' + str(df['Time'].iloc[-1])+
               ' | duration: '+str(duration)+'s | score: '+str(each_score)+' ,'+str(each_cnt)+' | problem: '+problem)
-
 
     lns5 = ax3.plot(df['Distance'], linestyle='-', linewidth=linewidth, color=color_left, label='Distance')
     ax3.grid(False)
@@ -168,7 +159,6 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     lns6 = ax4.plot(df['Velocity'], linestyle='-', linewidth=linewidth, color=color_right, label='Velocity')
     ax4.grid(False)
 
-
     ax4.set_ylabel('Velocity (m/s)', color=color_right)
     ax4.tick_params(axis='y', labelcolor=color_right)
     ax4.set_ylim([0, 1.5])
@@ -183,30 +173,12 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     plt.close('all')
 
 
-if __name__=='__main__':
-    warnings.filterwarnings('ignore')
-
-    # 判断是否为空的阈值
-    threshold_max = 1
-    window_size = 120
-
-    month = '202303'
-
-    if platform.system() == "Windows":
-        pickle_path = r'E:\QMH\L3\pro_Door\pickle'
-        pickle_name = f'QMH_L3_Door_{month}'
-        csv_path = fr'E:\QMH\L3\{month}\rawcsv'
-        fig_path = fr'E:\QMH\L3\pro_Door\figure_pt2\{month}'    
-    elif platform.system() == "Darwin": 
-        pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/pickle'
+def process(month):
+    pickle_name = f'QMH_L3_Door_{month}'
+    csv_path = fr'E:\QMH\L3\{month}\rawcsv'
 
     os.chdir(pickle_path)
-    # for file_name in os.listdir(pickle_path):
-    #     if file_name.find('.') == -1:
-    #         print(file_name)
-    #         read_dataset(file_name)
     doorseg_raw = pd.read_pickle(pickle_name)
-    print(pickle_name)
     abnormal_index, score = test_dataset(doorseg_raw)
 
     for loop in trange(len(abnormal_index)):
@@ -222,13 +194,10 @@ if __name__=='__main__':
             first_data = each_seq['Time'].iloc[0]
             # 将first_data向前推迟30秒
             first_data = first_data - pd.Timedelta(seconds=30)
-            first_data = first_data.strftime('%Y-%m-%d %H:%M:%S')
-
             # 获取最后一个数据
             last_data = each_seq['Time'].iloc[-1]
             # 将last_data向后推迟30秒
             last_data = last_data + pd.Timedelta(seconds=30)
-            last_data = last_data.strftime('%Y-%m-%d %H:%M:%S')
 
             df = find_df(csv_path, first_data, last_data)
             draw_extend(df, month, each_id, each_score)
@@ -239,6 +208,7 @@ if __name__=='__main__':
         loop += 1
 
 
-
-
-
+if __name__ == '__main__':
+    for month in months:
+        print('processing:', month)
+        process(month)

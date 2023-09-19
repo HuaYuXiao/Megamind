@@ -37,7 +37,7 @@ def get_abbomal(month):
         abnormal_all = [468, 502, 665, 716, 749, 812, 905, 1020, 1031, 1069, 1129, 1137, 1191, 1625, 1757, 1759, 1801, 2080, 2215, 2235, 2465, 2525, 2589, 2595, 2617, 2646, 2659, 2729, 2753, 2783, 2832, 2876, 2925, 2960, 3158, 3225, 3825, 3944, 5151, 14074, 14996, 16796, 17343, 17456, 17457, 17529, 17593, 17628, 17677, 17832, 17864, 18578, 18630, 18682, 18767, 18768, 19041, 19094, 19095, 19202, 19211, 19216, 19420, 19487, 19587, 19593, 19595, 19631, 22351, 25609, 30346, 30347, 36097, 39712, 41184, 43595, 38, 4884, 1767, 3959, 39, 6803, 2175, 18679, 41, 8099, 2907, 286, 20048, 3954, 469, 20049, 503, 20052, 7264, 666, 29735, 8873, 717, 32975, 11376, 750, 35073, 13664, 813, 36583, 14538, 906, 15322, 907, 18646, 1021, 18679, 1022, 19562, 1032, 1070, 1130, 1138, 1192, 1525, 1526, 1626, 1758, 1760, 1802, 2081, 2216, 2236, 2466, 2526, 2590, 2596, 2619, 2648, 2661, 2731, 2755, 2757, 2785, 2834, 2878, 2927, 2962, 3160, 3227, 3826, 3945, 5152, 14668, 14897, 15246, 15318, 15420, 15457, 15620, 15849, 16350, 16761, 16768, 16787, 17333, 18643, 18670, 18678, 19189, 19225, 19310, 19347, 19357, 19429, 20050, 20191, 21991, 22539, 22652, 22653, 22712, 22725, 22789, 22824, 22873, 23028, 23060, 23774, 23826, 23878, 23963, 23964, 24237, 24290, 24291, 24398, 24407, 24412, 24616, 24683, 24783, 24789, 24791, 24827, 27820, 31078, 36394, 36395, 42566, 46181, 47653, 50067]
         row_count = 50167
 
-    # print(abnormal_list)
+    # print(abnormal_pt1)
 
     return abnormal_pt1, abnormal_all, row_count
 
@@ -87,7 +87,7 @@ def get_score(normal, index):
     return abnormal_evaluate
 
 
-def compare(abnormal_actual, abnormal_evaluate, row_count):
+def get_matrix(abnormal_actual, abnormal_evaluate):
     # 将列表转换为集合
     set_actual = set(abnormal_actual)
     set_evaluate = set(abnormal_evaluate)
@@ -96,15 +96,17 @@ def compare(abnormal_actual, abnormal_evaluate, row_count):
     common_elements = set_actual.intersection(set_evaluate)
     AF_PF = len(common_elements)
 
-    # 错判
-    unique_to_actual = set_actual.difference(set_evaluate)
-    AF_PT = len(unique_to_actual)
+    # # 漏判
+    # unique_to_actual = set_actual.difference(set_evaluate)
+    # AF_PT = len(unique_to_actual)
 
-    # 误判
+    # 错判
     unique_to_evaluate = set_evaluate.difference(set_actual)
     AT_PF = len(unique_to_evaluate)
 
-    matrix = [[AF_PF, AT_PF], [AF_PT, row_count-AF_PF-AT_PF-AF_PT]]
+    # matrix = [[AF_PF, AT_PF], [AF_PT, row_count-AF_PF-AT_PF-AF_PT]]
+
+    matrix = [[AF_PF, AT_PF], [0, 0]]
 
     # print(matrix)
 
@@ -135,7 +137,8 @@ if __name__ == '__main__':
 
     month = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 
-    threshold_list = [4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.75, 6]
+    # threshold_list = [4, 4.25, 4.5, 4.75, 5, 5.25, 5.5]
+    threshold_list = [3, 3.25, 3.5, 3.75]
 
     for abnormal_threshold in threshold_list:
         print('abnormal_threshold =', abnormal_threshold)
@@ -147,7 +150,8 @@ if __name__ == '__main__':
         matrix_all = np.zeros((2, 2))
 
         for each_month in month:
-            abnormal_pt1, abnormal_all, row_count = get_abbomal(each_month)
+            # print('processing:',each_month)
+            abnormal_pt1, abnormal_all, _ = get_abbomal(each_month)
 
             os.chdir(r'E:\QMH\L3\pro_Door\data\normal')
             normal_name = f'normal_QMH_L3_Door_{each_month}.csv'
@@ -159,15 +163,22 @@ if __name__ == '__main__':
 
             abnomal_evaluate = get_score(normal, index)
 
-            each_matrix_pt1 = compare(abnormal_pt1, abnomal_evaluate, row_count)
-            each_matrix_all = compare(abnormal_all, abnomal_evaluate, row_count)
+            each_matrix_pt1 = get_matrix(abnormal_pt1, abnomal_evaluate)
+
+            # print(each_matrix_pt1)
+
+            each_matrix_all = get_matrix(abnormal_all, abnomal_evaluate)
+
+            # print(each_matrix_all)
 
             matrix_pt1 += each_matrix_pt1
             matrix_all += each_matrix_all
 
-        print_matrix(matrix_pt1)
+        matrix_pt1[1, 0] = 233-matrix_pt1[0, 0]
+        matrix_pt1[1, 1] = 339785-matrix_pt1[0, 0]-matrix_pt1[0, 1]-matrix_pt1[1, 0]
 
-        print_matrix(matrix_all)
+        matrix_all[1, 0] = 2357-matrix_all[0, 0]
+        matrix_all[1, 1] = 339785-matrix_all[0, 0]-matrix_all[0, 1]-matrix_all[1, 0]
 
         matrix_mix = np.zeros((2, 2))
         matrix_mix[0, 1] = matrix_all[0, 1]
@@ -175,4 +186,8 @@ if __name__ == '__main__':
         matrix_mix[0, 0] = 2356-matrix_mix[1, 0]
         matrix_mix[1, 1] = 339785-matrix_mix[0, 0]-matrix_mix[0, 1]-matrix_mix[1, 0]
         
+        print_matrix(matrix_pt1)
+        print_matrix(matrix_all)
         print_matrix(matrix_mix)
+
+        print()

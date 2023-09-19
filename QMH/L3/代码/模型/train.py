@@ -13,7 +13,7 @@ from model import ai_model
 
 
 if __name__ == '__main__':
-    # Set the model hyperparameters
+    # Set the 模型 hyperparameters
     input_size = 400
     lstm_size = 200    
     fc_size = 100  
@@ -23,7 +23,7 @@ if __name__ == '__main__':
     # Define the loss functions
     criterion = nn.MSELoss().cuda()
 
-    normal_path = r'E:\QMH\L3\pro_door\data\normal'
+    normal_path = r'/数据\normal'
     model_path = r'E:\QMH\L3\pro_door\model\v12'
 
     # Set the current working directory
@@ -32,14 +32,14 @@ if __name__ == '__main__':
     data1 = pd.read_csv('normal_QMH_L3_Door_202304.csv')
     data2 = pd.read_csv('normal_QMH_L3_Door_202305.csv')
     data3 = pd.read_csv('normal_QMH_L3_Door_202306.csv')
-    # Concatenate the data and convert it to PyTorch FloatTensor
+    # Concatenate the 数据 and convert it to PyTorch FloatTensor
     train_data = torch.FloatTensor(np.array(pd.concat([data1, data2, data3], ignore_index=True)))
-    # Create data loaders for training and testing
+    # Create 数据 loaders for training and testing
     train_iter = data.DataLoader(train_data, batch_size, shuffle=True, drop_last=True)
 
-    # Create an instance of the LSTM AutoEncoder model
+    # Create an instance of the LSTM AutoEncoder 模型
     ai_model = ai_model(input_size, lstm_size, fc_size, batch_size)
-    # Move the model to GPU
+    # Move the 模型 to GPU
     ai_model = ai_model.cuda()
 
     optimizer = optim.Adam(ai_model.parameters(), lr=lr)
@@ -51,7 +51,7 @@ if __name__ == '__main__':
     # Training loop
     for i in trange(epoch):
         for x in train_iter:
-            # Move the input data to the GPU
+            # Move the input 数据 to the GPU
             x = x.cuda()  
             # Forward pass through the ai_model
             y_pred = ai_model(x)  
@@ -65,7 +65,7 @@ if __name__ == '__main__':
             loss.backward()  
             # Store the loss value
             losses.append(loss.cpu().item())  
-            # Update the model parameters using the gradients
+            # Update the 模型 parameters using the gradients
             optimizer.step()  
 
         # Compute the mean loss for the current epoch

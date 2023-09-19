@@ -163,13 +163,13 @@ if __name__ == '__main__':
     if platform.system() == 'Windows':
         pickle_path = r'E:\QMH\L3\pro_door\pickle'
         fig_path = r'E:\QMH\L3\pro_door\figure_watch'
-        normal_path = r'E:\QMH\L3\pro_door\data\normal'
-        index_path = r'E:\QMH\L3\pro_door\data\index'
+        normal_path = r'/数据\normal'
+        index_path = r'/数据\index'
     elif platform.system() == 'Darwin': 
         pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/pickle'
         fig_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/figure_test'
-        normal_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/data/normal'
-        index_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/data/index'
+        normal_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/数据/normal'
+        index_path = r'/Volumes/T7 Shield/QMH/L3/pro_door_new/数据/index'
 
     for file_name in os.listdir(pickle_path):
         if file_name.find('.') == -1:
