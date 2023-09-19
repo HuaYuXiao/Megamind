@@ -20,6 +20,8 @@ pd.set_option('display.float_format', '{:.0f}'.format)
 normal_path = r'E:\QMH\L3\pro_Door\数据\normal'
 index_path = r'E:\QMH\L3\pro_Door\数据\index'
 omit_path = r'E:\QMH\L3\pro_Door\图片\漏报'
+pickle_path = r'E:\QMH\L3\pro_Door\数据\pickle'
+watch_path = r'E:\QMH\L3\pro_door\图片\观测'
 
 
 batch_size = 1024
@@ -31,6 +33,8 @@ abnormal_threshold = 4.75
 input_size = 400
 lstm_size = 200
 fc_size = 100
-batch_size = 1024
 epoch = 100
 lr = 0.001
+# 判断是否为空的阈值
+threshold_max = 0.8
+window_size = 120

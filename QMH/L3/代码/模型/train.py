@@ -3,7 +3,7 @@ from model import *
 
 
 if __name__ == '__main__':
-    model_path = r'E:\QMH\L3\pro_Door\模型\v13'
+    model_path = r'E:\QMH\L3\pro_Door\模型\v14'
 
     # Set the current working directory
     os.chdir(normal_path)
@@ -17,7 +17,7 @@ if __name__ == '__main__':
     train_iter = data.DataLoader(train_data, batch_size, shuffle=True, drop_last=True)
 
     # Create an instance of the LSTM AutoEncoder 模型
-    ai_model = model_v2(input_size, fc_size, batch_size)
+    ai_model = model_v1(input_size, lstm_size, fc_size, batch_size)
     # Move the 模型 to GPU
     ai_model = ai_model.cuda()
 
@@ -54,9 +54,9 @@ if __name__ == '__main__':
 
     # Set the current working directory
     os.chdir(model_path)
-    with open('QMH_L3_door_v13.pt', 'wb') as f:
+    with open('QMH_L3_door_v14.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('QMH_L3_door_v13.png')
+    plt.savefig('QMH_L3_door_v14.png')

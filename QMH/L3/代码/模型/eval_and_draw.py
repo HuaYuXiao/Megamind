@@ -8,23 +8,23 @@ def find_df(csv_path, first_data, last_data):
     for filename in file_list:
         file_date = filename.replace("QM L3_", "").replace(".csv", "")
         # 转换为日期格式
-        file_date = pd.to_datetime(file_date).date()  
+        file_date = pd.to_datetime(file_date).date()
 
         date = pd.to_datetime(first_data).date()
 
         if file_date == date:
             os.chdir(csv_path)
             # 读取CSV文件中的数据
-            df = pd.read_csv(filename, index_col = False)  
+            df = pd.read_csv(filename, index_col=False)
 
+            df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
             df['Time'] = pd.to_datetime(df['Time'], errors='coerce', format='%Y-%m-%d %H:%M:%S:%f')
             df = df.set_index('Time')
-
             # 根据时间段提取对应的数据，数据中的时间列为'Time'
-            df = df.loc[first_data : last_data]
+            df = df.loc[first_data: last_data]
 
             # convert object to float
-            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Resv-1', 'Resv-2', 'Resv-3', 'Distance']:
+            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
 
             df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
@@ -39,17 +39,17 @@ def find_df(csv_path, first_data, last_data):
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
 
             return df
-                
-    
-def draw_extend(df, month, segID, each_score=0, each_cnt=0):
+
+
+def draw_extend(df, month, segID, each_score):
     color_left = 'tab:blue'
     color_right = 'tab:red'
 
-    fig, (ax1, ax3) = plt.subplots(2,1, sharex=True)
+    fig, (ax1, ax3) = plt.subplots(2, 1, sharex=True)
 
-    lns1 = ax1.plot(df['Door'], color='#1F77B4', label='Door')
     lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
     lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
+    lns1 = ax1.plot(df['Door'], color='#1F77B4', label='Door')
 
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=color_left)
@@ -57,8 +57,7 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     ax1.set_ylim([0, 2])
 
     # instantiate a second axes that shares the same x-axis
-    ax2 = ax1.twinx()  
-    
+    ax2 = ax1.twinx()
     lns4 = ax2.plot(df['Motor'], color=color_right, label='Motor')
     ax2.grid(False)
     # we already handled the x-label with ax1
@@ -71,24 +70,21 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
 
-    plt.title('QMH | '+month+' | Door | #' + str(segID) +' | score: '+str(each_score)+' ,'+str(each_cnt))
+    plt.title('QMH | ' + month + ' | Door | #' + str(segID) + ' | score: ' + str(each_score))
 
     lns5 = ax3.plot(df['Distance'], color=color_left, label='Distance')
     ax3.grid(False)
     ax3.tick_params(axis='y', labelcolor=color_left)
     ax3.set_ylabel('Distance (m)', color=color_left)
     ax3.set_ylim([0, 30])
-
-    ax3.set_xticks()
+    plt.xticks()
 
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
-    ax4 = ax3.twinx()  
-    
+    ax4 = ax3.twinx()
     lns6 = ax4.plot(df['Velocity'], color=color_right, label='Velocity')
     ax4.grid(False)
-
     ax4.set_ylabel('Velocity (m/s)', color=color_right)
     ax4.tick_params(axis='y', labelcolor=color_right)
     ax4.set_ylim([0, 1.5])
@@ -99,13 +95,12 @@ def draw_extend(df, month, segID, each_score=0, each_cnt=0):
 
     save_path = r'E:\QMH\L3\pro_Door\图片\AI'
     os.chdir(save_path)
-    plt.savefig('QMH_'+month + '_Door_#' + str(segID))
+    plt.savefig('QMH_' + month + '_Door_#' + str(segID))
     plt.close('all')
 
 
 def process(month):
     csv_path = fr'E:\QMH\L3\{month}\rawcsv'
-    pickle_path = r'E:\QMH\L3\pro_Door\数据\pickle'
     os.chdir(pickle_path)
     doorseg_raw = pd.read_pickle(f'QMH_L3_Door_{month}')
 
@@ -118,10 +113,10 @@ def process(month):
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
-    os.chdir(r'E:\QMH\L3\pro_Door\模型\v13')
-    ai_model = torch.load('QMH_L3_door_v13.pt')
-    ai_model = ai_model.cuda()
-    ai_model.eval()
+    os.chdir(r'E:\QMH\L3\pro_Door\模型\v9')
+    model_v1 = torch.load('model_QMH_L3_door_v9.pt')
+    model_v1 = model_v1.cuda()
+    model_v1.eval()
 
     test_data = torch.FloatTensor(np.array(normal))
     test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
@@ -131,12 +126,13 @@ def process(month):
     k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
-        y_pred = ai_model(each_data)
+        y_pred = model_v1(each_data)
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
+            s = float(s)
             s = round(s, 3)
 
             whole_score.append(s)
@@ -152,21 +148,21 @@ def process(month):
         cnt += 1
 
     abnormal_index = [item for sublist in abnormal_index for item in sublist]
-    score = [float(array) if array.ndim == 0 else [float(item) for item in array] for array in score]
 
-    print(len(abnormal_index), normal_name)
+    print(len(abnormal_index))
     print(abnormal_index)
     print(score)
 
     for loop in trange(len(abnormal_index)):
         each_id = abnormal_index[loop]
         each_seq = doorseg_raw[each_id]
+        each_seq = each_seq.set_index('Time')
         each_score = score[loop]
 
         # 获取DataFrame中某一列非零项的个数
         nonzero_count = len(each_seq[each_seq['Door'] > 0])
 
-        if nonzero_count > len(each_seq) / 2:
+        if nonzero_count > len(each_seq)/2:
             # 获取第一个数据
             first_data = each_seq.index[0]
             # 将first_data向前推迟30秒
