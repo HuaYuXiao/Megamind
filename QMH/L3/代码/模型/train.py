@@ -1,9 +1,9 @@
 from define import *
-from model import ai_model
+from model import *
 
 
 if __name__ == '__main__':
-    model_path = r'E:\QMH\L3\pro_Door\模型\v12'
+    model_path = r'E:\QMH\L3\pro_Door\模型\v13'
 
     # Set the current working directory
     os.chdir(normal_path)
@@ -17,7 +17,7 @@ if __name__ == '__main__':
     train_iter = data.DataLoader(train_data, batch_size, shuffle=True, drop_last=True)
 
     # Create an instance of the LSTM AutoEncoder 模型
-    ai_model = ai_model(input_size, lstm_size, fc_size, batch_size)
+    ai_model = model_v2(input_size, fc_size, batch_size)
     # Move the 模型 to GPU
     ai_model = ai_model.cuda()
 
