@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 
+
 class Autoencoder(nn.Module):
     def __init__(self, input_dim, encoding_dim):
         super(Autoencoder, self).__init__()
@@ -20,7 +21,3 @@ class Autoencoder(nn.Module):
         encoded = self.encoder(x)
         decoded = self.decoder(encoded)
         return decoded
-
-def create_autoencoder(input_dim, encoding_dim):
-    model = Autoencoder(input_dim, encoding_dim)
-    return model
