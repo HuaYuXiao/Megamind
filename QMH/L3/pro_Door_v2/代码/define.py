@@ -23,15 +23,17 @@ pd.set_option('display.float_format', '{:.0f}'.format)
 normal_path = r'E:\QMH\L3\pro_Door\数据\normal'
 pickle_path = r'E:\QMH\L3\pro_Door\数据\pickle'
 model_path = r'E:\QMH\L3\pro_Door_v2\模型'
-feature_path = r'E:\QMH\L3\pro_Door_v2\数据'
+feature_path = r'E:\QMH\L3\pro_Door_v3\数据'
 
 
 # Define the loss functions
 criterion = nn.MSELoss()
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 abnormal_threshold = 4.75
-# Set the 模型 hyperparameters
-encoding_dim = 64
+# 输入特征维度
+input_dim = 5
+medium_size = 4
+encoding_dim = 3
 batch_size = 32
-epochs = 200
+epochs = 100
 learning_rate = 0.001

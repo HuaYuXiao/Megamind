@@ -5,7 +5,7 @@ from model import *
 def pre_data():
     os.chdir(feature_path)
     # 定义CSV文件列表
-    csv_files = ['door_feature_202304.csv', 'door_feature_202305.csv', 'door_feature_202306.csv']  # 替换成你的CSV文件名称
+    csv_files = ['door_feature_202304.csv', 'door_feature_202305.csv', 'door_feature_202306.csv']
 
     # 初始化一个空的DataFrame列表
     data_frames = []
@@ -13,33 +13,28 @@ def pre_data():
     # 遍历CSV文件列表，加载数据并存储在DataFrame列表中
     for file in csv_files:
         data = pd.read_csv(file)
+        data = data.iloc[:, 1:6]
+        for i in ['Mean', 'Std', 'Skew', 'Kurt', 'AUC']:
+            data[i] = data[i]/data[i].max()
+
         data_frames.append(data)
 
     # 合并DataFrame列表中的数据
     combined_data = pd.concat(data_frames, ignore_index=True)
 
-    # 数据预处理
-    scaler = MinMaxScaler()
-    data_scaled = scaler.fit_transform(combined_data)
-
-    return data_scaled
+    return combined_data
 
 
 if __name__ == '__main__':
     data_scaled = pre_data()
-
-    # 输入特征维度
-    input_dim = data_scaled.shape[1]  
-
-    # 创建自编码器模型
-    model = Autoencoder(input_dim, encoding_dim)
-
     # 转换数据为PyTorch张量
+    data_scaled = data_scaled.values
     data_tensor = torch.FloatTensor(data_scaled)
-
     # 创建数据加载器
     data_loader = DataLoader(TensorDataset(data_tensor), batch_size=batch_size, shuffle=True)
 
+    # 创建自编码器模型
+    model = Autoencoder(input_dim, medium_size, encoding_dim)
     optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
     # 存储损失函数值
@@ -57,11 +52,11 @@ if __name__ == '__main__':
 
     os.chdir(model_path)
     # 保存模型权重
-    torch.save(model.state_dict(), 'QM_L3_door_v16.pth')
+    torch.save(model.state_dict(), 'QM_L3_door_v17.pth')
     # 保存损失函数曲线图
     plt.plot(range(1, epochs + 1), losses)
     plt.xlabel('Epoch')
     plt.ylabel('Loss')
     plt.title('Training Loss Curve')
-    plt.savefig('QM_L3_door_v16.png')
+    plt.savefig('QM_L3_door_v17.png')
     plt.close('all')

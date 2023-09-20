@@ -16,14 +16,13 @@ def pre_data():
 
 
 if __name__ == '__main__':
-    model_version = 'QM_L3_door_v16.pth'
+    model_version = 'QM_L3_door_v17.pth'
     test_data = pre_data()
 
-    # 创建自编码器模型并加载权重
-    input_dim = test_data.shape[1]  # 输入特征维度
-    model = Autoencoder(input_dim, encoding_dim)
+    model = Autoencoder(input_dim, medium_size, encoding_dim)
+    # 加载训练好的模型权重
     os.chdir(model_path)
-    model.load_state_dict(torch.load(model_version))  # 加载训练好的模型权重
+    model.load_state_dict(torch.load(model_version))
 
     # 转换数据为PyTorch张量
     test_tensor = torch.FloatTensor(test_data)
