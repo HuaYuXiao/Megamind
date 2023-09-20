@@ -6,12 +6,13 @@ import torch
 import torch.nn as nn
 from torch.utils import data
 import matplotlib.pyplot as plt
-import seaborn as sns
 from tqdm import trange
 from tqdm import tqdm
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
 from scipy.stats import skew,kurtosis
+from sklearn.preprocessing import MinMaxScaler
+import torch.nn.functional as F
 
 
 warnings.filterwarnings('ignore')
@@ -23,20 +24,17 @@ normal_path = r'E:\QMH\L3\pro_Door\数据\normal'
 index_path = r'E:\QMH\L3\pro_Door\数据\index'
 omit_path = r'E:\QMH\L3\pro_Door\图片\漏报'
 pickle_path = r'E:\QMH\L3\pro_Door\数据\pickle'
-watch_path = r'E:\QMH\L3\pro_door\图片\观测'
+model_path = r'E:\QMH\L3\pro_Door_v2\模型'
 feature_path = r'E:\QMH\L3\pro_Door_v2\数据'
 
-batch_size = 1024
+
 # Define the loss functions
-criterion = nn.MSELoss(reduction='sum').cuda()
+criterion = nn.MSELoss()
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
-abnormal_threshold = 4.75
+months = ['202304', '202305', '202306']
+# abnormal_threshold = 4.75
 # Set the 模型 hyperparameters
-input_size = 400
-lstm_size = 200
-fc_size = 100
-epoch = 100
-lr = 0.001
-# 判断是否为空的阈值
-threshold_max = 0.8
-window_size = 120
+encoding_dim = 64
+batch_size = 32
+epochs = 50
+learning_rate = 0.001

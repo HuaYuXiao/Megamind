@@ -8,7 +8,7 @@ def process(month):
     dataset = dataset_raw.copy()
     df = pd.DataFrame(columns=['Mean', 'Std','Skew','Kurt','AUC']) 
 
-    for i in range(len(dataset)):
+    for i in trange(len(dataset)):
         temp_data = dataset.iloc[i,0:120] 
         df.loc[i, 'Mean'] = round(np.mean(temp_data), 3)
         df.loc[i, 'Std'] = round(np.std(temp_data), 3)
