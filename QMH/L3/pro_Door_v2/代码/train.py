@@ -57,11 +57,11 @@ if __name__ == '__main__':
 
     os.chdir(model_path)
     # 保存模型权重
-    torch.save(model.state_dict(), 'QM_L3_door_v15.pth')
+    torch.save(model.state_dict(), 'QM_L3_door_v16.pth')
     # 保存损失函数曲线图
-    plt.plot(range(1, epochs + 1), losses, marker='o')
+    plt.plot(range(1, epochs + 1), losses)
     plt.xlabel('Epoch')
     plt.ylabel('Loss')
     plt.title('Training Loss Curve')
-    plt.savefig('loss_curve.png')
+    plt.savefig('QM_L3_door_v16.png')
     plt.close('all')

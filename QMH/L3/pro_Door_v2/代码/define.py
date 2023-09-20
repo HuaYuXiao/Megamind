@@ -29,9 +29,9 @@ feature_path = r'E:\QMH\L3\pro_Door_v2\数据'
 # Define the loss functions
 criterion = nn.MSELoss()
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
-# abnormal_threshold = 4.75
+abnormal_threshold = 4.75
 # Set the 模型 hyperparameters
 encoding_dim = 64
 batch_size = 32
-epochs = 50
+epochs = 200
 learning_rate = 0.001
