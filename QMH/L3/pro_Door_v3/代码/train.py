@@ -4,7 +4,7 @@ from define import *
 def pre_data():
     os.chdir(feature_path)
     # 定义CSV文件列表
-    csv_files = ['door_feature_202212.csv']
+    csv_files = ['door_feature_202209.csv']
 
     # 初始化一个空的DataFrame列表
     data_frames = []
