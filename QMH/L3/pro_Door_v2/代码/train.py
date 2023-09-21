@@ -34,7 +34,7 @@ if __name__ == '__main__':
     data_loader = DataLoader(TensorDataset(data_tensor), batch_size=batch_size, shuffle=True)
 
     # 创建自编码器模型
-    model = Autoencoder(input_dim, medium_size, encoding_dim)
+    model = Autoencoder(input_dim, encoding_dim)
     optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
     # 存储损失函数值
@@ -52,11 +52,11 @@ if __name__ == '__main__':
 
     os.chdir(model_path)
     # 保存模型权重
-    torch.save(model.state_dict(), 'QM_L3_door_v17.pth')
+    torch.save(model.state_dict(), 'QM_L3_door_v18.pth')
     # 保存损失函数曲线图
     plt.plot(range(1, epochs + 1), losses)
     plt.xlabel('Epoch')
     plt.ylabel('Loss')
     plt.title('Training Loss Curve')
-    plt.savefig('QM_L3_door_v17.png')
+    plt.savefig('QM_L3_door_v18.png')
     plt.close('all')
