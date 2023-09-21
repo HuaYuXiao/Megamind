@@ -126,13 +126,15 @@ def process(month):
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
         y_pred = model(each_data)
+        # 使用pad函数补零，在每个维度上分别补0个和1个
+        y_pred = F.pad(y_pred, (0, 1))
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s, 3)
+            s = round(s/10, 3)
 
             whole_score.append(s)
 
@@ -181,7 +183,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    model_version = 'QMH_L3_door4_v2.pt'
+    model_version = 'QMH_L3_door4_v3.pt'
 
     for month in months:
         print('processing:', month)

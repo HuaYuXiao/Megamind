@@ -51,8 +51,6 @@ if __name__ == '__main__':
             x = x.cuda()  
             # Forward pass through the ai_model
             y_pred = ai_model(x)
-            # 目标形状
-            target_shape = (batch_size, input_size)
             # 使用pad函数补零，在每个维度上分别补0个和1个
             y_pred = F.pad(y_pred, (0, 1))
             # Remove unnecessary dimensions from the predictions

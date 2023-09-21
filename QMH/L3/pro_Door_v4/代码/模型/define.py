@@ -11,6 +11,7 @@ from tqdm import trange
 from tqdm import tqdm
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
+import torch.nn.functional as F
 
 
 warnings.filterwarnings('ignore')
@@ -29,10 +30,11 @@ batch_size = 512
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
-abnormal_threshold = 4.75
+months = ['202211', '202212', '202301', '202302', '202303']
+abnormal_threshold = 3.5
 # Set hyperparameters
 kernel_size = 7
 stride = 2
 input_size = 400
-epoch = 500
+epoch = 100
 lr = 0.001
