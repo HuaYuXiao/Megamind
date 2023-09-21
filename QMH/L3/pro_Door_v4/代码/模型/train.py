@@ -8,8 +8,11 @@ def pre_data():
     data1 = pd.read_csv('normal_QMH_L3_Door_202304.csv')
     data2 = pd.read_csv('normal_QMH_L3_Door_202305.csv')
     data3 = pd.read_csv('normal_QMH_L3_Door_202306.csv')
-    # Concatenate the 数据 and convert it to PyTorch FloatTensor
-    train_data = torch.FloatTensor(np.array(pd.concat([data1, data2, data3], ignore_index=True)))
+    # Concatenate the 数据
+    train_data = pd.concat([data1, data2, data3], ignore_index=True)
+    train_data = np.array(train_data)
+    # convert it to PyTorch FloatTensor
+    train_data = torch.FloatTensor(train_data)
     # Create 数据 loaders for training and testing
     train_iter = data.DataLoader(train_data, batch_size, shuffle=True, drop_last=True)
 
@@ -19,19 +22,19 @@ def pre_data():
 def save_model(ai_model, epoch_loss):
     # Set the current working directory
     os.chdir(model_path)
-    with open('QMH_L3_door4_v1.pt', 'wb') as f:
+    with open('QMH_L3_door4_v2.pt', 'wb') as f:
         torch.save(ai_model, f)
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('QMH_L3_door4_v1.png')
+    plt.savefig('QMH_L3_door4_v2.png')
 
 
 if __name__ == '__main__':
     train_iter = pre_data()
 
     # Create an instance of the LSTM AutoEncoder 模型
-    ai_model = AutoEncoder(batch_size)
+    ai_model = AutoEncoder(kernel_size, stride, batch_size)
     # Move the 模型 to GPU
     ai_model = ai_model.cuda()
 
@@ -71,6 +74,3 @@ if __name__ == '__main__':
         losses = [] 
 
     save_model(ai_model, epoch_loss)
-
-
-
