@@ -93,9 +93,8 @@ def draw_extend(df, month, segID, each_score):
     labs_lower = [l.get_label() for l in lns_lower]
     ax4.legend(lns_lower, labs_lower)
 
-    save_path = r'E:\QMH\L3\pro_Door\图片\AI'
     os.chdir(save_path)
-    plt.savefig('QMH_' + month + '_Door_#' + str(segID))
+    plt.savefig(f'QMH_{month} _Door_#{segID}.png')
     plt.close('all')
 
 
@@ -113,10 +112,10 @@ def process(month):
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
-    os.chdir(r'E:\QMH\L3\pro_Door\模型\v9')
-    model_v1 = torch.load('model_QMH_L3_door_v9.pt')
-    model_v1 = model_v1.cuda()
-    model_v1.eval()
+    os.chdir(model_path)
+    model = torch.load(model_version)
+    model = model.cuda()
+    model.eval()
 
     test_data = torch.FloatTensor(np.array(normal))
     test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
@@ -126,7 +125,7 @@ def process(month):
     k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
-        y_pred = model_v1(each_data)
+        y_pred = model(each_data)
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
@@ -182,6 +181,8 @@ def process(month):
 
 
 if __name__ == '__main__':
+    model_version = 'QMH_L3_door4_v2.pt'
+
     for month in months:
         print('processing:', month)
         process(month)

@@ -21,8 +21,8 @@ pd.set_option('display.float_format', '{:.0f}'.format)
 normal_path = r'E:\QMH\L3\pro_Door\数据\normal'
 index_path = r'E:\QMH\L3\pro_Door\数据\index'
 pickle_path = r'E:\QMH\L3\pro_Door\数据\pickle'
-watch_path = r'E:\QMH\L3\pro_Door_v4\图片\观测'
 model_path = r'E:\QMH\L3\pro_Door_v4\模型'
+save_path = r'E:\QMH\L3\pro_Door_v4\图片\AI'
 
 
 batch_size = 512
