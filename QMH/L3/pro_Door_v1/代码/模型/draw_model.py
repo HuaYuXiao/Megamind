@@ -1,13 +1,4 @@
-import os
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-from scipy.stats import gaussian_kde
-import warnings
-import torch
-import torch.nn as nn
-from torch.utils import data
-from tqdm import tqdm
+from define import *
 
 
 def get_score(month):
@@ -63,6 +54,7 @@ def draw_scatter(y_data, month, scatter_path):
     plt.savefig(f'Scatter_{month}.png')
 
     plt.close('all')
+
 
 
 def draw_KDE(y_data, month, KDE_path):
@@ -122,19 +114,9 @@ def process(month, scatter_path, KDE_path):
 
 
 if __name__ == '__main__':
-    warnings.filterwarnings('ignore')
-
-    month = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
-
-    scatter_path = r'E:\QMH\L3\pro_Door\result\scatter'
-    KDE_path = r'E:\QMH\L3\pro_Door\result\KDE'
-
-    batch_size = 1024
-    criterion = nn.MSELoss(reduction='sum').cuda()
-
     all_score = []
 
-    for each_month in month:
+    for each_month in months:
         print('processing: '+each_month)
         whole_score = process(each_month, scatter_path, KDE_path)
         all_score += whole_score

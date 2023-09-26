@@ -10,6 +10,8 @@ import seaborn as sns
 from tqdm import trange
 from tqdm import tqdm
 import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
+from scipy.stats import gaussian_kde
 
 
 warnings.filterwarnings('ignore')
@@ -22,6 +24,8 @@ index_path = r'E:\QMH\L3\pro_Door\数据\index'
 omit_path = r'E:\QMH\L3\pro_Door\图片\漏报'
 pickle_path = r'E:\QMH\L3\pro_Door\数据\pickle'
 watch_path = r'E:\QMH\L3\pro_door\图片\观测'
+scatter_path = r'E:\QMH\L3\pro_Door\result\scatter'
+KDE_path = r'E:\QMH\L3\pro_Door\result\KDE'
 
 
 batch_size = 1024
