@@ -26,15 +26,16 @@ model_path = r'E:\QMH\L3\pro_Door_v4\模型'
 save_path = r'E:\QMH\L3\pro_Door_v4\图片\AI'
 
 
+months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 batch_size = 512
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
-months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
-months = ['202211', '202212', '202301', '202302', '202303']
-abnormal_threshold = 3.5
-# Set hyperparameters
-kernel_size = 7
-stride = 2
 input_size = 400
+# Set hyperparameters
+channel_big = 32
+channel_small = 16
+kernel_size = 30
+stride = 12
 epoch = 100
 lr = 0.001
+abnormal_threshold = 3.5

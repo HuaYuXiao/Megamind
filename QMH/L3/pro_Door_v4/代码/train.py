@@ -22,19 +22,19 @@ def pre_data():
 def save_model(ai_model, epoch_loss):
     # Set the current working directory
     os.chdir(model_path)
-    with open('QMH_L3_door4_v3.pt', 'wb') as f:
+    with open('QMH_L3_door4_v4.pt', 'wb') as f:
         torch.save(ai_model, f)
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('QMH_L3_door4_v3.png')
+    plt.savefig('QMH_L3_door4_v4.png')
 
 
 if __name__ == '__main__':
     train_iter = pre_data()
 
     # Create an instance of the LSTM AutoEncoder 模型
-    ai_model = AutoEncoder(kernel_size, stride, batch_size)
+    ai_model = AutoEncoder()
     # Move the 模型 to GPU
     ai_model = ai_model.cuda()
 
@@ -52,7 +52,8 @@ if __name__ == '__main__':
             # Forward pass through the ai_model
             y_pred = ai_model(x)
             # 使用pad函数补零，在每个维度上分别补0个和1个
-            y_pred = F.pad(y_pred, (0, 1))
+            output_size = y_pred.size(1)
+            y_pred = F.pad(y_pred, (0, input_size-output_size))
             # Remove unnecessary dimensions from the predictions
             y_pred = y_pred.squeeze()  
             # # Clear the gradients of the optimizer
