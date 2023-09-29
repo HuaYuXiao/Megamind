@@ -32,10 +32,10 @@ batch_size = 512
 criterion = nn.MSELoss(reduction='sum').cuda()
 input_size = 400
 # Set hyperparameters
-channel_big = 32
-channel_small = 16
+channel_big = 256
+channel_small = 128
 kernel_size = 30
 stride = 12
-epoch = 100
+epoch = 200
 lr = 0.001
 abnormal_threshold = 3.5

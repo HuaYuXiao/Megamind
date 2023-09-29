@@ -127,7 +127,8 @@ def process(month):
         each_data = each_data.cuda()
         y_pred = model(each_data)
         # 使用pad函数补零，在每个维度上分别补0个和1个
-        y_pred = F.pad(y_pred, (0, 1))
+        output_size = y_pred.size(1)
+        y_pred = F.pad(y_pred, (0, input_size - output_size))
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
@@ -150,41 +151,33 @@ def process(month):
 
     abnormal_index = [item for sublist in abnormal_index for item in sublist]
 
-    print(len(abnormal_index))
-    print(abnormal_index)
-    print(score)
+    # 创建一个字典，整合 abnormal_index 和 score
+    abnormal_score_dict = {}
+    for idx, scr in zip(abnormal_index, score):
+        abnormal_score_dict[idx] = scr
+    print(len(abnormal_index), abnormal_score_dict)
 
-    for loop in trange(len(abnormal_index)):
-        each_id = abnormal_index[loop]
+    for each_id in trange(len(abnormal_score_dict)):
         each_seq = doorseg_raw[each_id]
         each_seq = each_seq.set_index('Time')
-        each_score = score[loop]
+        each_score = abnormal_score_dict[each_id]
 
         # 获取DataFrame中某一列非零项的个数
         nonzero_count = len(each_seq[each_seq['Door'] > 0])
 
-        if nonzero_count > len(each_seq)/2:
-            # 获取第一个数据
-            first_data = each_seq.index[0]
-            # 将first_data向前推迟30秒
-            first_data = first_data - pd.Timedelta(seconds=30)
-            # 获取最后一个数据
-            last_data = each_seq.index[-1]
-            # 将last_data向后推迟30秒
-            last_data = last_data + pd.Timedelta(seconds=30)
-
+        if nonzero_count > len(each_seq) / 2:
+            # 获取第一个数据，将first_data向前推迟30秒
+            first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
+            # 获取最后一个数据，将last_data向后推迟30秒
+            last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
             df = find_df(csv_path, first_data, last_data)
             draw_extend(df, month, each_id, each_score)
-
         else:
             print(each_id, 'error: unexpected NaN')
 
-        loop += 1
-
 
 if __name__ == '__main__':
-    model_version = 'QMH_L3_door4_v3.pt'
-
+    model_version = 'QMH_L3_door4_v5.pt'
     for month in months:
         print('processing:', month)
         process(month)
