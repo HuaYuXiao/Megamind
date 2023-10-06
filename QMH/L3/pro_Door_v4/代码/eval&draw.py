@@ -1,4 +1,4 @@
-from 代码.define import *
+from define import *
 
 
 def find_df(csv_path, first_data, last_data):
@@ -122,7 +122,6 @@ def process(month):
 
     whole_score = []
 
-    k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
         y_pred = model(each_data)
@@ -132,7 +131,6 @@ def process(month):
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
-            k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
             s = round(s/10, 3)
@@ -157,23 +155,17 @@ def process(month):
         abnormal_score_dict[idx] = scr
     print(len(abnormal_index), abnormal_score_dict)
 
-    for each_id in trange(len(abnormal_score_dict)):
+    # 使用 for 循环遍历字典
+    for each_id, each_score in abnormal_score_dict.items():
         each_seq = doorseg_raw[each_id]
         each_seq = each_seq.set_index('Time')
-        each_score = abnormal_score_dict[each_id]
 
-        # 获取DataFrame中某一列非零项的个数
-        nonzero_count = len(each_seq[each_seq['Door'] > 0])
-
-        if nonzero_count > len(each_seq) / 2:
-            # 获取第一个数据，将first_data向前推迟30秒
-            first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
-            # 获取最后一个数据，将last_data向后推迟30秒
-            last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
-            df = find_df(csv_path, first_data, last_data)
-            draw_extend(df, month, each_id, each_score)
-        else:
-            print(each_id, 'error: unexpected NaN')
+        # 获取第一个数据，将first_data向前推迟30秒
+        first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
+        # 获取最后一个数据，将last_data向后推迟30秒
+        last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
+        df = find_df(csv_path, first_data, last_data)
+        draw_extend(df, month, each_id, each_score)
 
 
 if __name__ == '__main__':
