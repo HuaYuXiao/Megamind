@@ -1,9 +1,9 @@
 from define import *
 
 
-def plot_short(test_seq, file_name, i, j):
+def plot(test_seq, file_name, i, j):
     plt.plot(test_seq)
-    plt.ylim(0, 5)
+    plt.ylim(0, 1)
     # 设置标题和图例
     plt.title(f'{file_name}_{i}-{j}')
 
@@ -20,12 +20,12 @@ def save_csv(file_name, normal, index):
     normal.fillna(0, inplace=True)
     os.chdir(normal_path)
     normal.to_csv('normal_'+file_name+'.csv', index=False)
-    print('normal saved')
+    print('数据已保存')
 
     index = pd.DataFrame(index)
     os.chdir(index_path)
     index.to_csv('index_'+file_name+'.csv', index=False)
-    print('index saved')
+    print('编号已保存')
 
 
 def process(month):
@@ -52,11 +52,13 @@ def process(month):
                     if len(segment) < input_size:
                         num_zeros_to_add = input_size-len(segment)
                         segment += [0]*num_zeros_to_add
+                    # 对数据进行归一化
+                    segment = [x / max(segment) for x in segment]
                     normal += segment
                     index.append(i)
                     
                     if test_flag:
-                        plot_short(segment, file_name, i, int(j/input_size))
+                        plot(segment, file_name, i, int(j/input_size))
 
     if not test_flag:
         normal = np.array(normal).reshape(-1, input_size)
@@ -68,5 +70,5 @@ if __name__ == '__main__':
     test_flag = False
 
     for month in months:
-        print('processing:', floor, month)
+        print('处理中', floor, month)
         process(month)
