@@ -54,7 +54,33 @@ def find_df(csv_path, first_data, last_data):
 
             return df
                 
-    
+
+def save_xlsx(month, abnormal_index, score):
+    # 检查文件是否已存在，如果存在则加载它
+    if os.path.exists(os.path.join(result_path, result_name)):
+        workbook = openpyxl.load_workbook(os.path.join(result_path, result_name))
+    else:
+        # 如果文件不存在，则创建一个新的Excel工作簿
+        workbook = openpyxl.Workbook()
+
+    # 检查工作表是否已存在，如果存在则获取它，否则创建一个新的工作表
+    if month in workbook.sheetnames:
+        worksheet = workbook[month]
+    else:
+        worksheet = workbook.create_sheet(title=month)
+
+    # 将列表数据写入工作表的不同列
+    for index, value in enumerate(abnormal_index, start=1):
+        worksheet.cell(row=index, column=1, value=value)
+
+    for index, value in enumerate(score, start=1):
+        worksheet.cell(row=index, column=2, value=value)
+
+    # 保存工作簿为一个xlsx文件
+    os.chdir(result_path)
+    workbook.save(result_name)
+
+
 def draw_extend(df, month, segID, each_score, save_path):
     color_left = 'tab:blue'
     color_right = 'tab:red'
@@ -115,12 +141,6 @@ def draw_extend(df, month, segID, each_score, save_path):
 
 
 def process(month, model_version):
-    csv_path = fr'E:\WCH\L1\{month}\rawcsv'
-    save_path = fr'E:\WCH\L1\{month}\figure_AI'
-
-    os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'WCH_L1_Door_{month}')
-
     normal, index = get_data(month)
 
     os.chdir(model_path)
@@ -158,6 +178,7 @@ def process(month, model_version):
                     plt.title(f'#{k} {s}')
                     plt.legend(['origin', 'reconstruct'])
 
+                    save_path = fr'E:\WCH\L1\{month}\figure_AI'
                     if not os.path.exists(save_path):
                         os.makedirs(save_path)
                     os.chdir(save_path)
@@ -180,6 +201,10 @@ def process(month, model_version):
     print(abnormal_index)
     print(score)
 
+    save_xlsx(month, abnormal_index, score)
+
+    os.chdir(pickle_path)
+    doorseg_raw = pd.read_pickle(f'WCH_L1_Door_{month}')
     for loop in range(len(abnormal_index)):
         each_id = abnormal_index[loop]
         each_seq = doorseg_raw[each_id]
@@ -196,12 +221,13 @@ def process(month, model_version):
         # 将last_data向后推迟30秒
         last_data = last_data + pd.Timedelta(seconds=30)
 
+        csv_path = fr'E:\WCH\L1\{month}\rawcsv'
         df = find_df(csv_path, first_data, last_data)
         draw_extend(df, month, each_id, each_score, save_path)
 
 
 if __name__ == '__main__':
-    draw_flag = True
+    draw_flag = False
     model_version = 'WCH_L1_Door1_v2'
 
     for month in months:
