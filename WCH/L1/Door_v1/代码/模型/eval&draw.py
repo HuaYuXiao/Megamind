@@ -55,7 +55,7 @@ def find_df(csv_path, first_data, last_data):
             return df
                 
 
-def save_xlsx(month, abnormal_index, score):
+def save_xlsx(month, abnormal_score_dict):
     # 检查文件是否已存在，如果存在则加载它
     if os.path.exists(os.path.join(result_path, result_name)):
         workbook = openpyxl.load_workbook(os.path.join(result_path, result_name))
@@ -69,12 +69,10 @@ def save_xlsx(month, abnormal_index, score):
     else:
         worksheet = workbook.create_sheet(title=month)
 
-    # 将列表数据写入工作表的不同列
-    for index, value in enumerate(abnormal_index, start=1):
-        worksheet.cell(row=index, column=1, value=value)
-
-    for index, value in enumerate(score, start=1):
-        worksheet.cell(row=index, column=2, value=value)
+    # 写入字典数据到工作表的不同列
+    for row, (index, score) in enumerate(abnormal_score_dict.items(), start=1):
+        worksheet.cell(row=row, column=1, value=index)
+        worksheet.cell(row=row, column=2, value=score)
 
     # 保存工作簿为一个xlsx文件
     os.chdir(result_path)
@@ -197,19 +195,20 @@ def process(month, model_version):
 
     abnormal_index = [item for sublist in abnormal_index for item in sublist]
 
-    print(len(abnormal_index))
-    print(abnormal_index)
-    print(score)
+    # 创建一个字典，整合 abnormal_index 和 score
+    abnormal_score_dict = {}
+    for idx, scr in zip(abnormal_index, score):
+        abnormal_score_dict[idx] = scr
+    print(len(abnormal_index), abnormal_score_dict)
 
-    save_xlsx(month, abnormal_index, score)
+    save_xlsx(month, abnormal_score_dict)
 
     os.chdir(pickle_path)
     doorseg_raw = pd.read_pickle(f'WCH_L1_Door_{month}')
-    for loop in range(len(abnormal_index)):
-        each_id = abnormal_index[loop]
+    # 使用 for 循环遍历字典
+    for each_id, each_score in abnormal_score_dict.items():
         each_seq = doorseg_raw[each_id]
         each_seq = each_seq.set_index('Time')
-        each_score = score[loop]
 
         # 获取第一个数据
         first_data = each_seq.index[0]
