@@ -2,11 +2,11 @@ from define import *
 
 
 class ai_model(nn.Module):
-    def __init__(self, input_size, lstm_big_size, lstm_samll_size, fc_size, batch_size):
+    def __init__(self):
         super(ai_model, self).__init__()
         self.input_size = input_size
         self.lstm_big_size = lstm_big_size
-        self.lstm_small_size = lstm_samll_size
+        self.lstm_small_size = lstm_small_size
         self.fc_size = fc_size
         self.batch_size = batch_size
 

@@ -1,5 +1,4 @@
-from define import *
-from model import ai_model
+from model import *
 
 
 def get_train_data():
@@ -22,10 +21,12 @@ def get_train_data():
 
 
 if __name__ == '__main__':
+    model_version = f'WCH_{floor}_Door1_v2'
+
     train_iter = get_train_data()
 
     # Create an instance of the LSTM AutoEncoder model
-    ai_model = ai_model(input_size, lstm_big_size, lstm_small_size, fc_size, batch_size)
+    ai_model = ai_model()
     # Move the model to GPU
     ai_model = ai_model.cuda()
 
@@ -61,9 +62,9 @@ if __name__ == '__main__':
         epoch_loss.append(np.mean(losses))
 
     os.chdir(model_path)
-    with open(f'WCH_{floor}L1_Door1_v1.pt', 'wb') as f:
+    with open(model_version+'.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig(f'WCH_{floor}L1_Door1_v1.png')
+    plt.savefig(model_version+'.png')
