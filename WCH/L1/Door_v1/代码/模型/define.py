@@ -33,8 +33,8 @@ result_path = r'E:\WCH\L1\Door_v1\结果'
 result_name = "result_L1.xlsx"
 
 threshold_max = 0.1
-magnification = 500
-abnormal_threshold = 5
+magnification = 250
+abnormal_threshold = 4
 
 input_size = 200
 lstm_big_size = 100

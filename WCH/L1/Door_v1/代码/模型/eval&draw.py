@@ -226,7 +226,7 @@ def process(month, model_version):
 
 
 if __name__ == '__main__':
-    draw_flag = False
+    draw_flag = True
     model_version = 'WCH_L1_Door1_v2'
 
     for month in months:
