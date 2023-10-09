@@ -15,6 +15,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import openpyxl
+from torch.utils.data import TensorDataset
 
 
 warnings.filterwarnings('ignore')
@@ -25,7 +26,7 @@ lift = 'L1'
 months = ['202301', '202302', '202303', '202304', '202305', '202306']
 
 watch_path = fr'E:\WCH\{lift}\Door_v2\观察'
-normal_path = fr'E:\WCH\{lift}\Door_v2\数据\信号'
+signal_path = fr'E:\WCH\{lift}\Door_v2\数据\信号'
 index_path = fr'E:\WCH\{lift}\Door_v2\数据\序号'
 model_path = fr'E:\WCH\{lift}\Door_v2\模型'
 result_path = fr'E:\WCH\{lift}\Door_v2\结果'
