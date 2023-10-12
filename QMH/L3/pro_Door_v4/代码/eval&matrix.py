@@ -1,4 +1,4 @@
-from 代码.define import *
+from define import *
 
 
 def get_abbomal(month):
@@ -31,8 +31,6 @@ def get_abbomal(month):
         abnormal_all = [468, 502, 665, 716, 749, 812, 905, 1020, 1031, 1069, 1129, 1137, 1191, 1625, 1757, 1759, 1801, 2080, 2215, 2235, 2465, 2525, 2589, 2595, 2617, 2646, 2659, 2729, 2753, 2783, 2832, 2876, 2925, 2960, 3158, 3225, 3825, 3944, 5151, 14074, 14996, 16796, 17343, 17456, 17457, 17529, 17593, 17628, 17677, 17832, 17864, 18578, 18630, 18682, 18767, 18768, 19041, 19094, 19095, 19202, 19211, 19216, 19420, 19487, 19587, 19593, 19595, 19631, 22351, 25609, 30346, 30347, 36097, 39712, 41184, 43595, 38, 4884, 1767, 3959, 39, 6803, 2175, 18679, 41, 8099, 2907, 286, 20048, 3954, 469, 20049, 503, 20052, 7264, 666, 29735, 8873, 717, 32975, 11376, 750, 35073, 13664, 813, 36583, 14538, 906, 15322, 907, 18646, 1021, 18679, 1022, 19562, 1032, 1070, 1130, 1138, 1192, 1525, 1526, 1626, 1758, 1760, 1802, 2081, 2216, 2236, 2466, 2526, 2590, 2596, 2619, 2648, 2661, 2731, 2755, 2757, 2785, 2834, 2878, 2927, 2962, 3160, 3227, 3826, 3945, 5152, 14668, 14897, 15246, 15318, 15420, 15457, 15620, 15849, 16350, 16761, 16768, 16787, 17333, 18643, 18670, 18678, 19189, 19225, 19310, 19347, 19357, 19429, 20050, 20191, 21991, 22539, 22652, 22653, 22712, 22725, 22789, 22824, 22873, 23028, 23060, 23774, 23826, 23878, 23963, 23964, 24237, 24290, 24291, 24398, 24407, 24412, 24616, 24683, 24783, 24789, 24791, 24827, 27820, 31078, 36394, 36395, 42566, 46181, 47653, 50067]
         row_count = 50167
 
-    # print(abnormal_pt1)
-
     return abnormal_pt1, abnormal_all, row_count
 
 
@@ -40,7 +38,7 @@ def get_score(normal, index):
     index = index.values.tolist()
 
     os.chdir(model_path)
-    ai_model = torch.load('QMH_L3_door4_v3.pt')
+    ai_model = torch.load('QMH_L3_door4_v5.pt')
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -54,14 +52,15 @@ def get_score(normal, index):
         each_data = each_data.cuda()
         y_pred = ai_model(each_data)
         # 使用pad函数补零，在每个维度上分别补0个和1个
-        y_pred = F.pad(y_pred, (0, 1))
+        output_size = y_pred.size(1)
+        y_pred = F.pad(y_pred, (0, input_size - output_size))
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s/10, 3)
+            s = round(s/10, 2)
 
             whole_score.append(s)
 
@@ -77,8 +76,6 @@ def get_score(normal, index):
 
     # 使用 set 来去除重复的值，并将其转换回列表
     abnormal_evaluate = list(set(abnormal_index))
-
-    # print(abnormal_evaluate)
 
     return abnormal_evaluate
 
@@ -100,11 +97,7 @@ def get_matrix(abnormal_actual, abnormal_evaluate):
     unique_to_evaluate = set_evaluate.difference(set_actual)
     AT_PF = len(unique_to_evaluate)
 
-    # matrix = [[AF_PF, AT_PF], [AF_PT, row_count-AF_PF-AT_PF-AF_PT]]
-
     matrix = [[AF_PF, AT_PF], [0, 0]]
-
-    # print(matrix)
 
     matrix = np.array(matrix)
 
@@ -115,34 +108,31 @@ def print_matrix(matrix):
     print(matrix)
 
     precesie = matrix[0, 0]/(matrix[0, 0]+matrix[0, 1])
-    precesie = round(precesie, 3)
+    precesie = round(precesie*100, 1)
 
     recall = matrix[0, 0]/(matrix[0, 0]+matrix[1, 0])
-    recall = round(recall, 3)
+    recall = round(recall*100, 1)
 
     F1 = 2/(1/precesie+1/recall)
-    F1 = round(F1, 3)
+    F1 = round(F1, 1)
 
     print(precesie, recall, F1)
 
 
 if __name__ == '__main__':
-    month = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
-
-    # threshold_list = [4, 4.25, 4.5, 4.75, 5, 5.25, 5.5]
-    threshold_list = [3, 3.25, 3.5, 3.75]
+    months = ['202209', '202210', '202211', '202212', '202301', '202302']
+    threshold_list = [2.75, 3, 3.25, 3.5, 3.75]
 
     for abnormal_threshold in threshold_list:
-        print('abnormal_threshold =', abnormal_threshold)
+        print('异常阈值 =', abnormal_threshold)
 
         matrix_pt1 = np.zeros((2, 2))
         matrix_all = np.zeros((2, 2))
 
-        for each_month in month:
-            # print('processing:',each_month)
+        for each_month in months:
             abnormal_pt1, abnormal_all, _ = get_abbomal(each_month)
 
-            os.chdir(normal_path)
+            os.chdir(signal_path)
             normal_name = f'normal_QMH_L3_Door_{each_month}.csv'
             normal = pd.read_csv(normal_name)
 
@@ -159,18 +149,24 @@ if __name__ == '__main__':
             matrix_pt1 += each_matrix_pt1
             matrix_all += each_matrix_all
 
-        matrix_pt1[1, 0] = 233-matrix_pt1[0, 0]
-        matrix_pt1[1, 1] = 339785-matrix_pt1[0, 0]-matrix_pt1[0, 1]-matrix_pt1[1, 0]
+        matrix_pt1[1, 0] = 125-matrix_pt1[0, 0]
+        matrix_pt1[1, 1] = 289618-matrix_pt1[0, 0]-matrix_pt1[0, 1]-matrix_pt1[1, 0]
+        # 转换为整数类型的矩阵
+        matrix_pt1 = matrix_pt1.astype(int)
 
-        matrix_all[1, 0] = 2356-matrix_all[0, 0]
-        matrix_all[1, 1] = 339785-matrix_all[0, 0]-matrix_all[0, 1]-matrix_all[1, 0]
+        matrix_all[1, 0] = 2190-matrix_all[0, 0]
+        matrix_all[1, 1] = 289618-matrix_all[0, 0]-matrix_all[0, 1]-matrix_all[1, 0]
+        # 转换为整数类型的矩阵
+        matrix_all = matrix_all.astype(int)
 
         matrix_mix = np.zeros((2, 2))
         matrix_mix[0, 1] = matrix_all[0, 1]
         matrix_mix[1, 0] = matrix_pt1[1, 0]
-        matrix_mix[0, 0] = 2356-matrix_mix[1, 0]
-        matrix_mix[1, 1] = 339785-matrix_mix[0, 0]-matrix_mix[0, 1]-matrix_mix[1, 0]
-        
+        matrix_mix[0, 0] = 2190-matrix_mix[1, 0]
+        matrix_mix[1, 1] = 289618-matrix_mix[0, 0]-matrix_mix[0, 1]-matrix_mix[1, 0]
+        # 转换为整数类型的矩阵
+        matrix_mix = matrix_mix.astype(int)
+
         print_matrix(matrix_pt1)
         print_matrix(matrix_all)
         print_matrix(matrix_mix)
