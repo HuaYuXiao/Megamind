@@ -18,6 +18,8 @@ from scipy.stats import gaussian_kde
 warnings.filterwarnings('ignore')
 # 设置打印选项，显示整数而不是科学计数法
 pd.set_option('display.float_format', '{:.0f}'.format)
+# 设置全局字体大小
+plt.rcParams['font.size'] = 12
 
 
 lift = 'L3'
@@ -42,4 +44,6 @@ kernel_size = 30
 stride = 12
 epoch = 200
 lr = 0.001
+
+magnification = 0.1
 abnormal_threshold = 3.25

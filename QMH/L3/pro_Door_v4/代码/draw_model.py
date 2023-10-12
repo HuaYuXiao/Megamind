@@ -1,5 +1,6 @@
 from define import *
 
+
 def get_score(month):
     os.chdir(signal_path)
     normal_name = f'normal_QMH_{lift}_Door_{month}.csv'
@@ -14,7 +15,6 @@ def get_score(month):
     test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
 
     whole_score = []
-    k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
         y_pred = ai_model(each_data)
@@ -24,10 +24,9 @@ def get_score(month):
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
-            k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s, 2)
+            s = round(magnification*s, 2)
 
             if s < 20:
                 whole_score.append(s)
@@ -41,20 +40,21 @@ def draw_scatter(y_data, month):
     if month == 'all':
         plt.figure(figsize=(24, 8))
 
-    # 使用数据点的索引作为 x 轴值
-    x_data = range(len(y_data))
+    # 绘制散点图，使用数据点的索引作为 x 轴值
+    plt.scatter(range(len(y_data)), y_data, color='red', marker='o', s=2, alpha=0.5)
 
-    # 绘制散点图
-    plt.scatter(x_data, y_data, color='red', marker='o', s=2, alpha=0.5)
-
-    plt.ylim(0, 15)
-    plt.xlabel('Index')
+    plt.ylim(0, 8)
+    # 计算平均分布的刻度位置
+    num_points = len(y_data)
+    step = num_points // 7
+    x_positions = [i * step + step // 2 for i in range(7)]
+    # 设置x轴刻度标签、位置和字体大小
+    plt.xticks(x_positions, months)
     plt.ylabel('score')
     plt.title('Scatter Plot of '+month)
     
     os.chdir(scatter_path)
     plt.savefig(f'Scatter_{month}.png')
-
     plt.close('all')
 
 
@@ -88,21 +88,20 @@ def draw_KDE(y_data, month):
     # 绘制概率分布曲线
     plt.plot(x_vals, density_vals, color='red')
 
-    plt.xlim(0, 12)
-    plt.ylim(0, 1.7)
+    plt.xlim(0, 5)
+    plt.ylim(0, 1.5)
     plt.xlabel('score')
     plt.ylabel('Probability Density')
     plt.title('Probability Density Plot of '+month)
-    plt.text(7, 1.4, f'   mean   = {str(mean)}')
-    plt.text(7, 1.3, f'percent5  = {str(percent5)}')
-    plt.text(7, 1.2, f'percent25 = {str(percent25)}')
-    plt.text(7, 1.1, f'  median  = {str(median)}')
-    plt.text(7, 1,   f'percent75 = {str(percent75)}')
-    plt.text(7, 0.9, f'percent95 = {str(percent95)}')
+    plt.text(3.5, 1.4, f'   mean   = {str(mean)}')
+    plt.text(3.5, 1.3, f'percent5  = {str(percent5)}')
+    plt.text(3.5, 1.2, f'percent25 = {str(percent25)}')
+    plt.text(3.5, 1.1, f'  median  = {str(median)}')
+    plt.text(3.5, 1,   f'percent75 = {str(percent75)}')
+    plt.text(3.5, 0.9, f'percent95 = {str(percent95)}')
 
     os.chdir(KDE_path)
     plt.savefig(f'KDE_{month}.png')
-
     plt.close('all')
 
     
@@ -122,6 +121,6 @@ if __name__ == '__main__':
         whole_score = process(each_month)
         all_score += whole_score
 
-    draw_scatter(all_score, 'all')
+    # draw_scatter(all_score, 'all')
     draw_KDE(all_score, 'all')
     
