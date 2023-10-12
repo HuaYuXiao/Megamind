@@ -133,7 +133,7 @@ def process(month):
         for i in range(batch_size):
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s/10, 3)
+            s = round(s/10, 2)
 
             whole_score.append(s)
 
