@@ -1,22 +1,12 @@
-import os
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-from scipy.stats import gaussian_kde
-import warnings
-import torch
-import torch.nn as nn
-from torch.utils import data
-from tqdm import tqdm
-
+from define import *
 
 def get_score(month):
-    os.chdir(r'E:\QMH\L3\pro_door\data\normal')
-    normal_name = f'normal_QMH_L3_Door_{month}.csv'
+    os.chdir(signal_path)
+    normal_name = f'normal_PV_{lift}_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
 
-    os.chdir(r'E:\QMH\L3\pro_door\model\v12')
-    ai_model = torch.load('model_QMH_L3_door_v12.pt')
+    os.chdir(model_path)
+    ai_model = torch.load(f'model_PV_{lift}_door_v12.pt')
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -34,11 +24,11 @@ def get_score(month):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s, 3)
+            s = round(s, 2)
 
             if s < 20:
                 whole_score.append(s)
-            else: 
+            else:
                 continue
 
     return whole_score
@@ -46,7 +36,7 @@ def get_score(month):
 
 def draw_scatter(y_data, month, scatter_path):
     if month == 'all':
-        plt.figure(figsize=(24,8))
+        plt.figure(figsize=(24, 8))
 
     # 使用数据点的索引作为 x 轴值
     x_data = range(len(y_data))
@@ -67,21 +57,21 @@ def draw_scatter(y_data, month, scatter_path):
 
 def draw_KDE(y_data, month, KDE_path):
     mean = np.mean(y_data)
-    mean = round(mean, 3)
+    mean = round(mean, 2)
 
     # 将 y 轴数据转换为 NumPy 数组
     y_array = np.array(y_data)
 
     percent5 = np.percentile(y_array, 5)
-    percent5 = round(percent5, 3)
+    percent5 = round(percent5, 2)
     percent25 = np.percentile(y_array, 25)
-    percent25 = round(percent25, 3)
+    percent25 = round(percent25, 2)
     median = np.percentile(y_array, 50)
-    median = round(median, 3)
+    median = round(median, 2)
     percent75 = np.percentile(y_array, 75)
-    percent75 = round(percent75, 3)
+    percent75 = round(percent75, 2)
     percent95 = np.percentile(y_array, 95)
-    percent95 = round(percent95, 3)
+    percent95 = round(percent95, 2)
 
     # 使用高斯核密度估计
     kde = gaussian_kde(y_array)
@@ -126,8 +116,7 @@ if __name__ == '__main__':
 
     month = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 
-    scatter_path = r'E:\QMH\L3\pro_Door\result\scatter'
-    KDE_path = r'E:\QMH\L3\pro_Door\result\KDE'
+
 
     batch_size = 1024
     criterion = nn.MSELoss(reduction='sum').cuda()

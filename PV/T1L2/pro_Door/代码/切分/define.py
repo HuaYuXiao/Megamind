@@ -24,5 +24,6 @@ index_path = r'E:\PV\T1L2\pro_Door\数据\index'
 
 threshold_max = 0.15
 input_size = 50
+duration_threshold = 10
 floor = 'T1L2'
 months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']

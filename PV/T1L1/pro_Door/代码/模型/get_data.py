@@ -24,9 +24,9 @@ def save_csv(file_name, normal, index):
     index.to_csv('index_'+file_name+'.csv', index=False)
 
 
-def process(floor, month):
+def process(month):
     os.chdir(pickle_path)
-    file_name = f'PV_{floor}_Door_{month}'
+    file_name = f'PV_{lift}_Door_{month}'
     with open(file_name, 'rb') as f:
         dataset = pickle.load(f)
 
@@ -64,5 +64,5 @@ if __name__ == '__main__':
     test_flag = False
 
     for month in months:
-        print('processing:', floor, month)
-        process(floor, month)
+        print('processing:', lift, month)
+        process(month)
