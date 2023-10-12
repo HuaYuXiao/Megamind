@@ -1,5 +1,4 @@
-from define import *
-from model import ai_model
+from model import *
 
 
 def get_train_data():
