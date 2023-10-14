@@ -33,7 +33,7 @@ model_path = fr'E:\QMH\{lift}\pro_Door_v4\模型'
 save_path = fr'E:\QMH\{lift}\pro_Door_v4\图片\AI'
 scatter_path = fr'E:\QMH\{lift}\pro_Door_v4\结果\散点'
 KDE_path = fr'E:\QMH\{lift}\pro_Door_v4\结果\KDE'
-result_path = fr'E:\QMH\{lift}\Door_v2\结果'
+result_path = fr'E:\QMH\{lift}\pro_Door_v4\结果'
 result_name = f"异常样本_{lift}.xlsx"
 
 batch_size = 512

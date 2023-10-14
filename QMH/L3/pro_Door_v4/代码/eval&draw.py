@@ -124,9 +124,6 @@ def draw_extend(df, month, segID, each_score):
 
 
 def process(month):
-    os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'QMH_{lift}_Door_{month}')
-
     os.chdir(signal_path)
     normal_name = f'normal_QMH_{lift}_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
@@ -177,10 +174,12 @@ def process(month):
     abnormal_score_dict = {}
     for idx, scr in zip(abnormal_index, score):
         abnormal_score_dict[idx] = scr
-    print(len(abnormal_index), abnormal_score_dict)
 
+    print(len(abnormal_index), abnormal_score_dict)
     save_xlsx(month, abnormal_score_dict)
 
+    os.chdir(pickle_path)
+    doorseg_raw = pd.read_pickle(f'QMH_{lift}_Door_{month}')
     # 使用 for 循环遍历字典
     for each_id, each_score in abnormal_score_dict.items():
         each_seq = doorseg_raw[each_id]
@@ -198,5 +197,5 @@ if __name__ == '__main__':
     model_version = f'QMH_{lift}_door4_v5.pt'
 
     for month in months:
-        print('processing:', month)
+        print('处理中：', month)
         process(month)
