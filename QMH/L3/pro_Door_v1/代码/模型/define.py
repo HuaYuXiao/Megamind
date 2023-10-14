@@ -19,6 +19,9 @@ warnings.filterwarnings('ignore')
 pd.set_option('display.float_format', '{:.0f}'.format)
 
 
+lift = 'L3'
+months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
+
 normal_path = r'E:\QMH\L3\pro_Door\数据\normal'
 index_path = r'E:\QMH\L3\pro_Door\数据\index'
 omit_path = r'E:\QMH\L3\pro_Door\图片\漏报'
@@ -27,11 +30,9 @@ watch_path = r'E:\QMH\L3\pro_door\图片\观测'
 scatter_path = r'E:\QMH\L3\pro_Door\result\scatter'
 KDE_path = r'E:\QMH\L3\pro_Door\result\KDE'
 
-
 batch_size = 1024
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
-months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 abnormal_threshold = 4.75
 # Set the 模型 hyperparameters
 input_size = 400
