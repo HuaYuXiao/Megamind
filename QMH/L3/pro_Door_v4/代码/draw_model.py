@@ -121,6 +121,6 @@ if __name__ == '__main__':
         whole_score = process(each_month)
         all_score += whole_score
 
-    # draw_scatter(all_score, 'all')
+    draw_scatter(all_score, 'all')
     draw_KDE(all_score, 'all')
     
