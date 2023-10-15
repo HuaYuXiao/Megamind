@@ -1,7 +1,7 @@
 from define import *
 
 
-def get_abbomal(month):
+def get_abnormal(month):
     if month == '202209':
         abnormal_pt1 = [1649, 1821, 16929, 38564]
         abnormal_all = [1649, 1821, 16929, 38564, 668, 1500, 1531, 1644, 1645, 1646, 1647, 1648, 1650, 1654, 1692, 1701, 18051, 18053, 18054, 18082, 18093, 35595, 38600, 39082, 44523, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 468, 523]
@@ -34,11 +34,11 @@ def get_abbomal(month):
     return abnormal_pt1, abnormal_all, row_count
 
 
-def get_score(normal, index):
+def get_score(model_version, normal, index):
     index = index.values.tolist()
 
     os.chdir(model_path)
-    ai_model = torch.load('QMH_L3_door4_v5.pt')
+    ai_model = torch.load(f'{model_version}.pt')
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -60,7 +60,7 @@ def get_score(normal, index):
             k += 1
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s/10, 2)
+            s = round(magnification*s, 2)
 
             whole_score.append(s)
 
@@ -120,7 +120,7 @@ def print_matrix(matrix):
 
 
 if __name__ == '__main__':
-    months = ['202209', '202210', '202211', '202212', '202301', '202302']
+    model_version = 'QMH_L3_door4_v5'
     threshold_list = [2.75, 3, 3.25, 3.5, 3.75]
 
     for abnormal_threshold in threshold_list:
@@ -130,7 +130,7 @@ if __name__ == '__main__':
         matrix_all = np.zeros((2, 2))
 
         for each_month in months:
-            abnormal_pt1, abnormal_all, _ = get_abbomal(each_month)
+            abnormal_pt1, abnormal_all, _ = get_abnormal(each_month)
 
             os.chdir(signal_path)
             normal_name = f'normal_QMH_L3_Door_{each_month}.csv'
@@ -140,7 +140,7 @@ if __name__ == '__main__':
             index_name = f'index_QMH_L3_Door_{each_month}.csv'
             index = pd.read_csv(index_name)
 
-            abnomal_evaluate = get_score(normal, index)
+            abnomal_evaluate = get_score(model_version, normal, index)
 
             each_matrix_pt1 = get_matrix(abnormal_pt1, abnomal_evaluate)
 
@@ -149,24 +149,23 @@ if __name__ == '__main__':
             matrix_pt1 += each_matrix_pt1
             matrix_all += each_matrix_all
 
-        matrix_pt1[1, 0] = 125-matrix_pt1[0, 0]
-        matrix_pt1[1, 1] = 289618-matrix_pt1[0, 0]-matrix_pt1[0, 1]-matrix_pt1[1, 0]
+        matrix_pt1[1, 0] = 233-matrix_pt1[0, 0]
+        matrix_pt1[1, 1] = 339785-matrix_pt1[0, 0]-matrix_pt1[0, 1]-matrix_pt1[1, 0]
         # 转换为整数类型的矩阵
         matrix_pt1 = matrix_pt1.astype(int)
+        print_matrix(matrix_pt1)
 
-        matrix_all[1, 0] = 2190-matrix_all[0, 0]
-        matrix_all[1, 1] = 289618-matrix_all[0, 0]-matrix_all[0, 1]-matrix_all[1, 0]
+        matrix_all[1, 0] = 2357-matrix_all[0, 0]
+        matrix_all[1, 1] = 339785-matrix_all[0, 0]-matrix_all[0, 1]-matrix_all[1, 0]
         # 转换为整数类型的矩阵
         matrix_all = matrix_all.astype(int)
+        print_matrix(matrix_all)
 
         matrix_mix = np.zeros((2, 2))
         matrix_mix[0, 1] = matrix_all[0, 1]
         matrix_mix[1, 0] = matrix_pt1[1, 0]
-        matrix_mix[0, 0] = 2190-matrix_mix[1, 0]
-        matrix_mix[1, 1] = 289618-matrix_mix[0, 0]-matrix_mix[0, 1]-matrix_mix[1, 0]
+        matrix_mix[0, 0] = 2357-matrix_mix[1, 0]
+        matrix_mix[1, 1] = 339785-matrix_mix[0, 0]-matrix_mix[0, 1]-matrix_mix[1, 0]
         # 转换为整数类型的矩阵
         matrix_mix = matrix_mix.astype(int)
-
-        print_matrix(matrix_pt1)
-        print_matrix(matrix_all)
         print_matrix(matrix_mix)
