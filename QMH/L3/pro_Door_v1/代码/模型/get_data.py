@@ -1,7 +1,7 @@
 from define import *
 
 
-def get_abbomal(file_name):
+def get_abnormal(file_name):
     abnormal_list = []
 
     if test_flag:
@@ -69,12 +69,13 @@ def save_csv(file_name, normal, index):
     print('index saved')
 
 
-def pre_data(path_name, file_name):
+def process(month):
+    file_name = f'QMH_L3_Door_{month}'
     # 获取当月异常样本序号集
-    abnormal_list = get_abbomal(file_name)
+    abnormal_list = get_abnormal(file_name)
 
     # 改变当前工作目录到指定的路径
-    os.chdir(path_name)
+    os.chdir(pickle_path)
     # 读取pickle文件
     dataset_raw = pd.read_pickle(file_name)
 
@@ -83,7 +84,7 @@ def pre_data(path_name, file_name):
 
     for i in trange(len(dataset_raw)):
         # 检查该样本是否为异常，如果异常则跳过
-        if i not in abnormal_list:
+        if len(abnormal_list) >0 and i not in abnormal_list:
             continue
 
         seq = dataset_raw[i]
@@ -143,16 +144,11 @@ def pre_data(path_name, file_name):
         save_csv(file_name, normal, index)
 
 
-def process(month):
-    file_name = f'QMH_L3_Door_{month}'
-    pre_data(pickle_path, file_name)
-
-
 if __name__ == '__main__':
-    # 是否为测试情况，测试只画图不存csv
-    test_flag = True
+    # 控制数据集是否初筛，False则保持原状
+    test_flag = False
 
     for month in months:
-        print('processing:', month)
+        print('处理中：', month)
         process(month)
 

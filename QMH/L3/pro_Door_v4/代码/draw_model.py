@@ -1,13 +1,13 @@
 from define import *
 
 
-def get_score(month):
+def get_score(model_version, month):
     os.chdir(signal_path)
     normal_name = f'normal_QMH_{lift}_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(model_path)
-    ai_model = torch.load(f'QMH_L3_door4_v5.pt')
+    ai_model = torch.load(f'{model_version}.pt')
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -106,7 +106,7 @@ def draw_KDE(y_data, month):
 
     
 def process(month):
-    whole_score = get_score(month)
+    whole_score = get_score(model_version, month)
     draw_scatter(whole_score, month)
     draw_KDE(whole_score, month)
 
@@ -114,6 +114,7 @@ def process(month):
 
 
 if __name__ == '__main__':
+    model_version = 'QMH_L3_door4_v5'
     all_score = []
 
     for each_month in months:
@@ -121,6 +122,6 @@ if __name__ == '__main__':
         whole_score = process(each_month)
         all_score += whole_score
 
-    # draw_scatter(all_score, 'all')
+    draw_scatter(all_score, 'all')
     draw_KDE(all_score, 'all')
     

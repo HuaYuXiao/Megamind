@@ -1,12 +1,13 @@
 from define import *
 
 
-def find_df(csv_path, first_data, last_data):
+def find_df(month, first_data, last_data):
+    csv_path = fr'E:\QMH\{lift}\{month}\rawcsv'
     # 获取文件夹下所有文件列表
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace("QM L3_", "").replace(".csv", "")
+        file_date = filename.replace(f"QM {lift}_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -41,6 +42,30 @@ def find_df(csv_path, first_data, last_data):
             return df
 
 
+def save_xlsx(month, abnormal_score_dict):
+    # 检查文件是否已存在，如果存在则加载它
+    if os.path.exists(os.path.join(result_path, result_name)):
+        workbook = openpyxl.load_workbook(os.path.join(result_path, result_name))
+    else:
+        # 如果文件不存在，则创建一个新的Excel工作簿
+        workbook = openpyxl.Workbook()
+
+    # 检查工作表是否已存在，如果存在则获取它，否则创建一个新的工作表
+    if month in workbook.sheetnames:
+        worksheet = workbook[month]
+    else:
+        worksheet = workbook.create_sheet(title=month)
+
+    # 写入字典数据到工作表的不同列
+    for row, (index, score) in enumerate(abnormal_score_dict.items(), start=1):
+        worksheet.cell(row=row, column=1, value=index)
+        worksheet.cell(row=row, column=2, value=score)
+
+    # 保存工作簿为一个xlsx文件
+    os.chdir(result_path)
+    workbook.save(result_name)
+
+
 def draw_extend(df, month, segID, each_score):
     color_left = 'tab:blue'
     color_right = 'tab:red'
@@ -70,7 +95,7 @@ def draw_extend(df, month, segID, each_score):
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
 
-    plt.title('QMH | ' + month + ' | Door | #' + str(segID) + ' | score: ' + str(each_score))
+    plt.title('QMH | ' + month + ' | Door | #' + str(segID)+' | '+str(each_score))
 
     lns5 = ax3.plot(df['Distance'], color=color_left, label='Distance')
     ax3.grid(False)
@@ -94,21 +119,17 @@ def draw_extend(df, month, segID, each_score):
     ax4.legend(lns_lower, labs_lower)
 
     os.chdir(save_path)
-    plt.savefig(f'QMH_{month} _Door_#{segID}.png')
+    plt.savefig(f'QMH_{month}_Door_#{segID}.png')
     plt.close('all')
 
 
 def process(month):
-    csv_path = fr'E:\QMH\L3\{month}\rawcsv'
-    os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'QMH_L3_Door_{month}')
-
-    os.chdir(normal_path)
-    normal_name = f'normal_QMH_L3_Door_{month}.csv'
+    os.chdir(signal_path)
+    normal_name = f'normal_QMH_{lift}_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(index_path)
-    index_name = f'index_QMH_L3_Door_{month}.csv'
+    index_name = f'index_QMH_{lift}_Door_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
@@ -133,7 +154,7 @@ def process(month):
         for i in range(batch_size):
             s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
-            s = round(s/10, 2)
+            s = round(magnification*s, 2)
 
             whole_score.append(s)
 
@@ -153,8 +174,12 @@ def process(month):
     abnormal_score_dict = {}
     for idx, scr in zip(abnormal_index, score):
         abnormal_score_dict[idx] = scr
-    print(len(abnormal_index), abnormal_score_dict)
 
+    print(len(abnormal_index), abnormal_score_dict)
+    save_xlsx(month, abnormal_score_dict)
+
+    os.chdir(pickle_path)
+    doorseg_raw = pd.read_pickle(f'QMH_{lift}_Door_{month}')
     # 使用 for 循环遍历字典
     for each_id, each_score in abnormal_score_dict.items():
         each_seq = doorseg_raw[each_id]
@@ -164,12 +189,13 @@ def process(month):
         first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
         # 获取最后一个数据，将last_data向后推迟30秒
         last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
-        df = find_df(csv_path, first_data, last_data)
+        df = find_df(month, first_data, last_data)
         draw_extend(df, month, each_id, each_score)
 
 
 if __name__ == '__main__':
-    model_version = 'QMH_L3_door4_v5.pt'
+    model_version = f'QMH_{lift}_door4_v5.pt'
+
     for month in months:
-        print('processing:', month)
+        print('处理中：', month)
         process(month)
