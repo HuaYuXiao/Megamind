@@ -105,7 +105,9 @@ def get_matrix(abnormal_actual, abnormal_evaluate):
 
 
 def print_matrix(matrix):
-    print(matrix)
+    # 使用星号(*)来展开列表元素，不包括外部的括号
+    for row in matrix:
+        print(*row)
 
     precesie = matrix[0, 0]/(matrix[0, 0]+matrix[0, 1])
     precesie = round(precesie*100, 1)
@@ -116,7 +118,7 @@ def print_matrix(matrix):
     F1 = 2/(1/precesie+1/recall)
     F1 = round(F1, 1)
 
-    print(f'准确率={precesie}%, 召回率={recall}%, F1值={F1}%')
+    print(f'Precise={precesie}%, Recall={recall}%, F1value={F1}%')
 
 
 if __name__ == '__main__':
