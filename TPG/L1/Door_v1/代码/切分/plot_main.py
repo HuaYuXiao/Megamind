@@ -1,9 +1,7 @@
 from define import *
 
 
-def plt_fig(sequence, fileID, segID):
-    sns.set(rc={'figure.figsize': (12, 5)})
-    sns.set(font_scale=1.5)
+def plt_fig(sequence, month, segID):
     fig, ax1 = plt.subplots()
     color = 'tab:blue'
 
@@ -46,7 +44,7 @@ def plt_fig(sequence, fileID, segID):
 
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
-    ax2.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M:%S'));
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M:%S'))
 
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
@@ -58,18 +56,20 @@ def plt_fig(sequence, fileID, segID):
 
     plt.title(str(sequence.index[0]) + ' -> ' + str(sequence.index[-1]))
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
-    ax1.set_xlabel(fileID + ' #' + str(segID) + ' duration:' + str(duration) + 's')
+    ax1.set_xlabel(f'TPG {lift} {month} #{segID} {duration}s')
+
+    plt.savefig(f'TPG {lift} {month} #{segID}.png', bbox_inches='tight')
+    plt.close('all')
 
 
 def process(month):
     pickle_path = fr'E:\TPG\{lift}\{month}\pickle'
-    fig_path = fr'E:\TPG\{lift}\{month}\fig_door'
-
     os.chdir(pickle_path)
     with open(f'TPG_{lift}_Door_{month}', 'rb') as f:
         dataset = pickle.load(f)
 
     # 如果输出文件夹不存在，则创建它
+    fig_path = fr'E:\TPG\{lift}\{month}\fig_door'
     if not os.path.exists(fig_path):
         os.makedirs(fig_path)
     # 检查文件夹是否非空
@@ -80,12 +80,9 @@ def process(month):
     for i in trange(100):
         seq = dataset[i]
         seq['Time'] = pd.to_datetime(seq['Time'])
-        seq=seq.set_index('Time')
+        seq = seq.set_index('Time')
 
-        plt_fig(seq, f'TPG {lift} {month}', i)
-
-        plt.savefig('TPG_'+lift+'_'+month+'_#'+str(i)+'.png', bbox_inches='tight')
-        plt.close('all')
+        plt_fig(seq, month, i)
 
 
 if __name__ == '__main__':
