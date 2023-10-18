@@ -1,0 +1,17 @@
+%0 Book Section
+%T Early Stopping — But When?
+%A Prechelt, Lutz
+%E Montavon, Grégoire
+%E Orr, Geneviève B.
+%E Müller, Klaus-Robert
+%B Neural Networks: Tricks of the Trade: Second Edition
+%D 2012
+%I Springer Berlin Heidelberg
+%C Berlin, Heidelberg
+%@ 978-3-642-35289-8
+%F Prechelt2012
+%X Validation can be used to detect when overfitting starts during supervised training of a neural network; training is then stopped before convergence to avoid the overfitting (“early stopping”). The exact criterion used for validation-based early stopping, however, is usually chosen in an ad-hoc fashion or training is stopped interactively. This trick describes how to select a stopping criterion in a systematic fashion; it is a trick for either speeding learning procedures or improving generalization, whichever is more important in the particular situation. An empirical investigation on multi-layer perceptrons shows that there exists a tradeoff between training time and generalization: From the given mix of 1296 training runs using different 12 problems and 24 different network architectures I conclude slower stopping criteria allow for small improvements in generalization (here: about 4% on average), but cost much more training time (here: about factor 4 longer on average).
+%R 10.1007/978-3-642-35289-8_5
+%U https://doi.org/10.1007/978-3-642-35289-8_5
+%P 53-67
+

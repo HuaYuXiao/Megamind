@@ -1,0 +1,20 @@
+TY  - CONF
+TI  - Fault Detection of Elevator Systems Using Multilayer Perceptron Neural Network
+T2  - 2019 24th IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)
+SP  - 904
+EP  - 909
+AU  - K. M. Mishra
+AU  - K. J. Huhtala
+PY  - 2019
+DO  - 10.1109/ETFA.2019.8869230
+JO  - 2019 24th IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)
+IS  - 
+SN  - 1946-0759
+VO  - 
+VL  - 
+JA  - 2019 24th IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)
+Y1  - 10-13 Sept. 2019
+AB  - In this research, we propose a generic multilayer perceptron (MLP) neural network model based on deep learning algorithm for automatic calculation of highly informative deep features from the elevator time series data and based on extracted deep features faults are detected. Sensor data are labelled as healthy or faulty based on the maintenance actions recorded. The remaining healthy data are used for validation of the model to prove its efficacy in terms of avoiding false positives. We have achieved nearly 100% accuracy in fault detection along with avoiding false positives based on new extracted deep features, which outperform the results using existing features. Existing features are also classified with random forest (RF) to compare results. Multilayer perceptron neural network model based on deep learning approach provides better results due to the new deep features extracted from the dataset compared to existing features. Cross-validation method used with multilayer perceptron plays a significant role in improving accuracy of fault detection. Our model provides good classification and is robust against overfitting characteristics. This research will help various predictive maintenance systems to detect false alarms, which will reduce unnecessary visits of service technicians to installation sites.
+ER  - 
+
+
