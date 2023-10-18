@@ -2,18 +2,18 @@ from define import *
 
 
 def preprocess(df):
-    df = df['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']
+    df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
 
     df['Time'] = pd.to_datetime(df['Time'],
                                 errors='coerce',
                                 format='%Y-%m-%d %H:%M:%S:%f')
 
     df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
-    df['Motor'] = df['Motor'].interpolate()
+    # df['Motor'] = df['Motor'].interpolate()
     df.loc[df['Brake'] == 'NAN', 'Brake'] = np.nan
-    df['Brake'] = df['Brake'].interpolate()
+    # df['Brake'] = df['Brake'].interpolate()
     df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
-    df['Door'] = df['Door'].interpolate()
+    # df['Door'] = df['Door'].interpolate()
 
     # convert object to float
     for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
@@ -28,15 +28,13 @@ def preprocess(df):
 def seg_door(df):
     DoorSeg_list = []
 
-    df['doorseg_flag'] = np.sign(df['Door'] - 0.01)
+    df['doorseg_flag'] = np.sign(df['Door'] - 0.1)
 
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
 
     for _, v in doorseg_group:
         # Door motion cycle list
         DoorSeg_list.append(v)
-
-    DoorSeg_list = list(filter(lambda x: len(x) > 100, DoorSeg_list))
 
     return DoorSeg_list
 
@@ -45,16 +43,13 @@ def seg_car(df):
     CarSeg_list = []
 
     # -1 indicates brake close and 1 indicates brake open
-    df['carseg_flag'] = np.sign(df['Brake'] - 0.3)
+    df['carseg_flag'] = np.sign(df['Brake'] - 0.2)
 
     carseg_group = df[df['carseg_flag'] == 1].groupby((df['carseg_flag'] != 1).cumsum())
 
     for _, v in carseg_group:
         # Car motion cycle list
         CarSeg_list.append(v)
-
-        # 删除car segment中小于3s的cycle
-    CarSeg_list = list(filter(lambda x: len(x) > 60, CarSeg_list))
 
     return CarSeg_list
 
@@ -78,8 +73,12 @@ def process(month):
 
         CarSeg_list = seg_car(df)
         CarSeg_list1 += CarSeg_list
-        
-    print(f'len(Car): {len(CarSeg_list1)}, len(Door): {len(DoorSeg_list1)}')
+
+    var1 = len(DoorSeg_list1)
+    var2 = len(CarSeg_list1)
+    print(f'门样本数={var1}，车样本数={var1}')
+    if var1 > var2 * 2 or var2 > var1 * 2:
+        raise ValueError("门车样本数失衡，请再次检查算法")
 
     # 如果输出文件夹不存在，则创建它
     if not os.path.exists(output_directory):
@@ -98,5 +97,6 @@ def process(month):
 
 if __name__ == '__main__':
     for month in months:
-        print('处理中：',lift,month)
+        print('处理中：', lift, month)
         process(month)
+        
