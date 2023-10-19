@@ -14,6 +14,7 @@ from torch.utils.data import DataLoader, TensorDataset
 import torch.nn.functional as F
 from scipy.stats import gaussian_kde
 import openpyxl
+import pickle
 
 
 warnings.filterwarnings('ignore')
@@ -23,30 +24,33 @@ pd.set_option('display.float_format', '{:.0f}'.format)
 plt.rcParams['font.size'] = 12
 
 
-lift = 'L3'
-months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
+bld = 'TPG'
+lift = 'L1'
+months = ['202301', '202302', '202303','202304', '202305', '202306','202307', '202308', '202309']
 
-signal_path = fr'E:\QMH\{lift}\pro_Door\数据\normal'
-index_path = fr'E:\QMH\{lift}\pro_Door\数据\index'
-pickle_path = fr'E:\QMH\{lift}\pro_Door\数据\pickle'
-model_path = fr'E:\QMH\{lift}\pro_Door_v4\模型'
-save_path = fr'E:\QMH\{lift}\pro_Door_v4\图片\AI'
-scatter_path = fr'E:\QMH\{lift}\pro_Door_v4\结果\散点'
-KDE_path = fr'E:\QMH\{lift}\pro_Door_v4\结果\KDE'
-result_path = fr'E:\QMH\{lift}\pro_Door_v4\结果'
-result_name = f"异常样本_{lift}.xlsx"
+signal_path = fr'E:\{bld}\{lift}\Door_v1\数据\信号'
+index_path = fr'E:\{bld}\{lift}\Door_v1\数据\序号'
+model_path = fr'E:\{bld}\{lift}\Door_v1\模型'
+save_path = fr'E:\{bld}\{lift}\Door_v1\图片\AI'
+scatter_path = fr'E:\{bld}\{lift}\Door_v1\结果\散点'
+KDE_path = fr'E:\{bld}\{lift}\Door_v1\结果\KDE'
+result_path = fr'E:\{bld}\{lift}\Door_v1\结果'
+watch_path = fr'E:\{bld}\{lift}\Door_v1\图片\观测'
+result_name = f"异常样本_{bld}_{lift}.xlsx"
 
-batch_size = 512
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
-input_size = 400
-# Set hyperparameters
-channel_big = 256
-channel_small = 128
-kernel_size = 30
-stride = 12
-epoch = 200
+epoch = 100
 lr = 0.001
+input_size = 30
+# Set hyperparameters
+channel_big = 16
+channel_small = 1
+kernel_size = 5
+stride = 1
+padding = 2
 
+batch_size = 512
+threshold_max = 0.2
 magnification = 0.1
 abnormal_threshold = 3.25
