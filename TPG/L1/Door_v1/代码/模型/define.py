@@ -15,6 +15,7 @@ import torch.nn.functional as F
 from scipy.stats import gaussian_kde
 import openpyxl
 import pickle
+import shutil
 
 
 warnings.filterwarnings('ignore')
@@ -36,6 +37,7 @@ scatter_path = fr'E:\{bld}\{lift}\Door_v1\结果\散点'
 KDE_path = fr'E:\{bld}\{lift}\Door_v1\结果\KDE'
 result_path = fr'E:\{bld}\{lift}\Door_v1\结果'
 watch_path = fr'E:\{bld}\{lift}\Door_v1\图片\观测'
+code_path = fr'E:\{bld}\{lift}\Door_v1\代码'
 result_name = f"异常样本_{bld}_{lift}.xlsx"
 
 # Define the loss functions
@@ -44,8 +46,8 @@ epoch = 100
 lr = 0.001
 input_size = 30
 # Set hyperparameters
-channel_big = 16
-channel_small = 1
+channel_big = 512
+channel_small = 256
 kernel_size = 5
 stride = 1
 padding = 2

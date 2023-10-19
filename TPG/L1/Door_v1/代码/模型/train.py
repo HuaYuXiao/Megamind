@@ -2,11 +2,11 @@ from model import *
 
 
 def pre_data():
-    os.chdir(normal_path)
+    os.chdir(signal_path)
     # Read the CSV files
-    data1 = pd.read_csv('normal_QMH_L3_Door_202304.csv')
-    data2 = pd.read_csv('normal_QMH_L3_Door_202305.csv')
-    data3 = pd.read_csv('normal_QMH_L3_Door_202306.csv')
+    data1 = pd.read_csv('信号_TPG_L1_Door_202307.csv')
+    data2 = pd.read_csv('信号_TPG_L1_Door_202308.csv')
+    data3 = pd.read_csv('信号_TPG_L1_Door_202309.csv')
     # Concatenate the 数据
     train_data = pd.concat([data1, data2, data3], ignore_index=True)
     train_data = np.array(train_data)
@@ -21,19 +21,28 @@ def pre_data():
 def save_model(ai_model, epoch_loss):
     # Set the current working directory
     os.chdir(model_path)
-    with open('QMH_L3_door4_v5.pt', 'wb') as f:
+    with open(f'{model_version}.pt', 'wb') as f:
         torch.save(ai_model, f)
     f.close()
+
+
     # Plot the epoch loss
     plt.plot(epoch_loss)
-    plt.savefig('QMH_L3_door4_v5.png')
+    plt.savefig(f'{model_version}.png')
+    plt.close('all')
+
+    source_file = fr'{code_path}\模型\model.py'
+    # 使用shutil库的copy函数进行拷贝
+    shutil.copy(source_file, model_path)
 
 
 if __name__ == '__main__':
+    model_version = f'{bld}_{lift}_Door1_v1'
+
     train_iter = pre_data()
 
     # Create an instance of the LSTM AutoEncoder 模型
-    ai_model = AutoEncoder()
+    ai_model = CNN_AE()
     # Move the 模型 to GPU
     ai_model = ai_model.cuda()
 
