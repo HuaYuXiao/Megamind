@@ -9,11 +9,8 @@ def preprocess(df):
                                 format='%Y-%m-%d %H:%M:%S:%f')
 
     df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
-    # df['Motor'] = df['Motor'].interpolate()
     df.loc[df['Brake'] == 'NAN', 'Brake'] = np.nan
-    # df['Brake'] = df['Brake'].interpolate()
     df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
-    # df['Door'] = df['Door'].interpolate()
 
     # convert object to float
     for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
@@ -26,40 +23,42 @@ def preprocess(df):
 
 
 def seg_door(df):
-    DoorSeg_list = []
+    doorList = []
 
-    df['doorseg_flag'] = np.sign(df['Door'] - 0.1)
+    df['doorFlag'] = (df['Door'] > 0.15) & (df['Brake'] < 0.2)
 
-    doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
+    doorseg_group = df[df['doorFlag'] == 1].groupby((df['doorFlag'] != 1).cumsum())
 
     for _, v in doorseg_group:
         # Door motion cycle list
-        DoorSeg_list.append(v)
+        if len(v) > 20 and max(v['Door']) > 0.2:
+            doorList.append(v)
 
-    return DoorSeg_list
+    return doorList
 
 
 def seg_car(df):
-    CarSeg_list = []
+    carList = []
 
     # -1 indicates brake close and 1 indicates brake open
-    df['carseg_flag'] = np.sign(df['Brake'] - 0.2)
+    df['carFlag'] = np.sign(df['Brake'] - 0.2)
 
-    carseg_group = df[df['carseg_flag'] == 1].groupby((df['carseg_flag'] != 1).cumsum())
+    carseg_group = df[df['carFlag'] == 1].groupby((df['carFlag'] != 1).cumsum())
 
     for _, v in carseg_group:
         # Car motion cycle list
-        CarSeg_list.append(v)
+        if len(v) > 20:
+            carList.append(v)
 
-    return CarSeg_list
+    return carList
 
 
 def process(month):
     input_directory = fr'E:\TPG\{lift}\{month}\rawcsv'
     output_directory = fr'E:\TPG\{lift}\{month}\pickle'
     
-    CarSeg_list1 = []
-    DoorSeg_list1 = []
+    carList1 = []
+    doorList1 = []
 
     os.chdir(input_directory)
     # 使用tqdm来显示进度条和文件名
@@ -68,19 +67,19 @@ def process(month):
 
         df = preprocess(df)
 
-        DoorSeg_list = seg_door(df)
-        DoorSeg_list1 += DoorSeg_list
+        doorList = seg_door(df)
+        doorList1 += doorList
 
-        CarSeg_list = seg_car(df)
-        CarSeg_list1 += CarSeg_list
+        carList = seg_car(df)
+        carList1 += carList
 
-    var1 = len(DoorSeg_list1)
-    var2 = len(CarSeg_list1)
-    print(f'门样本数={var1}，车样本数={var1}')
-    if var1 > var2 * 2 or var2 > var1 * 2:
+    lenDoor = len(doorList1)
+    lenCar = len(carList1)
+    print(f'门样本数={lenDoor}，车样本数={lenCar}')
+    if lenDoor > lenCar * 3 or lenDoor > lenCar * 3:
         raise ValueError("门车样本数失衡，请再次检查算法")
 
-    # 如果输出文件夹不存在，则创建它
+    # Save the list，如果输出文件夹不存在，则创建它
     if not os.path.exists(output_directory):
         os.makedirs(output_directory)
     # 检查文件夹是否非空
@@ -88,15 +87,13 @@ def process(month):
         print(f"{output_directory} is not empty")
         # return
     os.chdir(output_directory)
-    # Save the list
     with open(f'TPG_{lift}_Car_{month}', 'wb') as f:
-        pickle.dump(CarSeg_list1, f)
+        pickle.dump(carList1, f)
     with open(f'TPG_{lift}_Door_{month}', 'wb') as f:
-        pickle.dump(DoorSeg_list1, f)
+        pickle.dump(doorList1, f)
 
 
 if __name__ == '__main__':
     for month in months:
         print('处理中：', lift, month)
         process(month)
-        
