@@ -2,12 +2,12 @@ from define import *
 
 
 def find_df(month, first_data, last_data):
-    csv_path = fr'E:\QMH\{lift}\{month}\rawcsv'
+    csv_path = fr'E:\{bld}\{lift}\{month}\rawcsv'
     # 获取文件夹下所有文件列表
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace(f"QM {lift}_", "").replace(".csv", "")
+        file_date = filename.replace(f"{bld} {lift}_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -29,12 +29,10 @@ def find_df(month, first_data, last_data):
                 df[i] = df[i].astype(float)
 
             df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
-            df['Motor'] = df['Motor'].interpolate()
             df.loc[df['Brake'] == 'NAN', 'Brake'] = np.nan
-            df['Brake'] = df['Brake'].interpolate()
             df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
-            df['Door'] = df['Door'].interpolate()
-            df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
+            df.loc[df['Safety'] == 'NAN', 'Safety'] = np.nan
+            df.loc[df['Distance'] == 'NAN', 'Distance'] = np.nan
 
             # calculate the abs velocity
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
@@ -95,7 +93,7 @@ def draw_extend(df, month, segID, each_score):
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
 
-    plt.title('QMH | ' + month + ' | Door | #' + str(segID)+' | '+str(each_score))
+    plt.title(f'{bld} | {month} | Door | #{segID} | {each_score}')
 
     lns5 = ax3.plot(df['Distance'], color=color_left, label='Distance')
     ax3.grid(False)
@@ -119,17 +117,17 @@ def draw_extend(df, month, segID, each_score):
     ax4.legend(lns_lower, labs_lower)
 
     os.chdir(save_path)
-    plt.savefig(f'QMH_{month}_Door_#{segID}.png')
+    plt.savefig(f'{bld}_{month}_Door_#{segID}.png')
     plt.close('all')
 
 
 def process(month):
     os.chdir(signal_path)
-    normal_name = f'normal_QMH_{lift}_Door_{month}.csv'
+    normal_name = f'信号_{bld}_{lift}_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(index_path)
-    index_name = f'index_QMH_{lift}_Door_{month}.csv'
+    index_name = f'序号_{bld}_{lift}_Door_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
@@ -178,8 +176,9 @@ def process(month):
     print(len(abnormal_index), abnormal_score_dict)
     save_xlsx(month, abnormal_score_dict)
 
+    pickle_path = fr'E:\{bld}\{lift}\{month}\pickle'
     os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'QMH_{lift}_Door_{month}')
+    doorseg_raw = pd.read_pickle(f'{bld}_{lift}_Door_{month}')
     # 使用 for 循环遍历字典
     for each_id, each_score in abnormal_score_dict.items():
         each_seq = doorseg_raw[each_id]
@@ -194,7 +193,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    model_version = f'QMH_{lift}_door4_v5.pt'
+    model_version = f'{bld}_{lift}_Door1_v1.pt'
 
     for month in months:
         print('处理中：', month)

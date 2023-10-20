@@ -4,9 +4,9 @@ from model import *
 def pre_data():
     os.chdir(signal_path)
     # Read the CSV files
-    data1 = pd.read_csv('信号_TPG_L1_Door_202307.csv')
-    data2 = pd.read_csv('信号_TPG_L1_Door_202308.csv')
-    data3 = pd.read_csv('信号_TPG_L1_Door_202309.csv')
+    data1 = pd.read_csv(f'信号_{bld}_{lift}_Door_202307.csv')
+    data2 = pd.read_csv(f'信号_{bld}_{lift}_Door_202308.csv')
+    data3 = pd.read_csv(f'信号_{bld}_{lift}_Door_202309.csv')
     # Concatenate the 数据
     train_data = pd.concat([data1, data2, data3], ignore_index=True)
     train_data = np.array(train_data)
@@ -24,7 +24,6 @@ def save_model(ai_model, epoch_loss):
     with open(f'{model_version}.pt', 'wb') as f:
         torch.save(ai_model, f)
     f.close()
-
 
     # Plot the epoch loss
     plt.plot(epoch_loss)
