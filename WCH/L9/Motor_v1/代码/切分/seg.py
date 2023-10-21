@@ -30,7 +30,7 @@ def seg_door(df):
 
     for _, v in doorseg_group:
         # Door motion cycle list
-        if len(v) > 20 and max(v['Door']) > 0.2:
+        if len(v) > 100:
             doorList.append(v)
 
     return doorList
@@ -46,7 +46,7 @@ def seg_car(df):
 
     for _, v in carseg_group:
         # Car motion cycle list
-        if len(v) > 20:
+        if len(v) > 100:
             # 使用rolling方法进行均值滤波
             v['Motor'] = v['Motor'].rolling(window=wdSz1).mean()
             v['Motor'] = v['Motor'].rolling(window=wdSz2).mean()
