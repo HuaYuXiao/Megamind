@@ -56,7 +56,7 @@ def plt_fig(sequence, month, segID):
 
     plt.title(str(sequence.index[0]) + ' -> ' + str(sequence.index[-1]))
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
-    ax1.set_xlabel(f'{bld} {lift} {month} #{segID} {duration}s')
+    ax1.set_xlabel(f'{bld} {lift} {month} {pklTp} #{segID} {duration}s')
 
     # 如果输出文件夹不存在，则创建它
     fig_path = fr'E:\{bld}\{lift}\{month}\fig{cpnt}'
@@ -68,7 +68,7 @@ def plt_fig(sequence, month, segID):
         # return
     os.chdir(fig_path)
 
-    plt.savefig(f'{bld} {lift} {month} #{segID}.png', bbox_inches='tight')
+    plt.savefig(f'{bld} {lift} {month} {pklTp} #{segID}.png', bbox_inches='tight')
     plt.close('all')
 
 
@@ -88,6 +88,9 @@ def process(month):
 
 
 if __name__ == '__main__':
+    pklTp = 'Car'
+    cpnt = 'Motor'
+
     for month in months:
         print('处理中：',bld, lift, month)
         try:
