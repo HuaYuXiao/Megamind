@@ -32,7 +32,6 @@ months = ['202301', '202302', '202303','202304', '202305', '202306','202307', '2
 signal_path = fr'E:\{bld}\{lift}\Door_v1\数据\信号'
 index_path = fr'E:\{bld}\{lift}\Door_v1\数据\序号'
 model_path = fr'E:\{bld}\{lift}\Door_v1\模型'
-save_path = fr'E:\{bld}\{lift}\Door_v1\图片\AI'
 scatter_path = fr'E:\{bld}\{lift}\Door_v1\结果\散点'
 KDE_path = fr'E:\{bld}\{lift}\Door_v1\结果\KDE'
 result_path = fr'E:\{bld}\{lift}\Door_v1\结果'

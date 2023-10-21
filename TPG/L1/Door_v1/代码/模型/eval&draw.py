@@ -62,7 +62,7 @@ def draw_extend(df, month, segID, each_score):
     color_left = 'tab:blue'
     color_right = 'tab:red'
 
-    fig, ax1 = plt.subplots()
+    fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
 
     lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
     lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
@@ -91,6 +91,10 @@ def draw_extend(df, month, segID, each_score):
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
+    save_path = fr'E:\{bld}\{lift}\Door_v1\结果\AI\{month}'
+    # Save the list，如果输出文件夹不存在，则创建它
+    if not os.path.exists(save_path):
+        os.makedirs(save_path)
     os.chdir(save_path)
     plt.savefig(f'{bld}_{month}_Door_#{segID}.png')
     plt.close('all')
