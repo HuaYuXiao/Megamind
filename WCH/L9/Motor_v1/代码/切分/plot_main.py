@@ -24,7 +24,7 @@ def plt_fig(sequence, month, segID):
                     label='Safety')
 
     ax1.tick_params(axis='y', labelcolor=color)
-    ax1.set_ylim([0, 0.4])
+    ax1.set_ylim([0, 3])
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color)
 
     # instantiate a second axes that shares the same x-axis
@@ -58,7 +58,15 @@ def plt_fig(sequence, month, segID):
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
     ax1.set_xlabel(f'{bld} {lift} {month} #{segID} {duration}s')
 
-
+    # 如果输出文件夹不存在，则创建它
+    fig_path = fr'E:\{bld}\{lift}\{month}\fig{cpnt}'
+    if not os.path.exists(fig_path):
+        os.makedirs(fig_path)
+    # 检查文件夹是否非空
+    # elif os.listdir(fig_path):
+    #     print(fig_path+' is not empty')
+        # return
+    os.chdir(fig_path)
 
     plt.savefig(f'{bld} {lift} {month} #{segID}.png', bbox_inches='tight')
     plt.close('all')
@@ -71,15 +79,6 @@ def process(month):
     with open(pickle_name, 'rb') as f:
         dataset = pickle.load(f)
 
-    # 如果输出文件夹不存在，则创建它
-    fig_path = fr'E:\{bld}\{lift}\{month}\fig{cpnt}'
-    if not os.path.exists(fig_path):
-        os.makedirs(fig_path)
-    # 检查文件夹是否非空
-    elif os.listdir(fig_path):
-        print(fig_path+' is not empty')
-        # return
-    os.chdir(fig_path)
     for i in trange(100):
         seq = dataset[i]
         seq['Time'] = pd.to_datetime(seq['Time'])
