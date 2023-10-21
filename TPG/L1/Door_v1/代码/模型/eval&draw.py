@@ -7,7 +7,7 @@ def find_df(month, first_data, last_data):
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace(f"{bld} {lift}_", "").replace(".csv", "")
+        file_date = filename.replace(f"Lift No.1_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -27,12 +27,6 @@ def find_df(month, first_data, last_data):
             # convert object to float
             for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
-
-            df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
-            df.loc[df['Brake'] == 'NAN', 'Brake'] = np.nan
-            df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
-            df.loc[df['Safety'] == 'NAN', 'Safety'] = np.nan
-            df.loc[df['Distance'] == 'NAN', 'Distance'] = np.nan
 
             # calculate the abs velocity
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
@@ -68,7 +62,7 @@ def draw_extend(df, month, segID, each_score):
     color_left = 'tab:blue'
     color_right = 'tab:red'
 
-    fig, (ax1, ax3) = plt.subplots(2, 1, sharex=True)
+    fig, ax1 = plt.subplots()
 
     lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
     lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
@@ -77,7 +71,7 @@ def draw_extend(df, month, segID, each_score):
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=color_left)
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color_left)
-    ax1.set_ylim([0, 2])
+    ax1.set_ylim([0, 0.5])
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
@@ -92,29 +86,10 @@ def draw_extend(df, month, segID, each_score):
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
-
     plt.title(f'{bld} | {month} | Door | #{segID} | {each_score}')
-
-    lns5 = ax3.plot(df['Distance'], color=color_left, label='Distance')
-    ax3.grid(False)
-    ax3.tick_params(axis='y', labelcolor=color_left)
-    ax3.set_ylabel('Distance (m)', color=color_left)
-    ax3.set_ylim([0, 30])
     plt.xticks()
-
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
-
-    ax4 = ax3.twinx()
-    lns6 = ax4.plot(df['Velocity'], color=color_right, label='Velocity')
-    ax4.grid(False)
-    ax4.set_ylabel('Velocity (m/s)', color=color_right)
-    ax4.tick_params(axis='y', labelcolor=color_right)
-    ax4.set_ylim([0, 1.5])
-
-    lns_lower = lns5 + lns6
-    labs_lower = [l.get_label() for l in lns_lower]
-    ax4.legend(lns_lower, labs_lower)
 
     os.chdir(save_path)
     plt.savefig(f'{bld}_{month}_Door_#{segID}.png')
