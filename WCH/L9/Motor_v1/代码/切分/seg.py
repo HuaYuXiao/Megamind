@@ -8,15 +8,12 @@ def preprocess(df):
                                 errors='coerce',
                                 format='%Y-%m-%d %H:%M:%S:%f')
 
-    prcsList = ['Motor', 'Brake', 'Door']
-    for each in prcsList:
+    for each in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
         df.loc[df[each] == 'NAN', each] = np.nan
+        # convert object to float
+        df[each] = df[each].astype('float')
         # 使用插值方法来填充NaN值，可以选择不同的插值方法，例如线性插值
         df[each].interpolate(method='linear', inplace=True)
-
-    # convert object to float
-    for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
-        df[i] = df[i].astype('float')
 
     # calculate the abs velocity
     df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
@@ -51,7 +48,8 @@ def seg_car(df):
         # Car motion cycle list
         if len(v) > 20:
             # 使用rolling方法进行均值滤波
-            v['Motor'] = v['Motor'].rolling(window=window_size).mean()
+            v['Motor'] = v['Motor'].rolling(window=wdSz1).mean()
+            v['Motor'] = v['Motor'].rolling(window=wdSz2).mean()
             carList.append(v)
 
     return carList
