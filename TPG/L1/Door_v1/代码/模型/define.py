@@ -54,5 +54,5 @@ padding = 2
 
 batch_size = 512
 threshold_max = 0.2
-magnification = 0.1
-abnormal_threshold = 3.25
+magnification = 10
+abnormal_threshold = 4
