@@ -8,9 +8,11 @@ def preprocess(df):
                                 errors='coerce',
                                 format='%Y-%m-%d %H:%M:%S:%f')
 
-    df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
-    df.loc[df['Brake'] == 'NAN', 'Brake'] = np.nan
-    df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
+    prcsList = ['Motor', 'Brake', 'Door']
+    for each in prcsList:
+        df.loc[df[each] == 'NAN', each] = np.nan
+        # 使用插值方法来填充NaN值，可以选择不同的插值方法，例如线性插值
+        df[each].interpolate(method='linear', inplace=True)
 
     # convert object to float
     for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
@@ -25,7 +27,7 @@ def preprocess(df):
 def seg_door(df):
     doorList = []
 
-    df['doorFlag'] = (df['Door'] > 0.15) & (df['Brake'] < 0.2)
+    df['doorFlag'] = np.sign(0.2-df['Safety'])
 
     doorseg_group = df[df['doorFlag'] == 1].groupby((df['doorFlag'] != 1).cumsum())
 
@@ -41,21 +43,23 @@ def seg_car(df):
     carList = []
 
     # -1 indicates brake close and 1 indicates brake open
-    df['carFlag'] = np.sign(df['Brake'] - 0.2)
+    df['carFlag'] = np.sign(df['Brake']-0.3)
 
     carseg_group = df[df['carFlag'] == 1].groupby((df['carFlag'] != 1).cumsum())
 
     for _, v in carseg_group:
         # Car motion cycle list
         if len(v) > 20:
+            # 使用rolling方法进行均值滤波
+            v['Motor'] = v['Motor'].rolling(window=window_size).mean()
             carList.append(v)
 
     return carList
 
 
 def process(month):
-    input_directory = fr'E:\TPG\{lift}\{month}\rawcsv'
-    output_directory = fr'E:\TPG\{lift}\{month}\pickle'
+    input_directory = fr'E:\{bld}\{lift}\{month}\rawcsv'
+    output_directory = fr'E:\{bld}\{lift}\{month}\pickle'
     
     carList1 = []
     doorList1 = []
@@ -87,13 +91,13 @@ def process(month):
         print(f"{output_directory} is not empty")
         # return
     os.chdir(output_directory)
-    with open(f'TPG_{lift}_Car_{month}', 'wb') as f:
+    with open(f'{bld}_{lift}_Car_{month}', 'wb') as f:
         pickle.dump(carList1, f)
-    with open(f'TPG_{lift}_Door_{month}', 'wb') as f:
+    with open(f'{bld}_{lift}_Door_{month}', 'wb') as f:
         pickle.dump(doorList1, f)
 
 
 if __name__ == '__main__':
     for month in months:
-        print('处理中：', lift, month)
+        print('处理中：', bld,lift, month)
         process(month)
