@@ -15,7 +15,7 @@ def plot_short(test_seq, month, i, j):
 
 
 def save_csv(month, signal, index):
-    file_name = f'{bld}_{lift}_{pklTp}_{month}'
+    file_name = f'{bld}_{lift}_{cpnt}_{month}'
     # 将数据保存到csv文件中
     signal = pd.DataFrame(signal)
     # 将NaN值替换为0
