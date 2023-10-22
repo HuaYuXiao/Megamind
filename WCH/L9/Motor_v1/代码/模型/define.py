@@ -31,29 +31,29 @@ pklTp = 'Car'
 cpnt = 'Motor'
 months = ['202301', '202302', '202303','202304', '202305', '202306']
 
-signal_path = fr'E:\{bld}\{lift}\Door_v1\数据\信号'
-index_path = fr'E:\{bld}\{lift}\Door_v1\数据\序号'
-model_path = fr'E:\{bld}\{lift}\Door_v1\模型'
-scatter_path = fr'E:\{bld}\{lift}\Door_v1\结果\散点'
-KDE_path = fr'E:\{bld}\{lift}\Door_v1\结果\KDE'
-result_path = fr'E:\{bld}\{lift}\Door_v1\结果'
-watch_path = fr'E:\{bld}\{lift}\Door_v1\图片\观测'
-code_path = fr'E:\{bld}\{lift}\Door_v1\代码'
+signal_path = fr'E:\{bld}\{lift}\{cpnt}_v1\数据\信号'
+index_path = fr'E:\{bld}\{lift}\{cpnt}_v1\数据\序号'
+model_path = fr'E:\{bld}\{lift}\{cpnt}_v1\模型'
+scatter_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\散点'
+KDE_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\KDE'
+result_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果'
+watch_path = fr'E:\{bld}\{lift}\{cpnt}_v1\图片\观测'
+code_path = fr'E:\{bld}\{lift}\{cpnt}_v1\代码'
 result_name = f"异常样本_{bld}_{lift}.xlsx"
 
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
 epoch = 100
 lr = 0.001
-input_size = 30
+input_size = 100
 # Set hyperparameters
 channel_big = 512
 channel_small = 256
-kernel_size = 5
-stride = 1
+kernel_size = 15
+stride = 3
 padding = 2
 
 batch_size = 512
-threshold_max = 0.2
+threshold_max = 10
 magnification = 10
 abnormal_threshold = 4

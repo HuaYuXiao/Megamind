@@ -38,8 +38,8 @@ def save_csv(month, signal, index):
 def process(month):
     pickle_path = fr'E:\{bld}\{lift}\{month}\pickle'
     os.chdir(pickle_path)
-
-    with open(month, 'rb') as f:
+    pklNm = f'{bld}_{lift}_{pklTp}_{month}'
+    with open(pklNm, 'rb') as f:
         dataset = pickle.load(f)
 
     signal = []
@@ -76,5 +76,5 @@ if __name__ == '__main__':
     test_flag = False
 
     for month in months:
-        print('处理中：', lift, month)
+        print('处理中：', bld, lift, month)
         process(month)
