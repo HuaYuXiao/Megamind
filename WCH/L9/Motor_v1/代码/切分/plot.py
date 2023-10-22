@@ -88,9 +88,6 @@ def process(month):
 
 
 if __name__ == '__main__':
-    pklTp = 'Car'
-    cpnt = 'Motor'
-
     for month in months:
         print('处理中：',bld, lift, month)
         try:
