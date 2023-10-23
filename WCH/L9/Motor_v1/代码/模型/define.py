@@ -45,7 +45,7 @@ result_name = f"异常样本_{bld}_{lift}.xlsx"
 criterion = nn.MSELoss(reduction='sum').cuda()
 epoch = 100
 lr = 0.001
-input_size = 100
+iptSz = 100
 # Set hyperparameters
 channel_big = 512
 channel_small = 256
