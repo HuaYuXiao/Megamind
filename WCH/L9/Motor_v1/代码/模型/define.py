@@ -39,7 +39,10 @@ KDE_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\KDE'
 result_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果'
 watch_path = fr'E:\{bld}\{lift}\{cpnt}_v1\观测'
 code_path = fr'E:\{bld}\{lift}\{cpnt}_v1\代码'
+
 result_name = f"异常样本_{bld}_{lift}.xlsx"
+mdNm = f'{bld}_{lift}_{cpnt}'
+sgnNm = f'信号_{bld}_{lift}_{cpnt}'
 
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
