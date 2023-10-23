@@ -19,22 +19,49 @@ def pre_data():
 
 
 def save_model(model, epoch_loss):
-    # Set the current working directory
-    if not os.path.exists(model_path):
-        os.makedirs(model_path)
-    os.chdir(model_path)
+    # 保存模型文件
+    mdPs = f'{model_path}\{mdVs}'
+    if not os.path.exists(mdPs):
+        os.makedirs(mdPs)
+    os.chdir(mdPs)
     with open(f'{mdNm}_{mdVs}.pt', 'wb') as f:
         torch.save(model, f)
     f.close()
 
-    # Plot the epoch loss
+    # 使用shutil库的copy函数进行拷贝
+    source_file = fr'{code_path}\模型\model.py'
+    shutil.copy(source_file, mdPs)
+
+    # 绘制损失曲线
     plt.plot(epoch_loss)
     plt.savefig(f'{mdNm}_{mdVs}.png')
     plt.close('all')
 
-    source_file = fr'{code_path}\模型\model.py'
-    # 使用shutil库的copy函数进行拷贝
-    shutil.copy(source_file, model_path)
+    # 打开或创建.txt文件来写入数据
+    os.chdir(model_path)
+    # 获取当前时间
+    current_time = datetime.datetime.now()
+    # 使用写入模式 "a"，指定编码为UTF-8
+    with open("模型总结.txt", "a", encoding="utf-8") as file:
+        file.write(f'{mdVs}')
+        file.write('\n')
+        # 写入当前时间
+        file.write(f"生成时间：{current_time}")
+        file.write('\n')
+        # 写入文件名称
+        file.write(f"文件名称：{mdNm}_{mdVs}.pt")
+        file.write('\n')
+        # 写入其他数据
+        file.write("训练数据：")
+        file.write('\n')
+        file.write("模型结构：")
+        file.write('\n')
+        file.write("训练效果：")
+        file.write('\n')
+        file.write("测试结果：")
+        file.write('\n')
+    # 关闭文件
+    file.close()
 
 
 if __name__ == '__main__':
