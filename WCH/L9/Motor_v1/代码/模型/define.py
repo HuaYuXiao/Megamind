@@ -37,7 +37,7 @@ model_path = fr'E:\{bld}\{lift}\{cpnt}_v1\模型'
 scatter_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\散点'
 KDE_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\KDE'
 result_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果'
-watch_path = fr'E:\{bld}\{lift}\{cpnt}_v1\图片\观测'
+watch_path = fr'E:\{bld}\{lift}\{cpnt}_v1\观测'
 code_path = fr'E:\{bld}\{lift}\{cpnt}_v1\代码'
 result_name = f"异常样本_{bld}_{lift}.xlsx"
 
