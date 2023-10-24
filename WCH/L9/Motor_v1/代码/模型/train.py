@@ -56,20 +56,20 @@ def save_model(model, epoch_loss):
         file.write('\n')
         file.write("模型结构：")
         file.write('\n')
-        file.write("训练效果：")
+        file.write(f"训练效果：{epoch}轮，")
         file.write('\n')
-        file.write("测试结果：")
-        file.write('\n')
+        file.write("测试结果：未测试")
+        file.write('\n\n')
     # 关闭文件
     file.close()
 
 
 if __name__ == '__main__':
-    mdVs = 'v1'
+    mdVs = 'v5'
 
     train_iter = pre_data()
 
-    # Create an instance of the LSTM AutoEncoder 模型
+    # Create an instance of the AutoEncoder 模型
     model = CNN_AE()
     # Move the 模型 to GPU
     model = model.cuda()
