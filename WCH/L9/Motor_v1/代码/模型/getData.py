@@ -3,7 +3,7 @@ from define import *
 
 def plot_short(testSeq, i):
     plt.plot(testSeq)
-    plt.ylim(0, 40)
+    plt.ylim(0, 1)
     # 设置标题和图例
     plt.title(f'{fileNm}_{i}')
 
@@ -51,6 +51,9 @@ def process(month):
         seq = dataset[i]
         testSeq = seq[cpnt]
 
+        # 将testSeq归一化到0-1之间
+        testSeq = (testSeq - testSeq.min()) / (testSeq.max() - testSeq.min())
+
         # 使用线性插值将序列拉伸到指定长度
         testSeq = np.interp(np.linspace(0, 1, iptSz),
                                        np.linspace(0, 1, len(testSeq)),
@@ -69,7 +72,7 @@ def process(month):
 
 if __name__ == '__main__':
     # 是否为测试情况，测试只画图不存csv
-    test_flag = False
+    test_flag = True
 
     for month in months:
         print('处理中：', bld, lift, month)
