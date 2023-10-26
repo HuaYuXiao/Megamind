@@ -53,6 +53,11 @@ def vae_loss(recon_x, x, mu, logvar):
     kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
     return recon_loss + kl_loss  
 
+def chdir(path):
+    if not os.path.exists(path):
+        os.makedirs(path)
+    os.chdir(path)
+
 epoch = 100
 lr = 0.001
 input_dim = 100

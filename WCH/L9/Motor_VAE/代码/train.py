@@ -23,9 +23,7 @@ def save_model(model, epoch_loss):
 
     # 保存模型文件
     mdPs = f'{model_path}\{mdVs}'
-    if not os.path.exists(mdPs):
-        os.makedirs(mdPs)
-    os.chdir(mdPs)
+    chdir(mdPs)
     with open(f'{mdNm}.pt', 'wb') as f:
         torch.save(model, f)
     f.close()

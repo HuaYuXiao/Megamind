@@ -57,9 +57,7 @@ def save_xlsx(month, abnormal_score_dict):
         worksheet.cell(row=row, column=2, value=score)
 
     # 保存工作簿为一个xlsx文件
-    if not os.path.exists(result_path):
-        os.makedirs(result_path)
-    os.chdir(result_path)
+    chdir(result_path)
     workbook.save(result_name)
 
 
@@ -98,9 +96,7 @@ def draw_extend(df, month, segID, each_score):
 
     save_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\结果\AI\{month}'
     # Save the list，如果输出文件夹不存在，则创建它
-    if not os.path.exists(save_path):
-        os.makedirs(save_path)
-    os.chdir(save_path)
+    chdir(save_path)
     plt.savefig(f'{bld}_{month}_{cpnt}_#{segID}.png')
     plt.close('all')
 
