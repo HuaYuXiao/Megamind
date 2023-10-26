@@ -54,10 +54,10 @@ iptSz = 100
 channel_big = 512
 channel_small = 256
 kernel_size = 15
-stride = 3
+stride = 5
 padding = 2
 
 batch_size = 512
 threshold_max = 10
-magnification = 10
-abnormal_threshold = 4
+magnification = 0.0001
+abnormal_threshold = 6

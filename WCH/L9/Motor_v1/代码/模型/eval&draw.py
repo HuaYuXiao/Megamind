@@ -7,7 +7,7 @@ def find_df(month, first_data, last_data):
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace(f"Lift No.1_", "").replace(".csv", "")
+        file_date = filename.replace(f"West Wing {lift}_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -24,9 +24,12 @@ def find_df(month, first_data, last_data):
             # 根据时间段提取对应的数据，数据中的时间列为'Time'
             df = df.loc[first_data: last_data]
 
-            # convert object to float
-            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
-                df[i] = df[i].astype(float)
+            for each in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
+                df.loc[df[each] == 'NAN', each] = np.nan
+                # convert object to float
+                df[each] = df[each].astype('float')
+                # 使用插值方法来填充NaN值，可以选择不同的插值方法，例如线性插值
+                df[each].interpolate(method='linear', inplace=True)
 
             # calculate the abs velocity
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
@@ -54,6 +57,8 @@ def save_xlsx(month, abnormal_score_dict):
         worksheet.cell(row=row, column=2, value=score)
 
     # 保存工作簿为一个xlsx文件
+    if not os.path.exists(result_path):
+        os.makedirs(result_path)
     os.chdir(result_path)
     workbook.save(result_name)
 
@@ -86,32 +91,33 @@ def draw_extend(df, month, segID, each_score):
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
-    plt.title(f'{bld} | {month} | Door | #{segID} | {each_score}')
+    plt.title(f'{bld} | {month} | {cpnt} | #{segID} | {each_score}')
     plt.xticks()
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
-    save_path = fr'E:\{bld}\{lift}\Door_v1\结果\AI\{month}'
+    save_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\AI\{month}'
     # Save the list，如果输出文件夹不存在，则创建它
     if not os.path.exists(save_path):
         os.makedirs(save_path)
     os.chdir(save_path)
-    plt.savefig(f'{bld}_{month}_Door_#{segID}.png')
+    plt.savefig(f'{bld}_{month}_{cpnt}_#{segID}.png')
     plt.close('all')
 
 
 def process(month):
     os.chdir(signal_path)
-    normal_name = f'信号_{bld}_{lift}_Door_{month}.csv'
+    normal_name = f'信号_{bld}_{lift}_{cpnt}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(index_path)
-    index_name = f'序号_{bld}_{lift}_Door_{month}.csv'
+    index_name = f'序号_{bld}_{lift}_{cpnt}_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
-    os.chdir(model_path)
-    model = torch.load(model_version)
+    mdPs = f'{model_path}\{mdVs}'   
+    os.chdir(mdPs)
+    model = torch.load(f'{mdNm}_{mdVs}.pt')
     model = model.cuda()
     model.eval()
 
@@ -125,7 +131,7 @@ def process(month):
         y_pred = model(each_data)
         # 使用pad函数补零，在每个维度上分别补0个和1个
         output_size = y_pred.size(1)
-        y_pred = F.pad(y_pred, (0, input_size - output_size))
+        y_pred = F.pad(y_pred, (0, iptSz - output_size))
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
@@ -157,10 +163,10 @@ def process(month):
 
     pickle_path = fr'E:\{bld}\{lift}\{month}\pickle'
     os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'{bld}_{lift}_Door_{month}')
+    dataset = pd.read_pickle(f'{bld}_{lift}_{pklTp}_{month}')
     # 使用 for 循环遍历字典
     for each_id, each_score in abnormal_score_dict.items():
-        each_seq = doorseg_raw[each_id]
+        each_seq = dataset[each_id]
         each_seq = each_seq.set_index('Time')
 
         # 获取第一个数据，将first_data向前推迟30秒
@@ -172,8 +178,8 @@ def process(month):
 
 
 if __name__ == '__main__':
-    model_version = f'{bld}_{lift}_Door1_v1.pt'
+    mdVs = 'v5'
 
     for month in months:
-        print('处理中：', month)
+        print('处理中：', bld,lift, month)
         process(month)
