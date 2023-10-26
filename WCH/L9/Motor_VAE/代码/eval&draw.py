@@ -96,7 +96,7 @@ def draw_extend(df, month, segID, each_score):
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
-    save_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\AI\{month}'
+    save_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\结果\AI\{month}'
     # Save the list，如果输出文件夹不存在，则创建它
     if not os.path.exists(save_path):
         os.makedirs(save_path)
@@ -106,6 +106,8 @@ def draw_extend(df, month, segID, each_score):
 
 
 def process(month):
+    mdNm = f'{bld}_{lift}_{cpnt}_{mdTp}_{mdVs}'
+
     os.chdir(signal_path)
     normal_name = f'信号_{bld}_{lift}_{cpnt}_{month}.csv'
     normal = pd.read_csv(normal_name)
@@ -117,7 +119,7 @@ def process(month):
 
     mdPs = f'{model_path}\{mdVs}'   
     os.chdir(mdPs)
-    model = torch.load(f'{mdNm}_{mdVs}.pt')
+    model = torch.load(f'{mdNm}.pt')
     model = model.cuda()
     model.eval()
 
@@ -128,14 +130,14 @@ def process(month):
 
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
-        y_pred = model(each_data)
+        y_pred, mu, logvar = model(each_data)
         # 使用pad函数补零，在每个维度上分别补0个和1个
         output_size = y_pred.size(1)
-        y_pred = F.pad(y_pred, (0, iptSz - output_size))
+        y_pred = F.pad(y_pred, (0, input_dim - output_size))
         y_pred = y_pred.squeeze()
 
         for i in range(batch_size):
-            s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
+            s = vae_loss(y_pred[i], each_data[i], mu[i], logvar[i]).cpu().detach().numpy()
             s = float(s)
             s = round(magnification*s, 2)
 
@@ -178,7 +180,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v5'
+    mdVs = 'v1'
 
     for month in months:
         print('处理中：', bld,lift, month)

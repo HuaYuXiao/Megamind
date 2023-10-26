@@ -46,7 +46,13 @@ result_name = f"异常样本_{bld}_{lift}.xlsx"
 sgnNm = f'信号_{bld}_{lift}_{cpnt}'
 
 # Define the loss functions
-criterion = nn.MSELoss(reduction='sum').cuda()
+def vae_loss(recon_x, x, mu, logvar):
+    # Reconstruction loss
+    recon_loss = F.binary_cross_entropy(recon_x, x, reduction='sum')
+    # KL divergence loss
+    kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
+    return recon_loss + kl_loss  
+
 epoch = 100
 lr = 0.001
 input_dim = 100
@@ -57,5 +63,5 @@ latent_dim = 20
 
 batch_size = 512
 threshold_max = 10
-magnification = 1
-abnormal_threshold = 6
+magnification = 0.05
+abnormal_threshold = 3.5

@@ -91,16 +91,9 @@ if __name__ == '__main__':
             y_pred, mu, logvar = model(x)
             # Clear the gradients of the optimizer
             optimizer.zero_grad()
-
-            # Compute the loss
-            def vae_loss(recon_x, x, mu, logvar):
-                # Reconstruction loss
-                recon_loss = F.binary_cross_entropy(recon_x, x, reduction='sum')
-                # KL divergence loss
-                kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
-                return recon_loss + kl_loss            
+            # 计算损失          
             loss = vae_loss(y_pred, x, mu, logvar)
-            
+
             # Backward pass to compute the gradients
             loss.backward()
             # Store the loss value
