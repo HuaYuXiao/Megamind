@@ -19,22 +19,24 @@ def pre_data():
 
 
 def save_model(model, epoch_loss):
+    mdNm = f'{bld}_{lift}_{cpnt}_{mdTp}_{mdVs}'
+
     # 保存模型文件
     mdPs = f'{model_path}\{mdVs}'
     if not os.path.exists(mdPs):
         os.makedirs(mdPs)
     os.chdir(mdPs)
-    with open(f'{mdNm}_{mdVs}.pt', 'wb') as f:
+    with open(f'{mdNm}.pt', 'wb') as f:
         torch.save(model, f)
     f.close()
 
     # 使用shutil库的copy函数进行拷贝
-    source_file = fr'{code_path}\模型\model.py'
+    source_file = fr'{code_path}\{mdTp}.py'
     shutil.copy(source_file, mdPs)
 
     # 绘制损失曲线
     plt.plot(epoch_loss)
-    plt.savefig(f'{mdNm}_{mdVs}.png')
+    plt.savefig(f'{mdNm}.png')
     plt.close('all')
 
     # 打开或创建.txt文件来写入数据
@@ -49,7 +51,7 @@ def save_model(model, epoch_loss):
         file.write(f"生成时间：{current_time}")
         file.write('\n')
         # 写入文件名称
-        file.write(f"文件名称：{mdNm}_{mdVs}.pt")
+        file.write(f"文件名称：{mdNm}.pt")
         file.write('\n')
         # 写入其他数据
         file.write("训练数据：")

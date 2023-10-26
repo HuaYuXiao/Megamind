@@ -43,7 +43,6 @@ watch_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\观测'
 code_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\代码'
 
 result_name = f"异常样本_{bld}_{lift}.xlsx"
-mdNm = f'{bld}_{lift}_{cpnt}'
 sgnNm = f'信号_{bld}_{lift}_{cpnt}'
 
 # Define the loss functions
@@ -55,7 +54,6 @@ input_dim = 100
 channel_big = 256
 channel_small = 128
 latent_dim = 20
-
 
 batch_size = 512
 threshold_max = 10
