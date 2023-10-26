@@ -47,10 +47,3 @@ class VAE(nn.Module):
         z = self.reparameterize(mu, logvar)
         x_recon = self.decode(z)
         return x_recon, mu, logvar
-
-def vae_loss(recon_x, x, mu, logvar):
-    # Reconstruction loss
-    recon_loss = F.binary_cross_entropy(recon_x, x, reduction='sum')
-    # KL divergence loss
-    kl_loss = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
-    return recon_loss + kl_loss
