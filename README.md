@@ -26,31 +26,31 @@
                      <td>L8</td> 
                      <td>L1</td> <td>L2</td> </tr>
                      
-  <tr> <th>Door Motor</th> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
-                     <td>LSTM-AE</td> <td>LSTM-AE</td> <td>TODO</td> <td>LSTM-AE</td> <td>TODO</td> <td>TODO</td> 
-                     <td>LSTM-AE</td> <td>LSTM-AE</td> <td>LSTM-AE</td> <td>LSTM-AE</td> 
+  <tr> <th>Door Motor</th> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
+                     <td>LAE</td> <td>LAE</td> <td>TODO</td> <td>LAE</td> <td>TODO</td> <td>TODO</td> 
+                     <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
                      <td>TODO</td> 
                      <td>TODO</td> 
                      <td>TODO</td> <td>TODO</td> 
-                     <td>LSTM-AE</td> <td>LSTM-AE</td> <td>LSTM-AE</td> <td>LSTM-AE</td> 
-                     <td>CNN-AE</td> 
-                     <td>CNN-AE</td> 
-                     <td>LSTM-AE</td> 
+                     <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
+                     <td>CAE</td> 
+                     <td>CAE</td> 
+                     <td>LAE</td> 
                      <td>TODO</td> <td>TODO</td> </tr>
   
-  <tr> <th>Traction Motor</th> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
-                      <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>V-AE</td> <td>TODO</td> <td>TODO</td> 
+  <tr> <th>Traction Motor</th> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
+                      <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>VAE</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> 
                       <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> 
-                      <td>LSTM-AE</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
+                      <td>LAE</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> 
                       <td>TODO</td> 
                       <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> </tr>
   
-  <tr> <th>Brake Coil</th> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
+  <tr> <th>Brake Coil</th> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
                       <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> 
