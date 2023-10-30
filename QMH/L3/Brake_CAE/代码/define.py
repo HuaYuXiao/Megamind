@@ -32,7 +32,6 @@ pklTp = 'Car'
 cpnt = 'Brake'
 mdTp = 'CAE'
 months = ['202301', '202302', '202303','202304','202305']
-months = ['202304','202305']
 
 signal_path = fr'E:\{bld}\{lift}\{cpnt}_LAE\data\normal'
 index_path = fr'E:\{bld}\{lift}\{cpnt}_LAE\data\index'
@@ -49,7 +48,7 @@ sgnNm = f'normal_{bld}_{lift}_{pklTp}'
 
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
-epoch = 500
+epoch = 200
 lr = 0.001
 iptSz = 80
 # Set hyperparameters
@@ -62,4 +61,4 @@ padding = 2
 batch_size = 512
 threshold_max = 10
 magnification = 0.1
-abnormal_threshold = 5
+abnormal_threshold = 3
