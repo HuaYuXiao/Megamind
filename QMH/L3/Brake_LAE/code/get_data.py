@@ -67,7 +67,7 @@ def pre_data(month):
     abnormal_list = get_abnormal(month)
     for i in trange(len(dataset_raw)):
         # 检查该样本是否为异常，如果异常则跳过
-        if len(abnormal_list) >0 and i not in abnormal_list:
+        if i in abnormal_list:
             continue
 
         seq = dataset_raw[i]
@@ -77,7 +77,7 @@ def pre_data(month):
         test_seq = np.interp(np.linspace(0, 1, input_size),
                                        np.linspace(0, 1, len(test_seq)),
                                        test_seq)
-        # test_seq = test_seq.tolist()
+        test_seq = test_seq.tolist()
 
         normalize = test_seq.copy()
         # 将数据缩放到[0,1]之间
