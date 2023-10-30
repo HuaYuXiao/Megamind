@@ -46,7 +46,7 @@
                       <td>TODO</td> <td>TODO</td> 
                       <td>LAE</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> 
-                      <td>TODO</td> 
+                      <td>LAE</td> 
                       <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> </tr>
   
@@ -58,7 +58,7 @@
                       <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> 
-                      <td>TODO</td> 
+                      <td>LAE</td> 
                       <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> </tr>
 </table>
