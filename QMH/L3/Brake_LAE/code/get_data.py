@@ -6,19 +6,23 @@ from tqdm import trange
 import platform
 
 
-def check_platform():
-    # Get the name of the current operating system
-    os_name = platform.system()
+def get_abnormal(month):
+    abnormal_list = []
 
-    # Check the operating system
-    if os_name == "Windows":
-        return 0
-    elif os_name == "Linux":
-        return 1
-    elif os_name == "Darwin":
-        return 2
-    else:
-        print("Unknown operating system:", os_name)
+    if test_flag:
+        if month == '202301':
+            abnormal_list = [22612,25231,50390]
+        elif month == '202302':
+            abnormal_list = [18088,21442,21443,25439,31034,32534,32525,33103,33680,41029,47713]
+        elif month == '202303':
+            abnormal_list = [2168,6919,8000,12655,12656,12692,13501,13502,13503,13506,13521,14225,15109,15110,15114,15185,15186,15187,15193,15194,15195,15199,15200,15210,15202,21195,24357,24489,28787,30378,32650,32651,32652,32653,32654,43655,32656,32658,32659,32662,32554,32665,32673,32680,32684,32693,32696,32713,32714,32716,32717,32718,32719,32720,32721,32727,32728,32729,32730,32732,32734,32736,32738,32739,32740,32750,36252,36431,36714,36763,37450]
+
+    if month == '202304':
+        abnormal_list = [1791,1801,1803,1804,1806,1811,1812,1815,1817,1818,1819,1820,1823,1824,2202,5607,5852,5888,5895,5909,5910,5911,7236,8208,9852,13743,20510,]
+    elif month == '202305':
+        abnormal_list = [427,2061,3031,3032,3174,4020,4968,11251,11341,11732,11781,12052,12058,12381,12417,12468,12471,12472,12473,13981,14307,14312,14317,14321,14326,14338,14380,14453,14504,14535,14605,14906,15919,20490,20529,20559,21843,23029,23884,25046,26500,26570,27054,27057,27320,27918]
+
+    return abnormal_list
 
 
 def plot(test_seq, normalize, i):
@@ -60,7 +64,12 @@ def pre_data(month):
     normal = []
     index = []
 
+    abnormal_list = get_abnormal(month)
     for i in trange(len(dataset_raw)):
+        # 检查该样本是否为异常，如果异常则跳过
+        if len(abnormal_list) >0 and i not in abnormal_list:
+            continue
+
         seq = dataset_raw[i]
         test_seq = seq['Brake']
 
