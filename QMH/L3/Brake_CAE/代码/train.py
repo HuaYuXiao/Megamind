@@ -65,15 +65,13 @@ def save_model(model, epoch_loss):
 
 
 if __name__ == '__main__':
-    mdVs = 'v5'
+    mdVs = 'v6'
 
     train_iter = pre_data()
-
     # Create an instance of the AutoEncoder 模型
     model = CAE()
     # Move the 模型 to GPU
     model = model.cuda()
-
     optimizer = optim.Adam(model.parameters(), lr=lr)
 
     epoch_loss = []

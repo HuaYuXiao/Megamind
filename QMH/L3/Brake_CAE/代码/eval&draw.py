@@ -178,7 +178,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v4'
+    mdVs = 'v5'
 
     for month in months:
         print('处理中：', bld,lift, month)
