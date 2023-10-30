@@ -49,8 +49,10 @@ def save_csv(file_name, normal, index):
     print('index saved')
 
 
-def pre_data(path_name, file_name, test_flag):
+def pre_data(month):
     # 改变当前工作目录到指定的路径
+    path_name = fr'E:\QMH\L3\{month}\pickle'
+    file_name = f'QMH_L3_Car_{month}'
     os.chdir(path_name)
     # 读取pickle文件
     dataset_raw = pd.read_pickle(file_name)
@@ -95,21 +97,11 @@ if __name__ == '__main__':
 
     input_size = 80
 
-    if check_platform() == 0:
-        pickle_path = r'E:\QMH\L3\Motor_LAE\pickle'
-        fig_path = r'E:\QMH\L3\pro_door_new\figure_new'
-        normal_path = r'E:\QMH\L3\Brake_LAE\data\normal'
-        index_path = r'E:\QMH\L3\Brake_LAE\data\index'
-    elif check_platform() == 2: 
-        pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_Motor/pickle'
-        fig_path = r'/Volumes/T7 Shield/QMH/L3/pro_Brake/figure_test'
-        normal_path = r'/Volumes/T7 Shield/QMH/L3/pro_Brake/data/normal'
-        index_path = r'/Volumes/T7 Shield/QMH/L3/pro_Brake/data/index'
+    pickle_path = r'E:\QMH\L3\Motor_LAE\pickle'
+    fig_path = r'E:\QMH\L3\pro_door_new\figure_new'
+    normal_path = r'E:\QMH\L3\Brake_LAE\data\normal'
+    index_path = r'E:\QMH\L3\Brake_LAE\data\index'
 
-    for file_name in os.listdir(pickle_path):
-        if file_name.find('.') == -1:
-            print(file_name)
-            pre_data(pickle_path, file_name, test_flag)
-
-    # pre_data(pickle_path, 'QMH_L3_Car_202301', test_flag)
-    
+    for month in ['202301', '202302', '202303','202304','202305']:
+        print(month)
+        pre_data(month)
