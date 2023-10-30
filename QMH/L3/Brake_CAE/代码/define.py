@@ -31,7 +31,7 @@ lift = 'L3'
 pklTp = 'Car'
 cpnt = 'Brake'
 mdTp = 'CAE'
-months = ['202301', '202302', '202303']
+months = ['202301', '202302', '202303','202304','202305']
 
 signal_path = fr'E:\{bld}\{lift}\{cpnt}_LAE\data\normal'
 index_path = fr'E:\{bld}\{lift}\{cpnt}_LAE\data\index'
