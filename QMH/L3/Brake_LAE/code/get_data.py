@@ -77,15 +77,15 @@ def pre_data(month):
         test_seq = np.interp(np.linspace(0, 1, input_size),
                                        np.linspace(0, 1, len(test_seq)),
                                        test_seq)
+        # test_seq = test_seq.tolist()
 
         normalize = test_seq.copy()
         # 将数据缩放到[0,1]之间
         normalize /= np.max(test_seq)
-        test_seq = test_seq.tolist()
         normalize = normalize.tolist()
 
-        if test_flag:
-            plot(test_seq, normalize, i)
+        # if test_flag:
+        #     plot(test_seq, normalize, i)
 
         normal += normalize
         index.append(i)
