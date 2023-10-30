@@ -115,7 +115,7 @@ def process(month):
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
-    mdPs = f'{model_path}\{mdVs}'   
+    mdPs = fr'{model_path}\{mdVs}'
     os.chdir(mdPs)
     model = torch.load(f'{mdNm}_{mdVs}.pt')
     model = model.cuda()
@@ -178,8 +178,11 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v2'
+    mdVs = 'v4'
 
     for month in months:
         print('处理中：', bld,lift, month)
-        process(month)
+        try:
+            process(month)
+        except Exception as e:
+            print(e)

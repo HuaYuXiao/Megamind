@@ -20,7 +20,7 @@ def pre_data():
 
 def save_model(model, epoch_loss):
     # 保存模型文件
-    mdPs = f'{model_path}\{mdVs}'
+    mdPs = fr'{model_path}\{mdVs}'
     if not os.path.exists(mdPs):
         os.makedirs(mdPs)
     os.chdir(mdPs)
@@ -43,7 +43,7 @@ def save_model(model, epoch_loss):
     current_time = datetime.datetime.now()
     # 使用写入模式 "a"，指定编码为UTF-8
     with open("模型总结.txt", "a", encoding="utf-8") as file:
-        file.write(f'{mdVs}')
+        file.write(mdVs)
         file.write('\n')
         # 写入当前时间
         file.write(f"生成时间：{current_time}")
@@ -56,7 +56,7 @@ def save_model(model, epoch_loss):
         file.write('\n')
         file.write("模型结构：")
         file.write('\n')
-        file.write(f"训练效果：{epoch}轮，")
+        file.write(f"训练效果：{epoch}轮，不收敛")
         file.write('\n')
         file.write("测试结果：未测试")
         file.write('\n\n')
@@ -65,7 +65,7 @@ def save_model(model, epoch_loss):
 
 
 if __name__ == '__main__':
-    mdVs = 'v2'
+    mdVs = 'v5'
 
     train_iter = pre_data()
 
