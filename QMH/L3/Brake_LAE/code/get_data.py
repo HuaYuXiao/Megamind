@@ -21,33 +21,6 @@ def check_platform():
         print("Unknown operating system:", os_name)
 
 
-def get_abbomal(file_name):
-    abnormal_list = []
-
-    if file_name.find('202209') != -1:
-        abnormal_list = [1649, 1821, 16929, 38564]
-    elif file_name.find('202210') != -1:
-        abnormal_list = [1904, 2890, 2914, 11403, 17404, 24275, 31492, 45380]
-    elif file_name.find('202211') != -1:
-        abnormal_list = [37900, 38403, 39496]
-    elif file_name.find('202212') != -1:
-        abnormal_list = [3730, 7266, 17419, 25232, 28126, 37932, 38836, 42713, 42714, 42890, 42985, 42997, 43262, 43319, 44363, 45206, 45218]
-    elif file_name.find('202301') != -1:
-        abnormal_list = [210, 4532, 6181, 6629, 6699, 6850, 9762, 11912, 12355, 23498, 25803, 27315, 29836, 30195, 33640, 35332, 38573, 44994, 45119, 47610, 51451, 51536, 53841]
-    elif file_name.find('202302') != -1:
-        abnormal_list = [756, 1319, 1616, 2842, 2843, 3108, 3113, 3153, 3183, 3184, 3206, 3207, 3216, 3220, 3226, 3228, 4759, 5220, 6201, 6216, 6428, 8710, 9084, 11322, 13619, 17634, 18781, 20081, 21303, 21328, 22736, 25655, 26202, 27311, 28233, 28326, 29686, 30888, 31434, 31591, 31770, 32074, 32354, 33552, 35562, 35911, 36507, 36677, 36847, 37716, 38018, 38071, 38077, 38410, 38552, 40646, 40934, 41650, 41771, 41797, 43282, 43284, 46218, 46261, 46262, 46453, 47105, 47801, 48713, 49212]
-    elif file_name.find('202303') != -1:
-        abnormal_list = [38, 39, 41, 286, 468, 502, 665, 716, 749, 812, 905, 906, 1020, 1021, 1031, 1069, 1129, 1137, 1191, 1524, 1525, 1625, 1757, 1759, 1801, 2080, 2215, 2235, 2465, 2525, 2589, 2595, 2617, 2646, 2659, 2729, 2753, 2755, 2783, 2832, 2876, 2925, 2960, 3158, 3225, 3825, 3944, 5151, 14074, 14996, 16796, 17343, 17456, 17457, 17516, 17529, 17593, 17628, 17677, 17832, 17864, 18578, 18630, 18682, 18767, 18768, 19041, 19094, 19095, 19202, 19211, 19216, 19420, 19487, 19587, 19593, 19595, 19631, 22351, 25609, 30346, 30347, 36097, 39712, 41184, 43595]
-    elif file_name.find('202304') != -1:
-        abnormal_list = [1906, 10880, 13476, 20543, 23000, 23108, 23637, 25521, 38467, 38691, 42471, 44363, 45213, 45488]
-    elif file_name.find('202305') != -1:
-        abnormal_list = [7458, 9020, 9021, 10955, 12619, 12898, 18500, 20145, 24294, 25039, 30005, 31903, 32078, 32330, 32399, 38598, 38605]
-    elif file_name.find('202306') != -1:
-        abnormal_list = [14800, 37012] 
-
-    return abnormal_list
-
-
 def plot(test_seq, normalize, i):
     # 创建画布和子图
     _, ax = plt.subplots()
@@ -77,9 +50,6 @@ def save_csv(file_name, normal, index):
 
 
 def pre_data(path_name, file_name, test_flag):
-    # # 获取当月异常样本序号集
-    # abnormal_list = get_abbomal(file_name)
-
     # 改变当前工作目录到指定的路径
     os.chdir(path_name)
     # 读取pickle文件
@@ -89,10 +59,6 @@ def pre_data(path_name, file_name, test_flag):
     index = []
 
     for i in trange(len(dataset_raw)):
-        # # 检查该样本是否为异常，如果异常则跳过
-        # if i in abnormal_list:
-        #     continue
-
         seq = dataset_raw[i]
         test_seq = seq['Brake']
 
@@ -100,7 +66,6 @@ def pre_data(path_name, file_name, test_flag):
         test_seq = np.interp(np.linspace(0, 1, input_size),
                                        np.linspace(0, 1, len(test_seq)),
                                        test_seq)
-
 
         normalize = test_seq.copy()
         # 将数据缩放到[0,1]之间
@@ -123,17 +88,18 @@ def pre_data(path_name, file_name, test_flag):
     if not test_flag:
         save_csv(file_name, normal, index)
 
+
 if __name__ == '__main__':
     # 是否为测试情况，测试只画图不存csv
     test_flag = False
 
-    input_size = 800
+    input_size = 80
 
     if check_platform() == 0:
-        pickle_path = r'E:\QMH\L3\pro_Motor\data\pickle'
+        pickle_path = r'E:\QMH\L3\Motor_LAE\pickle'
         fig_path = r'E:\QMH\L3\pro_door_new\figure_new'
-        normal_path = r'E:\QMH\L3\pro_door_new\data\normal'
-        index_path = r'E:\QMH\L3\pro_door_new\data\index'
+        normal_path = r'E:\QMH\L3\Brake_LAE\data\normal'
+        index_path = r'E:\QMH\L3\Brake_LAE\data\index'
     elif check_platform() == 2: 
         pickle_path = r'/Volumes/T7 Shield/QMH/L3/pro_Motor/pickle'
         fig_path = r'/Volumes/T7 Shield/QMH/L3/pro_Brake/figure_test'
