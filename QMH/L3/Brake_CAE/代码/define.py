@@ -31,11 +31,11 @@ lift = 'L3'
 pklTp = 'Car'
 cpnt = 'Brake'
 mdTp = 'CAE'
-months = ['202209','202210','202211','202212','202301', '202302', '202303']
+months = ['202301', '202302', '202303']
 
 signal_path = fr'E:\{bld}\{lift}\{cpnt}_LAE\data\normal'
 index_path = fr'E:\{bld}\{lift}\{cpnt}_LAE\data\index'
-model_path = fr'E:\{bld}\{lift}\{cpnt}_v1\模型'
+model_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\模型'
 scatter_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\结果\散点'
 KDE_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\结果\KDE'
 result_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\结果'
@@ -44,21 +44,21 @@ code_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\代码'
 
 result_name = f"异常样本_{bld}_{lift}.xlsx"
 mdNm = f'{bld}_{lift}_{cpnt}'
-sgnNm = f'normal_{bld}_{lift}_{cpnt}'
+sgnNm = f'normal_{bld}_{lift}_{pklTp}'
 
 # Define the loss functions
 criterion = nn.MSELoss(reduction='sum').cuda()
 epoch = 100
 lr = 0.001
-iptSz = 800
+iptSz = 80
 # Set hyperparameters
 channel_big = 512
 channel_small = 256
-kernel_size = 120
-stride = 40
-padding = 16
+kernel_size = 10
+stride = 4
+padding = 2
 
 batch_size = 512
 threshold_max = 10
-magnification = 1
+magnification = 0.1
 abnormal_threshold = 5

@@ -7,7 +7,7 @@ def find_df(month, first_data, last_data):
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace(f"West Wing {lift}_", "").replace(".csv", "")
+        file_date = filename.replace(f"QM {lift}_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -69,14 +69,14 @@ def draw_extend(df, month, segID, each_score):
 
     fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
 
-    lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
+    lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake', linewidth=4)
     lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
     lns1 = ax1.plot(df['Door'], color='#1F77B4', label='Door')
 
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=color_left)
     ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color_left)
-    ax1.set_ylim([0, 0.5])
+    ax1.set_ylim([0, 2.2])
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
@@ -90,13 +90,13 @@ def draw_extend(df, month, segID, each_score):
     # set all labels in one legend
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
-    ax1.legend(lns_upper, labs_upper)
+    ax1.legend(lns_upper, labs_upper, loc='upper right')
     plt.title(f'{bld} | {month} | {cpnt} | #{segID} | {each_score}')
     plt.xticks()
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
-    save_path = fr'E:\{bld}\{lift}\{cpnt}_v1\结果\AI\{month}'
+    save_path = fr'E:\{bld}\{lift}\{cpnt}_{mdTp}\结果\AI\{month}'
     # Save the list，如果输出文件夹不存在，则创建它
     if not os.path.exists(save_path):
         os.makedirs(save_path)
@@ -107,11 +107,11 @@ def draw_extend(df, month, segID, each_score):
 
 def process(month):
     os.chdir(signal_path)
-    normal_name = f'信号_{bld}_{lift}_{cpnt}_{month}.csv'
+    normal_name = f'normal_{bld}_{lift}_{pklTp}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(index_path)
-    index_name = f'序号_{bld}_{lift}_{cpnt}_{month}.csv'
+    index_name = f'index_{bld}_{lift}_{pklTp}_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
@@ -178,7 +178,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v5'
+    mdVs = 'v2'
 
     for month in months:
         print('处理中：', bld,lift, month)

@@ -4,9 +4,9 @@ from model import *
 def pre_data():
     os.chdir(signal_path)
     # Read the CSV files
-    data1 = pd.read_csv(f'{sgnNm}_202304.csv')
-    data2 = pd.read_csv(f'{sgnNm}_202305.csv')
-    data3 = pd.read_csv(f'{sgnNm}_202306.csv')
+    data1 = pd.read_csv(f'{sgnNm}_202303.csv')
+    data2 = pd.read_csv(f'{sgnNm}_202304.csv')
+    data3 = pd.read_csv(f'{sgnNm}_202305.csv')
     # Concatenate the 数据
     train_data = pd.concat([data1, data2, data3], ignore_index=True)
     train_data = np.array(train_data)
@@ -65,7 +65,7 @@ def save_model(model, epoch_loss):
 
 
 if __name__ == '__main__':
-    mdVs = 'v1'
+    mdVs = 'v2'
 
     train_iter = pre_data()
 
