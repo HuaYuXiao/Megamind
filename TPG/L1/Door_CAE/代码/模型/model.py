@@ -1,9 +1,9 @@
 from define import *
 
 
-class CNN_AE(nn.Module):
+class CAE(nn.Module):
     def __init__(self):
-        super(CNN_AE, self).__init__()
+        super(CAE, self).__init__()
         self.encoder = nn.Sequential(
             nn.Conv1d(in_channels=channel_big,
                       out_channels=channel_small,
