@@ -25,13 +25,13 @@ def preprocess(df):
 def seg_door(df):
     doorList = []
 
-    df['doorFlag'] = (df['Door'] > 0.15) & (df['Brake'] < 0.2)
+    df['doorFlag'] = (df['Door'] > 0.05) & (df['Brake'] < 0.2)
 
     doorseg_group = df[df['doorFlag'] == 1].groupby((df['doorFlag'] != 1).cumsum())
 
     for _, v in doorseg_group:
         # Door motion cycle list
-        if len(v) > 20 and max(v['Door']) > 0.2:
+        if len(v) > 100 and max(v['Door']) > 0.2:
             doorList.append(v)
 
     return doorList

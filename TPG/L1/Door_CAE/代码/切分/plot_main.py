@@ -7,7 +7,7 @@ def plt_fig(sequence, month, segID):
 
     lns1 = ax1.plot(sequence['Door'],
                     linestyle='-',
-                    linewidth=2,
+                    linewidth=4,
                     color='#1F77B4',
                     label='Door')
 
