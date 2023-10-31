@@ -1,15 +1,15 @@
 from define import *
 
 
-def plot_short(test_seq, file_name, i, j):
-    plt.plot(test_seq)
-    plt.ylim(0, 1)
+def plot_short(testSeq, file_name, i):
+    plt.plot(testSeq)
+    # plt.ylim(0, 1)
     # 设置标题和图例
-    plt.title(f'{file_name}_{i}-{j}')
+    plt.title(f'{file_name}_{i}')
 
     # 显示图形
     os.chdir(watch_path)
-    plt.savefig(f'{file_name}_{i}-{j}.png')
+    plt.savefig(f'{file_name}_{i}.png')
     plt.close('all')
 
 
@@ -40,24 +40,19 @@ def process(month):
 
     for i in trange(len(dataset)):
         seq = dataset[i]
-        test_seq = seq['Door'].tolist()
+        testSeq = seq['Door'].tolist()
 
-        # 先初筛一遍，提升工作效率
-        if max(test_seq) > threshold_max:
-            for j in range(0, len(test_seq), input_size):
-                # 获取当前小段
-                segment = test_seq[j:j + input_size]
-                # 检查segment是否为空，将满足条件的小段加入signal列表
-                if segment and max(segment) > threshold_max:
-                    # 检查列表长度是否小于50，使用列表相加操作符 "+" 来补零
-                    if len(segment) < input_size:
-                        num_zeros_to_add = input_size-len(segment)
-                        segment += [0]*num_zeros_to_add
-                    signal += segment
-                    index.append(i)
-                    
-                    if test_flag:
-                        plot_short(segment, file_name, i, int(j/input_size))
+        if len(testSeq) < input_size:
+            num_zeros_to_add = input_size-len(testSeq)
+            testSeq += [0]*num_zeros_to_add
+        else:
+            testSeq = testSeq[:input_size]
+
+        signal += testSeq
+        index.append(i)
+
+        if test_flag:
+            plot_short(testSeq, file_name, i)
 
     if not test_flag:
         signal = np.array(signal).reshape(-1, input_size)
