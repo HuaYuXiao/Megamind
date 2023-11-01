@@ -49,8 +49,9 @@ input_size = 160
 # Set hyperparameters
 channel_big = 512
 channel_small = 256
-kernel_size = 5
-stride = 1
+channel_tiny = 128
+kernel_size = 6
+stride = 2
 padding = 2
 
 batch_size = 512

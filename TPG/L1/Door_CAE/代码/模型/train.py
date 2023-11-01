@@ -29,7 +29,7 @@ def save_model(model, epoch_loss):
     f.close()
 
     # 使用shutil库的copy函数进行拷贝
-    source_file = fr'{code_path}\model.py'
+    source_file = fr'{code_path}\模型\model.py'
     shutil.copy(source_file, mdPs)
 
     # 绘制损失曲线
@@ -54,7 +54,7 @@ def save_model(model, epoch_loss):
         # 写入其他数据
         file.write("训练数据：")
         file.write('\n')
-        file.write("模型结构：")
+        file.write(f"模型结构：卷积核={kernel_size}，步长={stride}，填充={padding}")    
         file.write('\n')
         file.write(f"训练效果：{epoch}轮，不收敛")
         file.write('\n')
@@ -64,9 +64,7 @@ def save_model(model, epoch_loss):
     file.close()
 
 
-if __name__ == '__main__':
-    mdVs = 'v2'
-
+def main():
     train_iter = pre_data()
 
     # Create an instance of the LSTM AutoEncoder 模型
@@ -109,3 +107,10 @@ if __name__ == '__main__':
         losses = [] 
 
     save_model(ai_model, epoch_loss)
+
+
+if __name__ == '__main__':
+    mdVs = 'v3'
+
+    main()
+    
