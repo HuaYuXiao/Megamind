@@ -1,10 +1,10 @@
-## PPT演示
+## Door 
 
-- Door https://docs.qq.com/slide/DVVVEY3pnRG5Jd3RC
+- https://docs.qq.com/slide/DVVVEY3pnRG5Jd3RC
 
-- Motor https://docs.qq.com/slide/DVU5DU1VudWZ1RW1C
+- https://docs.qq.com/sheet/DVXluQXJVUnZZQkpU?tab=q14ps
 
-## EXCEL表格
+## Motor 
 
-- Door https://docs.qq.com/sheet/DVXluQXJVUnZZQkpU?tab=q14ps
+- https://docs.qq.com/slide/DVU5DU1VudWZ1RW1C
   
