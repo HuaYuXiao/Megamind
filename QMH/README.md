@@ -12,8 +12,6 @@
 
 ## Motor 
 
-- https://docs.qq.com/slide/DVU5DU1VudWZ1RW1C
-
 ## Brake 
 
 - https://docs.qq.com/slide/DVXVtUUliZVVWUVhv
