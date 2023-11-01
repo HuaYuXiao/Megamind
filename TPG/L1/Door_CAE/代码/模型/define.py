@@ -56,5 +56,8 @@ padding = 2
 
 batch_size = 512
 threshold_max = 0.2
-magnification = 10
+magnification = 1
 abnormal_threshold = 4
+
+color_left = 'tab:blue'
+color_right = 'tab:red'

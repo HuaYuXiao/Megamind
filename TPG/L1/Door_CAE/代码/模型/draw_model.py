@@ -1,13 +1,13 @@
 from define import *
 
 
-def get_score(model_version, month):
+def get_score(month):
     os.chdir(signal_path)
-    normal_name = f'normal_QMH_{lift}_Door_{month}.csv'
+    normal_name = f'信号_TPG_{lift}_Door_{month}.csv'
     normal = pd.read_csv(normal_name)
 
-    os.chdir(model_path)
-    ai_model = torch.load(f'{model_version}.pt')
+    os.chdir(f'{model_path}\{model_version}')
+    ai_model = torch.load(f'TPG_L1_Door_{model_version}.pt')
     ai_model = ai_model.cuda()
     ai_model.eval()
 
@@ -28,10 +28,7 @@ def get_score(model_version, month):
             s = float(s)
             s = round(magnification*s, 2)
 
-            if s < 20:
-                whole_score.append(s)
-            else:
-                continue
+            whole_score.append(s)
 
     return whole_score
 
@@ -46,8 +43,8 @@ def draw_scatter(y_data, month):
     plt.ylim(0, 8)
     # 计算平均分布的刻度位置
     num_points = len(y_data)
-    step = num_points // 7
-    x_positions = [i * step + step // 2 for i in range(7)]
+    step = num_points // 9
+    x_positions = [i * step + step // 2 for i in range(9)]
     # 设置x轴刻度标签、位置和字体大小
     plt.xticks(x_positions, months)
     plt.ylabel('score')
@@ -88,17 +85,15 @@ def draw_KDE(y_data, month):
     # 绘制概率分布曲线
     plt.plot(x_vals, density_vals, color='red')
 
-    plt.xlim(0, 5)
-    plt.ylim(0, 1.5)
     plt.xlabel('score')
     plt.ylabel('Probability Density')
     plt.title('Probability Density Plot of '+month)
-    plt.text(3.5, 1.4, f'   mean   = {str(mean)}')
-    plt.text(3.5, 1.3, f'percent5  = {str(percent5)}')
-    plt.text(3.5, 1.2, f'percent25 = {str(percent25)}')
-    plt.text(3.5, 1.1, f'  median  = {str(median)}')
-    plt.text(3.5, 1,   f'percent75 = {str(percent75)}')
-    plt.text(3.5, 0.9, f'percent95 = {str(percent95)}')
+    # plt.text(3.5, 1.4, f'   mean   = {str(mean)}')
+    # plt.text(3.5, 1.3, f'percent5  = {str(percent5)}')
+    # plt.text(3.5, 1.2, f'percent25 = {str(percent25)}')
+    # plt.text(3.5, 1.1, f'  median  = {str(median)}')
+    # plt.text(3.5, 1,   f'percent75 = {str(percent75)}')
+    # plt.text(3.5, 0.9, f'percent95 = {str(percent95)}')
 
     os.chdir(KDE_path)
     plt.savefig(f'KDE_{month}.png')
@@ -106,7 +101,7 @@ def draw_KDE(y_data, month):
 
     
 def process(month):
-    whole_score = get_score(model_version, month)
+    whole_score = get_score(month)
     draw_scatter(whole_score, month)
     draw_KDE(whole_score, month)
 
@@ -114,7 +109,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    model_version = 'QMH_L3_door4_v5'
+    model_version = 'v3'
     all_score = []
 
     for each_month in months:
