@@ -64,5 +64,5 @@ if __name__ == '__main__':
     test_flag = False
 
     for month in months:
-        print('处理中：', lift, month)
+        print('处理中：', bld, lift, month)
         process(month)
