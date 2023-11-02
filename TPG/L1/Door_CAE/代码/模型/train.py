@@ -9,16 +9,17 @@ def pre_data():
     data3 = pd.read_csv(f'信号_{bld}_{lift}_Door_202309.csv')
     # Concatenate the 数据
     train_data = pd.concat([data1, data2, data3], ignore_index=True)
+    print(train_data.shape)
     train_data = np.array(train_data)
     # convert it to PyTorch FloatTensor
     train_data = torch.FloatTensor(train_data)
     # Create 数据 loaders for training and testing
     train_iter = data.DataLoader(train_data, batch_size, shuffle=True, drop_last=True)
 
-    return train_iter
+    return train_iter, train_data.shape
 
 
-def save_model(model, epoch_loss):
+def save_model(model, train_data_shape, epoch_loss):
     # 保存模型文件
     mdPs = fr'{model_path}\{mdVs}'
     if not os.path.exists(mdPs):
@@ -52,7 +53,7 @@ def save_model(model, epoch_loss):
         file.write(f"文件名称：{mdNm}_{mdVs}.pt")
         file.write('\n')
         # 写入其他数据
-        file.write("训练数据：")
+        file.write(f"训练数据：{train_data_shape[0]}条，{train_data_shape[1]}维")
         file.write('\n')
         file.write(f"模型结构：卷积核={kernel_size}，步长={stride}，填充={padding}")    
         file.write('\n')
@@ -65,9 +66,9 @@ def save_model(model, epoch_loss):
 
 
 def main():
-    train_iter = pre_data()
+    train_iter, train_data_shape = pre_data()
 
-    # Create an instance of the LSTM AutoEncoder 模型
+    # Create an instance of the CAE 模型
     ai_model = CAE()
     # Move the 模型 to GPU
     ai_model = ai_model.cuda()
@@ -106,11 +107,10 @@ def main():
         # Reset the loss list for the next epoch
         losses = [] 
 
-    save_model(ai_model, epoch_loss)
+    save_model(ai_model, train_data_shape, epoch_loss)
 
 
 if __name__ == '__main__':
-    mdVs = 'v3'
+    mdVs = 'v5'
 
     main()
-    
