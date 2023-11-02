@@ -118,6 +118,7 @@ def process(month):
 
     whole_score = []
 
+    k = 0
     for each_data in tqdm(test_iter):
         each_data = each_data.cuda()
         y_pred = model(each_data)
@@ -132,6 +133,23 @@ def process(month):
             s = round(magnification*s, 2)
 
             whole_score.append(s)
+
+            save_path = fr'E:\{bld}\{lift}\Door_CAE\结果\AI\{month}'
+            if s > abnormal_threshold:
+                plt.figure()  # 设置图像大小为12x5英寸
+
+                plt.plot(each_data[i].cpu().detach().numpy())
+                plt.plot(y_pred[i].cpu().detach().numpy())
+
+                plt.title('brake')
+                plt.legend(['origin', 'reconstruct'])
+                plt.xlabel(s)
+
+                os.chdir(save_path)
+                plt.savefig('#' + str(k) + '.jpg')
+                plt.close()
+
+            k += 1
 
     abnormal_index = []
     score = []
@@ -170,7 +188,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v3'
+    mdVs = 'v4'
 
     for month in months:
         print('处理中：', month)
