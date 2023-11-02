@@ -50,12 +50,11 @@ input_size = 160
 channel_big = 512
 channel_small = 256
 channel_tiny = 128
-kernel_size = 6
-stride = 2
-padding = 2
+kernel_size = 8
+stride = 3
+padding = 3
 
 batch_size = 512
-threshold_max = 0.2
 magnification = 1
 abnormal_threshold = 4
 
