@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "E:\Door_CAE\getData.py", line 1, in <module>
+    from define import *
+  File "E:\Door_CAE\define.py", line 31, in <module>
+    lift = sys.argv[2]
+IndexError: list index out of range
