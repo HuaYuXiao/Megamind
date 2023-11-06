@@ -64,9 +64,7 @@
 </table>
 
 
-## 写在前面
-
-### 环境配置
+## 环境配置
 
 python版本：3.8.0至3.9.13均可，推荐通过Anaconda管理
 
@@ -74,58 +72,11 @@ pandas版本：1.4.4
 
 <mark>注意：版本不匹配将导致很严重的问题！如果遇到`ModuleNotFoundError: No module named 'pandas.core.indexes.numeric'`的报错，请检查pandas版本。
 
-
-### 一些工具
-
-#### Visual Studio Code
-
-一款轻量级的IDE，插件丰富，支持多种编程语言。
-
-![img.png](%CD%BC%C6%AC%2Fimg.png)
-
-真心推荐下载安装以下插件：
-
-- Code Runner：要debug时，用它就很舒服
-
-![img_4.png](示例项目/图片/img_4.png)
-
-- GitHub Copilot：强推！一款针对编程设计的强大AI，请自己去官网申请学生账号
-
-![img_3.png](示例项目/图片/img_3.png)
-
-- Project Manager：强推！管理项目用它，井井有条
-
-![img_2.png](示例项目/图片/img_2.png)
-
-缺点在于复制粘贴时格式会乱得一塌糊涂，请自行取舍。
-
-#### Pycharm
-
-一款针对python的IDE，在代码格式方面很友好，debug时非常丝滑，尤其针对数据科学的项目。同样也支持GitHub Copilot。
-
-![img.png](示例项目/图片/img.png)
-
-#### Github Desktop
-
-在GitHub上管理你的项目，用这个软件可以省去很多麻烦。我在GitHub上有一个私人仓库整理了该项目的所有文件，你可以联系我成为合作者，一起完善优化。
-
-#### ChatGPT
-
-这个不用多说了吧，写程序基本离不开的。
-
-![img_5.png](示例项目/图片/img_5.png)
-
-#### EndNote
-
-管理参考文献用的，网页版和应用版结合使用，体验感很棒。
-
 ## 代码
 
 这是一个切分+模型的示例项目，本文以`TPG L1 Door`为例。有些代码很久没维护，可能已经不再好使，请自行修正！
 
-### 切分
-
-#### define.py
+### define.py
 
 该文件定义了切分程序调用的包和一些常量。
 
@@ -140,7 +91,8 @@ months = ['202307', '202308', '202309','202301', '202302', '202303','202304', '2
 
 你也可以尝试通过`shell.sh`（目前还是半成品）快速新建一个项目。
 
-#### seg.py
+
+### seg.py
 
 该文件是切分的主程序。
 
@@ -206,19 +158,17 @@ df['doorseg_flag'] = np.sign(0.01 - df['Brake_KF'])
 df['carseg_flag'] = np.sign(df['Brake_KF']-0.01)
 ```
 
-#### plot.py
+
+### plot.py
 
 该文件用于绘制切分好的片段，为了测试切分是否合理。如果不合理，请修改`seg.py`中的`seg_door`和`seg_car`方法。
 
 <mark>注意：由于电梯系统长期运行会导致零件磨损等问题，电流信号大小会发生变化，请及时调整阈值。
 
-### 模型
 
-模型种类分为`LAE`、`CAE`和`VAE`。推荐使用`CAE`（首选）或`LAE`，对`VAE`的研究尚不成熟，如果你有兴趣可以自行探索。
+### define.py
 
-#### define.py
-
-研究对象和模型选择，有`Door`、`Motor`和`Brake`三种信号，需要单独建模。
+研究对象和模型选择，有`Door`、`Motor`和`Brake`三种信号，需要单独建模。模型种类分为`LAE`、`CAE`和`VAE`。推荐使用`CAE`（首选）或`LAE`，对`VAE`的研究尚不成熟，如果你有兴趣可以自行探索。
 
 ```
 cpnt = 'Door'
@@ -256,6 +206,7 @@ lr = 0.001
 magnification = 1
 abnormal_threshold = 4
 ```
+
 
 ### getData.py
 
@@ -338,7 +289,8 @@ def plot_long(month, normalize, i, sub_no, sub_seq):
     plt.close('all')
 ```
 
-#### train.py
+
+### train.py
 
 请提前设置好训练集的数据来源，这里我并没有优化好。请根据`define.py`中的`months_train`自行修改，使得程序更优雅。
 
@@ -355,8 +307,6 @@ train_data = pd.concat([data1, data2, data3], ignore_index=True)
 
 训练完成后，在`模型`文件夹下会生成损失曲线图，请检查是否收敛。
 
-![TPG_L1_Door_v4.png](%E6%A8%A1%E5%9E%8B%2Fv4%2FTPG_L1_Door_v4.png)
-
 若不收敛请按照以下顺序依次检查：
 
 1. 训练集数据是否存在`nan`
@@ -367,15 +317,15 @@ train_data = pd.concat([data1, data2, data3], ignore_index=True)
 
 如果上述方案均不能解决问题，请尝试修改模型结构。目前的`CAE`普遍采用双层卷积，能较好地学习数据的时序特征，你可以尝试采用`LAE`，或者将LSTM和CNN结合，这个我还没试过。
 
-#### drawModel.py
+
+### drawModel.py
 
 该文件用于绘制测试得到的异常值散点图，方便观察以便确定倍率和阈值。一般情况下，利用倍率将阈值控制在2到5之间。
 
-![Scatter_all.png](%E7%BB%93%E6%9E%9C%2F%E6%95%A3%E7%82%B9%2FScatter_all.png)
-
 KDE用处不大，可以忽略。
 
-#### eval&draw.py
+
+### eval&draw.py
 
 设置好`mdVs`后，一键运行，测试结果将以图片和表格形式存放在`结果`文件夹下。
 
@@ -383,6 +333,7 @@ KDE用处不大，可以忽略。
 
 如果测试结果仍然不理想，请检查样本集、模型超参以及模型结构。
 
-#### eval&matrix.py
+
+### eval&matrix.py
 
 该文件用于绘制混淆矩阵，方便观察模型的分类效果。这只在已知真实异常样本的情况下才会用到。该文件已经年久失修，请自行修改！
