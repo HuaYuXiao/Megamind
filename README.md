@@ -1,7 +1,8 @@
 # 基于自编码器的电梯异常检测方法
 
+## 项目进展
+
 <table border="1">
-  <caption>项目进展</caption>
   <tr> <th>Building</th> <td colspan="6">EMSD</td> 
                          <td colspan="6">WCH</td> 
                          <td colspan="4">PV</td> 
