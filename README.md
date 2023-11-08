@@ -72,8 +72,3 @@ python版本：3.8.0至3.9.13均可，推荐通过Anaconda管理
 pandas版本：1.4.4
 
 <mark>注意：版本不匹配将导致很严重的问题！如果遇到`ModuleNotFoundError: No module named 'pandas.core.indexes.numeric'`的报错，请检查pandas版本。
-
-
-### eval&matrix.py
-
-该文件用于绘制混淆矩阵，方便观察模型的分类效果。这只在已知真实异常样本的情况下才会用到。该文件已经年久失修，请自行修改！
