@@ -1,7 +1,8 @@
 # 基于自编码器的电梯异常检测方法
 
+## 项目进展
+
 <table border="1">
-  <caption>项目进展</caption>
   <tr> <th>Building</th> <td colspan="6">EMSD</td> 
                          <td colspan="6">WCH</td> 
                          <td colspan="4">PV</td> 
@@ -62,3 +63,12 @@
                       <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> </tr>
 </table>
+
+
+## 环境配置
+
+python版本：3.8.0至3.9.13均可，推荐通过Anaconda管理
+
+pandas版本：1.4.4
+
+<mark>注意：版本不匹配将导致很严重的问题！如果遇到`ModuleNotFoundError: No module named 'pandas.core.indexes.numeric'`的报错，请检查pandas版本。
