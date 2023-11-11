@@ -37,6 +37,7 @@ def saveModel(model, trainDataShape, epochLoss):
     plt.savefig(f'{modelName}_{modelVersion}.png')
     plt.close('all')
 
+    os.chdir(modelPath)
     # 配置日志
     logging.basicConfig(filename="模型总结.log", level=logging.INFO, format="%(message)s")
     # 写入日志信息
