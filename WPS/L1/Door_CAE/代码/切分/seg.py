@@ -62,8 +62,8 @@ def main(month):
     inputDirectory = fr'E:\{building}\{lift}\{month}\rawcsv'
     outputDirectory = fr'E:\{building}\{lift}\{month}\pickle'
     
-    carList1 = []
-    doorList1 = []
+    carListAll = []
+    doorListAll = []
 
     os.chdir(inputDirectory)
     # 使用tqdm来显示进度条和文件名
@@ -73,13 +73,13 @@ def main(month):
         df = preprocess(df)
 
         doorList = segDoor(df)
-        doorList1 += doorList
+        doorListAll += doorList
 
         carList = segCar(df)
-        carList1 += carList
+        carListAll += carList
 
-    lenDoor = len(doorList1)
-    lenCar = len(carList1)
+    lenDoor = len(doorListAll)
+    lenCar = len(carListAll)
     print(f'门样本数={lenDoor}，车样本数={lenCar}')
 
     if lenDoor > lenCar * 2.5 or lenDoor > lenCar * 2.5:
@@ -92,9 +92,9 @@ def main(month):
     if os.listdir(outputDirectory):
         warnings.warn("文件夹非空，将覆盖原文件", Warning)
     with open(f'{building}_{lift}_Door_{month}', 'wb') as f:
-        pickle.dump(doorList1, f)
+        pickle.dump(doorListAll, f)
     with open(f'{building}_{lift}_Car_{month}', 'wb') as f:
-        pickle.dump(carList1, f)    
+        pickle.dump(carListAll, f)    
 
 
 if __name__ == '__main__':
