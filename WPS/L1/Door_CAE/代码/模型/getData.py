@@ -44,10 +44,13 @@ def main(month):
 
         # 如果testSeq的长度小于inputSize
         if len(testSeq) < inputSize:
-            # 补零至inputSize
-            testSeq += [0] * (inputSize - len(testSeq))
-            signal += testSeq
-            index.append(i)
+            if len(testSeq) > validLen:
+                # 补零至inputSize
+                testSeq += [0] * (inputSize - len(testSeq))
+                signal += testSeq
+                index.append(i)
+            else:
+                continue
         else:
             # 如果testSeq的长度大于inputSize
             for j in range(0, len(testSeq), inputSize):
