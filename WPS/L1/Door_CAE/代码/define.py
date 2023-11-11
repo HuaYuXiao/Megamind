@@ -36,7 +36,7 @@ modelType = 'CAE'
 
 modelName = f'{building}_{lift}_{cpnt}'
 rootPath = fr'E:\{building}\{lift}'
-prjPath = fr'E:\{rootPath}\{cpnt}_{modelType}'
+prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
 monthsTrain = ['202308', '202309', '202310']
 monthsTest = ['202301', '202302', '202303','202304', '202305', '202306','202307']
@@ -53,7 +53,7 @@ watchPath = fr'{prjPath}\观测'
 codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{building}_{lift}.xlsx"
 
-inputSize = 160
+inputSize = 120
 # Set hyperparameters
 kernelSize = 8
 stride = 3

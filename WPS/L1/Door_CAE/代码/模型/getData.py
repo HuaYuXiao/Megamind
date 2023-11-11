@@ -44,14 +44,20 @@ def main(month):
         seq = dataset[i]
         testSeq = seq[cpnt].tolist()
 
+        # 如果testSeq的长度小于inputSize，补零至inputSize
         if len(testSeq) < inputSize:
-            num_zeros_to_add = inputSize-len(testSeq)
-            testSeq += [0]*num_zeros_to_add
+            num_zeros_to_add = inputSize - len(testSeq)
+            testSeq += [0] * num_zeros_to_add
+            signal += testSeq
+            index.append(i)
         else:
-            testSeq = testSeq[:inputSize]
-
-        signal += testSeq
-        index.append(i)
+            # 如果testSeq的长度大于inputSize，每隔inputSize切分一次，补零至inputSize
+            for j in range(0, len(testSeq), inputSize):
+                part = testSeq[j:j + inputSize]
+                num_zeros_to_add = inputSize - len(part)
+                part += [0] * num_zeros_to_add
+                signal += part
+                index.append(i)
 
         if testFlag:
             plotShort(testSeq, fileName, i)
