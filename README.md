@@ -30,7 +30,7 @@
   <tr> <th>Door Motor</th> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
                      <td>LAE</td> <td>LAE</td> <td>TODO</td> <td>LAE</td> <td>TODO</td> <td>TODO</td> 
                      <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
-                     <td>TODO</td> 
+                     <td>CAE</td> 
                      <td>TODO</td> 
                      <td>TODO</td> <td>TODO</td> 
                      <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
@@ -67,8 +67,5 @@
 
 ## 环境配置
 
-python版本：3.8.0至3.9.13均可，推荐通过Anaconda管理
-
-pandas版本：1.4.4
-
-<mark>注意：版本不匹配将导致很严重的问题！如果遇到`ModuleNotFoundError: No module named 'pandas.core.indexes.numeric'`的报错，请检查pandas版本。
+- python3.9.13：C:\Users\MSI\AppData\Local\Programs\Python\Python39
+- python3.8.0：D:\Anaconda3
