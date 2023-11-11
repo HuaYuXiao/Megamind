@@ -9,15 +9,15 @@ def preData():
         # 读取对应的CSV文件
         trainDataEach = pd.read_csv(f'信号_{modelName}_{month}.csv')
         # 将数据追加到trainData中
-        trainData = trainData.append(trainDataEach, ignore_index=True)
-    print(trainData.shape)
+        trainData = pd.concat([trainData, trainDataEach], ignore_index=True)
+    trainDataShape = trainData.shape
     trainData = np.array(trainData)
     # convert it to PyTorch FloatTensor
     trainData = torch.FloatTensor(trainData)
     # Create 数据 loaders for training and testing
     trainData = data.DataLoader(trainData, batchSize, shuffle=True, drop_last=True)
 
-    return trainData, trainData.shape
+    return trainData, trainDataShape
 
 
 def saveModel(model, trainDataShape, epochLoss):
@@ -98,6 +98,6 @@ def main():
 
 
 if __name__ == '__main__':
-    modelVersion = 'v5'
+    modelVersion = 'v1'
 
     main()
