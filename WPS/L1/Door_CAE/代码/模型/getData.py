@@ -54,10 +54,13 @@ def main(month):
             # 如果testSeq的长度大于inputSize，每隔inputSize切分一次，补零至inputSize
             for j in range(0, len(testSeq), inputSize):
                 part = testSeq[j:j + inputSize]
-                num_zeros_to_add = inputSize - len(part)
-                part += [0] * num_zeros_to_add
-                signal += part
-                index.append(i)
+                # 至少时长3秒才算有效
+                if len(part) > 60:
+                    part += [0] * (inputSize - len(part))
+                    signal += part
+                    index.append(i)
+                else:
+                    continue
 
         if testFlag:
             plotShort(testSeq, fileName, i)
