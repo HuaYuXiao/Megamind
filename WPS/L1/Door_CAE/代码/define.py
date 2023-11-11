@@ -54,6 +54,8 @@ codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{building}_{lift}.xlsx"
 
 inputSize = 120
+validLen = 80
+
 # Set hyperparameters
 kernelSize = 8
 stride = 3
@@ -67,7 +69,7 @@ channelTiny = 128
 epoch = 100
 lr = 0.001
 magnification = 50
-thresAbnormal = 4.5
+thresAbnormal = 2
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'

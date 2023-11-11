@@ -21,12 +21,10 @@ def save_csv(fileName, signal, index):
     signal.fillna(0, inplace=True)
     chdir(signalPath)
     signal.to_csv('信号_'+fileName+'.csv', index=False)
-    print('信号已保存')
 
     index = pd.DataFrame(index)
     chdir(indexPath)
     index.to_csv('序号_'+fileName+'.csv', index=False)
-    print('序号已保存')
 
 
 def main(month):
@@ -44,20 +42,21 @@ def main(month):
         seq = dataset[i]
         testSeq = seq[cpnt].tolist()
 
-        # 如果testSeq的长度小于inputSize，补零至inputSize
+        # 如果testSeq的长度小于inputSize
         if len(testSeq) < inputSize:
-            num_zeros_to_add = inputSize - len(testSeq)
-            testSeq += [0] * num_zeros_to_add
+            # 补零至inputSize
+            testSeq += [0] * (inputSize - len(testSeq))
             signal += testSeq
             index.append(i)
         else:
-            # 如果testSeq的长度大于inputSize，每隔inputSize切分一次，补零至inputSize
+            # 如果testSeq的长度大于inputSize
             for j in range(0, len(testSeq), inputSize):
+                # 每隔inputSize切分一次
                 part = testSeq[j:j + inputSize]
-                # 至少时长3秒才算有效
-                if len(part) > 60:
-                    part += [0] * (inputSize - len(part))
-                    signal += part
+                # 至少时长4秒才算有效
+                if len(part) > validLen:
+                    # 补零至inputSize
+                    signal += part + [0] * (inputSize - len(part))
                     index.append(i)
                 else:
                     continue
