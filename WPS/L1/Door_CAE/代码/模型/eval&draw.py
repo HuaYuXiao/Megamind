@@ -66,8 +66,8 @@ def save_xlsx(month, abnormal_score_dict):
 def draw_extend(df, month, segID, each_score):
     fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
 
-    lns1 = ax1.plot(sequence['Door'],color='#1F77B4',label='Door',linewidth=4 if cpnt == 'Door' else 2)
-    lns2 = ax1.plot(sequence['Brake'],color='#2C9F2C',label='Brake',linewidth=4 if cpnt == 'Brake'else 2)
+    lns1 = ax1.plot(df['Door'],color='#1F77B4',label='Door',linewidth=4 if cpnt == 'Door' else 2)
+    lns2 = ax1.plot(df['Brake'],color='#2C9F2C',label='Brake',linewidth=4 if cpnt == 'Brake'else 2)
 
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=colorLeft)
@@ -76,7 +76,7 @@ def draw_extend(df, month, segID, each_score):
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
-    lns4 = ax2.plot(sequence['Motor'],color=colorRight,label='Motor',linewidth=4 if cpnt == 'Motor'else 2)
+    lns4 = ax2.plot(df['Motor'],color=colorRight,label='Motor',linewidth=4 if cpnt == 'Motor'else 2)
     ax2.grid(False)
     # we already handled the x-label with ax1
     ax2.set_ylabel('Motor Current (A)', color=colorRight)
@@ -87,13 +87,13 @@ def draw_extend(df, month, segID, each_score):
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
-    plt.title(f'{building} {month} {cpnt} #{segID} {each_score}')
+    plt.title(f'{modelName} {month} #{segID} {each_score}')
     plt.xticks()
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
     chdir(fr'{resultPath}\{month}')
-    plt.savefig(f'{building}_{month}_{cpnt}_#{segID}.png')
+    plt.savefig(f'{modelName}_{month}_#{segID}.png')
     plt.close('all')
 
 
