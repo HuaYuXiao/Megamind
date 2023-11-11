@@ -39,7 +39,10 @@ def saveModel(model, trainDataShape, epochLoss):
 
     os.chdir(modelPath)
     # 配置日志
-    logging.basicConfig(filename="模型总结.log", level=logging.INFO, format="%(message)s")
+    logging.basicConfig(filename="模型总结.log",
+                        level=logging.INFO,
+                        format="%(message)s",
+                        encoding='utf-8')
     # 写入日志信息
     logging.info(modelVersion)
     logging.info(f"生成时间：{datetime.datetime.now()}")
@@ -47,6 +50,7 @@ def saveModel(model, trainDataShape, epochLoss):
     logging.info(f"训练数据：{trainDataShape[0]}条，{trainDataShape[1]}维")
     logging.info(f"模型结构：卷积核={kernelSize}，步长={stride}，填充={padding}")
     logging.info(f"训练效果：{epoch}轮，收敛")
+    logging.info(f"测试配置：倍率={magnification}，阈值={thresAbnormal}")
     logging.info("测试结果：未测试")
     logging.info("")
     # 关闭日志处理器，确保所有日志都被写入文件
@@ -99,6 +103,6 @@ def main():
 
 
 if __name__ == '__main__':
-    modelVersion = 'v1'
+    modelVersion = 'v2'
 
     main()
