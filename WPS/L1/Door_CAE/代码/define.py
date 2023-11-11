@@ -68,11 +68,12 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
-magnification = 50
-thresAbnormal = 2
+magnification = 100
+thresAbnormal = 3.25
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
+
 
 # Save the list，如果输出文件夹不存在，则创建它
 def chdir(path):
