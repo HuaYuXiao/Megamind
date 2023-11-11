@@ -41,8 +41,8 @@ def find_df(month, first_data, last_data):
 
 def save_xlsx(month, abnormal_score_dict):
     # 检查文件是否已存在，如果存在则加载它
-    if os.path.exists(os.path.join(result_path, result_name)):
-        workbook = openpyxl.load_workbook(os.path.join(result_path, result_name))
+    if os.path.exists(os.path.join(resultPath, resultName)):
+        workbook = openpyxl.load_workbook(os.path.join(resultPath, resultName))
     else:
         # 如果文件不存在，则创建一个新的Excel工作簿
         workbook = openpyxl.Workbook()
@@ -59,8 +59,8 @@ def save_xlsx(month, abnormal_score_dict):
         worksheet.cell(row=row, column=2, value=score)
 
     # 保存工作簿为一个xlsx文件
-    chdir(result_path)
-    workbook.save(result_name)
+    chdir(resultPath)
+    workbook.save(resultName)
 
 
 def draw_extend(df, month, segID, each_score):
@@ -99,16 +99,16 @@ def draw_extend(df, month, segID, each_score):
 
 def main(month):
     os.chdir(signalPath)
-    normal_name = f'信号_{building}_{lift}_{cpnt}_{month}.csv'
+    normal_name = f'信号_{modelName}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(indexPath)
-    index_name = f'序号_{building}_{lift}_{cpnt}_{month}.csv'
+    index_name = f'序号_{modelName}_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
     os.chdir(fr'{modelPath}\{mdVs}')
-    model_name = f'{building}_{lift}_{cpnt}_{mdVs}.pt'
+    model_name = f'{modelName}_{mdVs}.pt'
     model = torch.load(model_name)
     model = model.cuda()
     model.eval()
@@ -171,7 +171,7 @@ def main(month):
 
     pickle_path = fr'{rootPath}\{month}\pickle'
     os.chdir(pickle_path)
-    seg_raw = pd.read_pickle(f'{building}_{lift}_{cpnt}_{month}')
+    seg_raw = pd.read_pickle(f'{modelName}_{month}')
     # 使用 for 循环遍历字典
     for each_id, each_score in abnormal_score_dict.items():
         each_seq = seg_raw[each_id]

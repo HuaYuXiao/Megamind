@@ -46,9 +46,9 @@ months = monthsTrain + monthsTest
 signalPath = fr'{prjPath}\数据\信号'
 indexPath = fr'{prjPath}\数据\序号'
 modelPath = fr'{prjPath}\模型'
-scatterPath = fr'{prjPath}\结果\散点'
-KDEPath = fr'{prjPath}\结果\KDE'
 resultPath = fr'{prjPath}\结果'
+scatterPath = fr'{resultPath}\散点图'
+KDEPath = fr'{resultPath}\KDE图'
 watchPath = fr'{prjPath}\观测'
 codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{building}_{lift}.xlsx"
@@ -66,8 +66,8 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
-magnification = 1
-thresAbnormal = 4
+magnification = 50
+thresAbnormal = 4.5
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
