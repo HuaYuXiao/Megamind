@@ -1,3 +1,5 @@
+import sys
+sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
 from define import *
 
 
@@ -7,7 +9,7 @@ def find_df(month, first_data, last_data):
     file_list = os.listdir(csv_path)
 
     for filename in file_list:
-        file_date = filename.replace(f"Lift No.1_", "").replace(".csv", "")
+        file_date = filename.replace(f"WPS 1_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -18,15 +20,18 @@ def find_df(month, first_data, last_data):
             # 读取CSV文件中的数据
             df = pd.read_csv(filename, index_col=False)
 
-            df = df[['Time', 'Motor', 'Brake', 'Safety', '{cpnt}', 'Distance']]
+            df = df[['Time', 'Motor', 'Brake', 'Door', 'Distance']]
             df['Time'] = pd.to_datetime(df['Time'], errors='coerce', format='%Y-%m-%d %H:%M:%S:%f')
             df = df.set_index('Time')
             # 根据时间段提取对应的数据，数据中的时间列为'Time'
             df = df.loc[first_data: last_data]
 
             # convert object to float
-            for i in ['Motor', 'Brake', 'Safety', '{cpnt}', 'Distance']:
+            for i in ['Motor', 'Brake', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
+
+            # 对每一列进行线性插值
+            df.interpolate(method='pad', inplace=True)
 
             # calculate the abs velocity
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
@@ -61,58 +66,55 @@ def save_xlsx(month, abnormal_score_dict):
 def draw_extend(df, month, segID, each_score):
     fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
 
-    lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
-    lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
-    lns1 = ax1.plot(df[cpnt], color='#1F77B4', label=cpnt,linewidth=4)
+    lns1 = ax1.plot(sequence['Door'],color='#1F77B4',label='Door',linewidth=4 if cpnt == 'Door' else 2)
+    lns2 = ax1.plot(sequence['Brake'],color='#2C9F2C',label='Brake',linewidth=4 if cpnt == 'Brake'else 2)
 
     ax1.grid(False)
-    ax1.tick_params(axis='y', labelcolor=color_left)
-    ax1.set_ylabel(f'Brake/Safety/{cpnt} Current (A)', color=color_left)
-    ax1.set_ylim([0, 0.5])
+    ax1.tick_params(axis='y', labelcolor=colorLeft)
+    ax1.set_ylabel('Door/Brake Current (A)', color=colorLeft)
+    ax1.set_ylim([0, 0.6])
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
-    lns4 = ax2.plot(df['Motor'], color=color_right, label='Motor')
+    lns4 = ax2.plot(sequence['Motor'],color=colorRight,label='Motor',linewidth=4 if cpnt == 'Motor'else 2)
     ax2.grid(False)
     # we already handled the x-label with ax1
-    ax2.set_ylabel('Motor Current (A)', color=color_right)
-    ax2.tick_params(axis='y', labelcolor=color_right)
-    ax2.set_ylim([0, 60])
+    ax2.set_ylabel('Motor Current (A)', color=colorRight)
+    ax2.tick_params(axis='y', labelcolor=colorRight)
+    ax2.set_ylim([0, 30])
 
     # set all labels in one legend
     lns_upper = lns1 + lns2 + lns3 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
-    plt.title(f'{building} | {month} | {cpnt} | #{segID} | {each_score}')
+    plt.title(f'{building} {month} {cpnt} #{segID} {each_score}')
     plt.xticks()
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
-    save_path = fr'E:\{building}\{lift}\{cpnt}_{mdTp}\结果\AI\{month}'
-
-    chdir(save_path)
+    chdir(fr'{resultPath}\{month}')
     plt.savefig(f'{building}_{month}_{cpnt}_#{segID}.png')
     plt.close('all')
 
 
-def process(month):
-    os.chdir(signal_path)
+def main(month):
+    os.chdir(signalPath)
     normal_name = f'信号_{building}_{lift}_{cpnt}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
-    os.chdir(index_path)
+    os.chdir(indexPath)
     index_name = f'序号_{building}_{lift}_{cpnt}_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
-    os.chdir(fr'{model_path}\{mdVs}')
+    os.chdir(fr'{modelPath}\{mdVs}')
     model_name = f'{building}_{lift}_{cpnt}_{mdVs}.pt'
     model = torch.load(model_name)
     model = model.cuda()
     model.eval()
 
     test_data = torch.FloatTensor(np.array(normal))
-    test_iter = data.DataLoader(test_data, batch_size, shuffle=False, drop_last=True)
+    test_iter = data.DataLoader(test_data, batchSize, shuffle=False, drop_last=True)
 
     whole_score = []
 
@@ -121,31 +123,29 @@ def process(month):
         each_data = each_data.cuda()
         y_pred = model(each_data)
         # 使用pad函数补零，在每个维度上分别补0个和1个
-        output_size = y_pred.size(1)
-        y_pred = F.pad(y_pred, (0, input_size - output_size))
+        outputSize = y_pred.size(1)
+        y_pred = F.pad(y_pred, (0, inputSize - outputSize))
         y_pred = y_pred.squeeze()
 
-        for i in range(batch_size):
-            s = criterion(each_data[i], y_pred[i]).cpu().detach().numpy()
+        for i in range(batchSize):
+            s = nn.MSELoss(reduction='mean')(each_data[i], y_pred[i]).cpu().detach().numpy()
             s = float(s)
             s = round(magnification*s, 2)
 
             whole_score.append(s)
 
-            save_path = fr'E:\{building}\{lift}\{cpnt}_{mdTp}\结果\AI\{month}'
-            if s > abnormal_threshold:
+            if s > thresAbnormal:
                 plt.figure()  # 设置图像大小为12x5英寸
 
                 plt.plot(each_data[i].cpu().detach().numpy())
                 plt.plot(y_pred[i].cpu().detach().numpy())
 
-                plt.title('brake')
                 plt.legend(['origin', 'reconstruct'])
                 plt.xlabel(s)
 
-                chdir(save_path)
+                chdir(fr'{resultPath}\{month}')
                 plt.savefig('#' + str(k) + '.jpg')
-                plt.close()
+                plt.close('all')
 
             k += 1
 
@@ -154,7 +154,7 @@ def process(month):
 
     cnt = 0
     for each_score in whole_score:
-        if each_score > abnormal_threshold:
+        if each_score > thresAbnormal:
             abnormal_index.append(index[cnt])
             score.append(each_score)
         cnt += 1
@@ -169,7 +169,7 @@ def process(month):
     print(len(abnormal_index), abnormal_score_dict)
     save_xlsx(month, abnormal_score_dict)
 
-    pickle_path = fr'E:\{building}\{lift}\{month}\pickle'
+    pickle_path = fr'{rootPath}\{month}\pickle'
     os.chdir(pickle_path)
     seg_raw = pd.read_pickle(f'{building}_{lift}_{cpnt}_{month}')
     # 使用 for 循环遍历字典
@@ -186,8 +186,8 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v4'
+    mdVs = 'v1'
 
-    for month in months_test:
+    for month in monthsTest:
         print('处理中：', month)
-        process(month)
+        main(month)
