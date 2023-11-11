@@ -35,15 +35,15 @@ def getScore(month):
     return wholeScore
 
 
-def drawScatter(y_data, month):
+def drawScatter(score, month):
     if month == 'all':
         plt.figure(figsize=(24, 8))
 
     # 绘制散点图，使用数据点的索引作为 x 轴值
-    plt.scatter(range(len(y_data)), y_data, color='red', marker='o', s=2, alpha=0.5)
+    plt.scatter(range(len(score)), score, color='red', marker='o', s=2, alpha=0.5)
 
     # 计算平均分布的刻度位置
-    numPoints = len(y_data)
+    numPoints = len(score)
     step = numPoints // len(monthsTest)
     xPositions = [i * step + step // 2 for i in range(len(monthsTest))]
     # 设置x轴刻度标签、位置和字体大小
@@ -56,16 +56,13 @@ def drawScatter(y_data, month):
     plt.close('all')
 
 
-def draw_KDE(y_data, month):
+def draw_KDE(score, month):
     # 将 y 轴数据转换为 NumPy 数组
-    y_array = np.array(y_data)
-
+    y_array = np.array(score)
     # 使用高斯核密度估计
     kde = gaussian_kde(y_array)
-
     # 生成一系列 x 值，用于绘制曲线
     x_vals = np.linspace(min(y_array), max(y_array), 1000)
-
     # 计算每个 x 值的核密度估计值
     density_vals = kde(x_vals)
 
@@ -90,7 +87,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v2'
+    modelVersion = 'v5'
 
     allScore = []
     for each_month in monthsTest:
