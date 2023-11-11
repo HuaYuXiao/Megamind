@@ -8,8 +8,8 @@ def getScore(month):
     normal_name = f'信号_{modelName}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
-    os.chdir(fr'{modelPath}\{model_version}')
-    model = torch.load(f'{modelName}_{model_version}.pt')
+    os.chdir(fr'{modelPath}\{modelVersion}')
+    model = torch.load(f'{modelName}_{modelVersion}.pt')
     model = model.cuda()
     model.eval()
 
@@ -57,9 +57,6 @@ def drawScatter(y_data, month):
 
 
 def draw_KDE(y_data, month):
-    # mean = np.mean(y_data)
-    # mean = round(mean, 2)
-
     # 将 y 轴数据转换为 NumPy 数组
     y_array = np.array(y_data)
 
@@ -93,7 +90,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    model_version = 'v1'
+    modelVersion = 'v2'
 
     allScore = []
     for each_month in monthsTest:
