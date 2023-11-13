@@ -39,7 +39,7 @@ def find_df(month, first_data, last_data):
             return df
 
 
-def save_xlsx(month, abnormal_score_dict):
+def saveXlsx(month, abnormalScoreDict, timeList):
     # 检查文件是否已存在，如果存在则加载它
     if os.path.exists(os.path.join(resultPath, resultName)):
         workbook = openpyxl.load_workbook(os.path.join(resultPath, resultName))
@@ -47,23 +47,48 @@ def save_xlsx(month, abnormal_score_dict):
         # 如果文件不存在，则创建一个新的Excel工作簿
         workbook = openpyxl.Workbook()
 
+    worksheetMain = workbook['Sheet']
     # 检查工作表是否已存在，如果存在则获取它，否则创建一个新的工作表
     if month in workbook.sheetnames:
         worksheet = workbook[month]
     else:
         worksheet = workbook.create_sheet(title=month)
 
-    # 写入字典数据到工作表的不同列
-    for row, (index, score) in enumerate(abnormal_score_dict.items(), start=1):
-        worksheet.cell(row=row, column=1, value=index)
-        worksheet.cell(row=row, column=2, value=score)
+    # 写入数据到工作表的不同列
+    for row, (index, score) in enumerate(abnormalScoreDict.items(), start=1):
+        # 从timeList获取对应的时间
+        timeValue = timeList[row - 1] if row - 1 < len(timeList) else None
+
+        # 写入时间、index和score到不同列
+        cell = worksheet.cell(row=row, column=1, value=timeValue)
+        # 设置单元格的数字格式为'yyyy/mm/dd hh:mm:ss'
+        cell.number_format = 'yyyy/mm/dd hh:mm:ss'
+        worksheet.cell(row=row, column=2, value=index)
+        worksheet.cell(row=row, column=3, value=score)
+
+        # 获取worksheetMain中已有的行数
+        rowMain = worksheetMain.max_row + row
+        # 在worksheetMain中进行相同的写入操作
+        cellMain = worksheetMain.cell(row=rowMain, column=1, value=timeValue)
+        cellMain.number_format = 'yyyy/mm/dd hh:mm:ss'
+        worksheetMain.cell(row=rowMain, column=2, value=index)
+        worksheetMain.cell(row=rowMain, column=3, value=score)
+
+    # 将worksheetMain的数据转换为DataFrame
+    df = pd.DataFrame(worksheetMain.values)
+    # 将第一列作为日期时间列进行排序
+    df = df.sort_values(by=0)
+    # 将排序后的数据写回到worksheetMain
+    for r_idx, row in enumerate(df.values, 1):
+        for c_idx, value in enumerate(row, 1):
+            worksheetMain.cell(row=r_idx, column=c_idx, value=value)
 
     # 保存工作簿为一个xlsx文件
-    chdir(resultPath)
+    os.chdir(resultPath)
     workbook.save(resultName)
 
 
-def draw_extend(df, month, segID, each_score):
+def plotExtend(df, month, segID, each_score):
     fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
 
     lns1 = ax1.plot(df['Door'],
@@ -171,32 +196,37 @@ def main(month):
     abnormal_index = [item for sublist in abnormal_index for item in sublist]
 
     # 创建一个字典，整合 abnormal_index 和 score
-    abnormal_score_dict = {}
+    abnormalScoreDict = {}
     for idx, scr in zip(abnormal_index, score):
-        abnormal_score_dict[idx] = scr
+        abnormalScoreDict[idx] = scr
 
-    print(len(abnormal_index), abnormal_score_dict)
-    save_xlsx(month, abnormal_score_dict)
+    print(len(abnormal_index), abnormalScoreDict)
 
-    pickle_path = fr'{rootPath}\{month}\pickle'
-    os.chdir(pickle_path)
-    seg_raw = pd.read_pickle(f'{modelName}_{month}')
-    # 使用 for 循环遍历字典
-    for each_id, each_score in abnormal_score_dict.items():
-        each_seq = seg_raw[each_id]
-        each_seq = each_seq.set_index('Time')
+    if len(abnormal_index):
+        pickle_path = fr'{rootPath}\{month}\pickle'
+        os.chdir(pickle_path)
+        seg_raw = pd.read_pickle(f'{modelName}_{month}')
 
-        # 获取第一个数据，将first_data向前推迟30秒
-        first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
-        # 获取最后一个数据，将last_data向后推迟30秒
-        last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
-        df = find_df(month, first_data, last_data)
-        draw_extend(df, month, each_id, each_score)
+        timeList = []
+        # 使用 for 循环遍历字典
+        for each_id, each_score in abnormalScoreDict.items():
+            each_seq = seg_raw[each_id]
+            each_seq = each_seq.set_index('Time')
+            timeList.append(each_seq.index[0])
+
+            # 获取第一个数据，将first_data向前推迟30秒
+            first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
+            # 获取最后一个数据，将last_data向后推迟30秒
+            last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
+            df = find_df(month, first_data, last_data)
+            plotExtend(df, month, each_id, each_score)
+
+        saveXlsx(month, abnormalScoreDict, timeList)
 
 
 if __name__ == '__main__':
-    mdVs = 'v1'
+    mdVs = 'v5'
 
     for month in monthsTest:
-        print('处理中：', month)
+        print('处理中：', building, lift, month)
         main(month)
