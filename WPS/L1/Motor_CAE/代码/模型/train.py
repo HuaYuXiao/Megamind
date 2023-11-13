@@ -1,0 +1,108 @@
+from model import *
+
+
+def preData():
+    os.chdir(signalPath)
+    # 初始化一个空的DataFrame
+    trainData = pd.DataFrame()
+    for month in monthsTrain:
+        # 读取对应的CSV文件
+        trainDataEach = pd.read_csv(f'信号_{modelName}_{month}.csv')
+        # 将数据追加到trainData中
+        trainData = pd.concat([trainData, trainDataEach], ignore_index=True)
+    trainDataShape = trainData.shape
+    trainData = np.array(trainData)
+    # convert it to PyTorch FloatTensor
+    trainData = torch.FloatTensor(trainData)
+    # Create 数据 loaders for training and testing
+    trainData = data.DataLoader(trainData, batchSize, shuffle=True, drop_last=True)
+
+    return trainData, trainDataShape
+
+
+def saveModel(model, trainDataShape, epochLoss):
+    # 保存模型文件
+    modelPathv = fr'{modelPath}\{modelVersion}'
+    chdir(modelPathv)
+    with open(f'{modelName}_{modelVersion}.pt', 'wb') as f:
+        torch.save(model, f)
+    f.close()
+
+    # 使用shutil库的copy函数进行拷贝
+    sourceFile = fr'{codePath}\模型\model.py'
+    shutil.copy(sourceFile, modelPathv)
+
+    # 绘制损失曲线
+    plt.plot(epochLoss)
+    plt.savefig(f'{modelName}_{modelVersion}.png')
+    plt.close('all')
+
+    os.chdir(modelPath)
+    # 配置日志
+    logging.basicConfig(filename="模型总结.log",
+                        level=logging.INFO,
+                        format="%(message)s",
+                        encoding='utf-8')
+    # 写入日志信息
+    logging.info(modelVersion)
+    logging.info(f"生成时间：{datetime.now()}")
+    logging.info(f"文件名称：{modelName}_{modelVersion}.pt")
+    logging.info(f"训练数据：{trainDataShape[0]}条，压缩拉伸至{trainDataShape[1]}维")
+    logging.info(f"模型结构：卷积核={kernelSize}，步长={stride}，填充={padding}")
+    logging.info(f"训练效果：{epoch}轮，收敛")
+    logging.info(f"测试配置：倍率={magnification}，阈值={thresAbnormal}")
+    logging.info("测试结果：未测试")
+    logging.info("")
+    # 关闭日志处理器，确保所有日志都被写入文件
+    logging.shutdown()
+
+
+def main():
+    trainData, trainDataShape = preData()
+
+    # Create an instance of the CAE 模型
+    model = CAE()
+    # Move the 模型 to GPU
+    model = model.cuda()
+
+    optimizer = optim.Adam(model.parameters(), lr=lr)
+
+    epochLoss = []
+    losses = []
+
+    model.train()
+    # Training loop
+    for i in trange(epoch):
+        for x in trainData:
+            # Move the input 数据 to the GPU
+            x = x.cuda()  
+            # Forward pass through the model
+            yPred = model(x)
+            # 使用pad函数补零到inputSize
+            outputSize = yPred.size(1)
+            yPred = F.pad(yPred, (0, inputSize-outputSize))
+            # Remove unnecessary dimensions from the predictions
+            yPred = yPred.squeeze()  
+            # # Clear the gradients of the optimizer
+            optimizer.zero_grad()
+            # Compute the loss
+            loss = nn.MSELoss(reduction='mean')(yPred, x).cuda()
+            # Backward pass to compute the gradients
+            loss.backward()
+            # Store the loss value
+            losses.append(loss.cpu().item())  
+            # Update the 模型 parameters using the gradients
+            optimizer.step()
+
+        # Compute the mean loss for the current epoch
+        epochLoss.append(np.mean(losses))  
+        # Reset the loss list for the next epoch
+        losses = [] 
+
+    saveModel(model, trainDataShape, epochLoss)
+
+
+if __name__ == '__main__':
+    modelVersion = 'v1'
+
+    main()
