@@ -16,7 +16,7 @@ from scipy.stats import gaussian_kde
 import openpyxl
 import pickle
 import shutil
-import datetime
+from datetime import datetime
 import logging
 import glob
 from matplotlib import dates as mdates
@@ -51,7 +51,7 @@ scatterPath = fr'{resultPath}\散点图'
 KDEPath = fr'{resultPath}\KDE图'
 watchPath = fr'{prjPath}\观测'
 codePath = fr'{prjPath}\代码'
-resultName = f"异常样本_{building}_{lift}.xlsx"
+resultName = f"异常样本_{modelName}.xlsx"
 
 inputSize = 120
 validLen = 80
