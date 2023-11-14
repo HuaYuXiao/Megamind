@@ -1,12 +1,12 @@
 import sys
-sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
+sys.path.insert(0, 'E:\WPS\L1\Motor_CAE\代码')
 from define import *
 
 
 def find_df(month, first_data, last_data):
-    csv_path = fr'E:\{building}\{lift}\{month}\rawcsv'
+    csvPath = fr'E:\{building}\{lift}\{month}\rawcsv'
     # 获取文件夹下所有文件列表
-    file_list = os.listdir(csv_path)
+    file_list = os.listdir(csvPath)
 
     for filename in file_list:
         file_date = filename.replace(f"WPS 1_", "").replace(".csv", "")
@@ -16,7 +16,7 @@ def find_df(month, first_data, last_data):
         date = pd.to_datetime(first_data).date()
 
         if file_date == date:
-            os.chdir(csv_path)
+            os.chdir(csvPath)
             # 读取CSV文件中的数据
             df = pd.read_csv(filename, index_col=False)
 
@@ -29,12 +29,13 @@ def find_df(month, first_data, last_data):
             # convert object to float
             for i in ['Motor', 'Brake', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
-
-            # 对每一列进行线性插值
-            df.interpolate(method='pad', inplace=True)
-
             # calculate the abs velocity
             df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
+            # 在原地将 NaN 替换为零
+            df.fillna(0, inplace=True)
+            # 将信号列的数据保留2位小数
+            for i in ['Motor', 'Brake', 'Door', 'Distance', 'Velocity']:
+                df[i] = df[i].round(3)
 
             return df
 
@@ -98,7 +99,7 @@ def plotExtend(df, month, segID, each_score):
     lns2 = ax1.plot(df['Brake'],
                     color='#2C9F2C',
                     label='Brake',
-                    linewidth=4 if cpnt == 'Brake'else 2)
+                    linewidth=4 if cpnt == 'Brake' else 2)
 
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=colorLeft)
@@ -110,7 +111,7 @@ def plotExtend(df, month, segID, each_score):
     lns4 = ax2.plot(df['Motor'],
                     color=colorRight,
                     label='Motor',
-                    linewidth=4 if cpnt == 'Motor'else 2)
+                    linewidth=4 if cpnt == 'Motor' else 2)
     ax2.grid(False)
     # we already handled the x-label with ax1
     ax2.set_ylabel('Motor Current (A)', color=colorRight)
@@ -203,8 +204,8 @@ def main(month):
     print(len(abnormal_index), abnormalScoreDict)
 
     if len(abnormal_index):
-        pickle_path = fr'{rootPath}\{month}\pickle'
-        os.chdir(pickle_path)
+        picklePath = fr'{rootPath}\{month}\pickle'
+        os.chdir(picklePath)
         seg_raw = pd.read_pickle(f'{modelName}_{month}')
 
         timeList = []
@@ -225,7 +226,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v5'
+    mdVs = 'v2'
 
     for month in monthsTest:
         print('处理中：', building, lift, month)
