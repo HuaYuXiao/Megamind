@@ -56,6 +56,7 @@ codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{modelName}.xlsx"
 
 inputSize = 120
+validLen = 80
 
 # Set hyperparameters
 kernelSize = 8
