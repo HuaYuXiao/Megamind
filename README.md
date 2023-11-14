@@ -42,7 +42,7 @@
   <tr> <th>Traction Motor</th> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
                       <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>VAE</td> <td>TODO</td> <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
-                      <td>TODO</td> 
+                      <td>CAE</td> 
                       <td>TODO</td> 
                       <td>TODO</td> <td>TODO</td> 
                       <td>LAE</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
