@@ -32,7 +32,7 @@ def main(month):
     picklePath = fr'E:\{building}\{lift}\{month}\pickle'
 
     os.chdir(picklePath)
-    with open(f'{pklName}_{month}', 'rb') as f:
+    with open(f'{pklName}_{month}.pkl', 'rb') as f:
         dataset = pickle.load(f)
 
     signal = []
@@ -46,6 +46,15 @@ def main(month):
         testSeq = np.interp(np.linspace(0, 1, inputSize),
                             np.linspace(0, 1, len(testSeq)),
                             testSeq)
+
+        # 找到包含 NaN 的位置
+        nan_indices = np.isnan(testSeq)
+        # 使用布尔索引将 NaN 替换为零
+        testSeq[nan_indices] = 0
+
+        testSeq /= max(testSeq)
+        # 将数组中的所有元素舍入到两位小数
+        testSeq = np.round(testSeq, decimals=3)
 
         signal += testSeq.tolist()
         index.append(i)
@@ -64,4 +73,9 @@ if __name__ == '__main__':
 
     for month in months:
         print('处理中：', building, lift, month)
-        main(month)
+        try:
+            main(month)
+        except FileNotFoundError as e:
+            print(e)
+        except PermissionError as e:
+            print(e)
