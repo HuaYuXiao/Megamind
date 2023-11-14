@@ -1,9 +1,9 @@
 import sys
-sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
+sys.path.insert(0, 'E:\WPS\L1\Motor_CAE\代码')
 from define import *
 
 
-def plt_fig(sequence, cpnt, month, segID):
+def plot(sequence, cpnt, month, segID):
     fig, ax1 = plt.subplots()
 
     lns1 = ax1.plot(sequence['Door'],color='#1F77B4',label='Door',linewidth=4 if cpnt == 'Door' else 2)
@@ -55,7 +55,7 @@ def main(month):
             seq['Time'] = pd.to_datetime(seq['Time'])
             seq = seq.set_index('Time')
 
-            plt_fig(seq, cpnt, month, i)
+            plot(seq, cpnt, month, i)
 
 
 if __name__ == '__main__':
