@@ -104,7 +104,7 @@ def plotExtend(df, month, segID, each_score):
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=colorLeft)
     ax1.set_ylabel('Door/Brake Current (A)', color=colorLeft)
-    ax1.set_ylim([0, 0.6])
+    # ax1.set_ylim([0, 0.6])
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
@@ -206,7 +206,7 @@ def main(month):
     if len(abnormal_index):
         picklePath = fr'{rootPath}\{month}\pickle'
         os.chdir(picklePath)
-        seg_raw = pd.read_pickle(f'{modelName}_{month}')
+        seg_raw = pd.read_pickle(f'{pklName}_{month}.pkl')
 
         timeList = []
         # 使用 for 循环遍历字典
