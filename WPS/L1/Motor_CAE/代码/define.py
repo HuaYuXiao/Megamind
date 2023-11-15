@@ -70,7 +70,7 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
-magnification = 100
+magnification = 10
 thresAbnormal = 3.25
 
 colorLeft = 'tab:blue'
