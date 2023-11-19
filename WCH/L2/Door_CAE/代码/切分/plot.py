@@ -10,7 +10,7 @@ def plot(sequence, cpnt, month, segID):
     lns2 = ax1.plot(sequence['Brake'],color='#2C9F2C',label='Brake',linewidth=4 if cpnt == 'Brake' else 2)
 
     ax1.tick_params(axis='y', labelcolor=colorLeft)
-    # ax1.set_ylim([0, 0.6])
+    ax1.set_ylim([0, 0.2])
     ax1.set_ylabel('Door/Brake Current (A)', color=colorLeft)
 
     # instantiate a second axes that shares the same x-axis
