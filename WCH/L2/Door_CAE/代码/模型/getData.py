@@ -41,23 +41,17 @@ def main(month):
 
     for i in trange(len(dataset)):
         seq = dataset[i]
-        testSeq = seq[cpnt]
+        testSeq = seq[cpnt].tolist()
 
-        # 使用线性插值将序列拉伸到指定长度
-        testSeq = np.interp(np.linspace(0, 1, inputSize),
-                            np.linspace(0, 1, len(testSeq)),
-                            testSeq)
+        if len(testSeq) < inputSize:
+            testSeq += [0]*(inputSize-len(testSeq))
+        elif len(testSeq) > inputSize:
+            testSeq = testSeq[:inputSize]
 
-        # 找到包含 NaN 的位置
-        nan_indices = np.isnan(testSeq)
-        # 使用布尔索引将 NaN 替换为零
-        testSeq[nan_indices] = 0
+        # 归一化处理
+        testSeq = [x / max(testSeq) for x in testSeq]
 
-        testSeq /= max(testSeq)
-        # 将数组中的所有元素舍入到两位小数
-        testSeq = np.round(testSeq, decimals=3)
-
-        signal += testSeq.tolist()
+        signal += testSeq
         index.append(i)
 
         if testFlag:
