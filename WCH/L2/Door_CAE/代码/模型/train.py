@@ -47,7 +47,7 @@ def saveModel(model, trainDataShape, epochLoss):
     logging.info(modelVersion)
     logging.info(f"生成时间：{datetime.now()}")
     logging.info(f"文件名称：{modelName}_{modelVersion}.pt")
-    logging.info(f"训练数据：{trainDataShape[0]}条，压缩拉伸至{trainDataShape[1]}维，有归一化")
+    logging.info(f"训练数据：{trainDataShape[0]}条，去长补短至{trainDataShape[1]}维，有归一化")
     logging.info(f"模型结构：卷积核={kernelSize}，步长={stride}，填充={padding}")
     logging.info(f"训练效果：{epoch}轮，收敛")
     logging.info(f"测试配置：倍率={magnification}，阈值={thresAbnormal}")
@@ -103,6 +103,6 @@ def main():
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v1'
 
     main()
