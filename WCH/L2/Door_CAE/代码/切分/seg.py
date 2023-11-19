@@ -21,8 +21,8 @@ def preprocess(df):
     # calculate the abs velocity
     df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
 
-    # 在原地将 NaN 替换为零
-    df.fillna(0, inplace=True)
+    # Interpolate NaN values linearly
+    df.interpolate(method='pad', inplace=True)
 
     # 将信号列的数据保留2位小数
     for i in ['Motor', 'Brake', 'Door', 'Distance', 'Velocity']:
@@ -33,12 +33,12 @@ def preprocess(df):
 
 def segDoor(df):
     doorList = []
-    df['doorFlag'] = (np.sign(df['Door']-0.01)+np.sign(0.1-df['Brake']))/2
+    df['doorFlag'] = (np.sign(df['Door']-0.03)+np.sign(0.1-df['Brake']))/2
 
     doorseg_group = df[df['doorFlag'] == 1].groupby((df['doorFlag'] != 1).cumsum())
     for _, v in doorseg_group:
         # Door motion cycle list
-        if len(v) > validLen:
+        if max(v['Door']) > 0.1 and len(v) > validLen:
             # 假设 df 是你的 DataFrame，'column_to_remove' 是你要删除的列名
             v.drop('doorFlag', axis=1, inplace=True)
             doorList.append(v)
@@ -58,9 +58,6 @@ def segCar(df):
         # Car motion cycle list
         if len(v) > 100:
             v.drop('doorFlag', axis=1, inplace=True)
-            # 使用rolling方法进行均值滤波
-            v['Motor'] = v['Motor'].rolling(window=10).mean()
-            v['Motor'] = v['Motor'].rolling(window=5).mean()
             carList.append(v)
 
     return carList
