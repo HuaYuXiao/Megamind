@@ -9,7 +9,7 @@ def find_df(month, first_data, last_data):
     file_list = os.listdir(csvPath)
 
     for filename in file_list:
-        file_date = filename.replace(f"WPS 1_", "").replace(".csv", "")
+        file_date = filename.replace(f"East Wing L2_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -104,7 +104,7 @@ def plotExtend(df, month, segID, each_score):
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=colorLeft)
     ax1.set_ylabel('Door/Brake Current (A)', color=colorLeft)
-    # ax1.set_ylim([0, 0.6])
+    ax1.set_ylim([0, 0.2])
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
@@ -226,7 +226,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v2'
+    mdVs = 'v1'
 
     for month in monthsTest:
         print('处理中：', building, lift, month)
