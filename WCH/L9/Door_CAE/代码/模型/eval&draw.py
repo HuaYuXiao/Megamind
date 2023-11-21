@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WCH\L2\Door_CAE\代码')
+sys.path.insert(0, 'E:\WCH\L9\Door_CAE\代码')
 from define import *
 
 
@@ -87,49 +87,6 @@ def saveXlsx(month, abnormalScoreDict, timeList):
     # 保存工作簿为一个xlsx文件
     os.chdir(resultPath)
     workbook.save(resultName)
-
-
-def plotExtend(df, month, segID, each_score):
-    fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
-
-    lns1 = ax1.plot(df['Door'],
-                    color='#1F77B4',
-                    label='Door',
-                    linewidth=4 if cpnt == 'Door' else 2)
-    lns2 = ax1.plot(df['Brake'],
-                    color='#2C9F2C',
-                    label='Brake',
-                    linewidth=4 if cpnt == 'Brake' else 2)
-
-    ax1.grid(False)
-    ax1.tick_params(axis='y', labelcolor=colorLeft)
-    ax1.set_ylabel('Door/Brake Current (A)', color=colorLeft)
-    ax1.set_ylim([0, 0.2])
-
-    # instantiate a second axes that shares the same x-axis
-    ax2 = ax1.twinx()
-    lns4 = ax2.plot(df['Motor'],
-                    color=colorRight,
-                    label='Motor',
-                    linewidth=4 if cpnt == 'Motor' else 2)
-    ax2.grid(False)
-    # we already handled the x-label with ax1
-    ax2.set_ylabel('Motor Current (A)', color=colorRight)
-    ax2.tick_params(axis='y', labelcolor=colorRight)
-    ax2.set_ylim([0, 30])
-
-    # set all labels in one legend
-    lns_upper = lns1 + lns2 + lns4
-    labs_upper = [l.get_label() for l in lns_upper]
-    ax1.legend(lns_upper, labs_upper)
-    plt.title(f'{modelName} {month} #{segID} {each_score}')
-    plt.xticks()
-    # otherwise the right y-label is slightly clipped
-    fig.tight_layout()
-
-    chdir(fr'{resultPath}\{month}')
-    plt.savefig(f'{modelName}_{month}_#{segID}.png')
-    plt.close('all')
 
 
 def main(month):
@@ -220,7 +177,8 @@ def main(month):
             # 获取最后一个数据，将last_data向后推迟30秒
             last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
             df = find_df(month, first_data, last_data)
-            plotExtend(df, month, each_id, each_score)
+            chdir(fr'{resultPath}\{month}')
+            plot(df, cpnt, month, each_id, each_score)
 
         saveXlsx(month, abnormalScoreDict, timeList)
 
