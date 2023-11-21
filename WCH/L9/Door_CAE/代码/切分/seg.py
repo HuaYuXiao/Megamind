@@ -51,6 +51,9 @@ def segCar(df):
     for _, v in carGroup:
         # Car motion cycle list
         if len(v) > 100:
+            # 使用rolling方法进行均值滤波
+            v['Motor'] = v['Motor'].rolling(window=10).mean()
+            v['Motor'] = v['Motor'].rolling(window=5).mean()
             v.drop(['carFlag', 'Safety'], axis=1, inplace=True)
             carList.append(v)
 
@@ -97,6 +100,6 @@ def main(month):
 
 
 if __name__ == '__main__':
-    for month in months:
-        print('处理中：', building, lift, month)
-        main(month)
+    # 使用 ThreadPoolExecutor，可以根据需要选择 ThreadPoolExecutor 或 ProcessPoolExecutor
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        executor.map(main, months)
