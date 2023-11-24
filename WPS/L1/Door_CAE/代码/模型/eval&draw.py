@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
+sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WPS\L1\Door_CAE\代码')
 from define import *
 
 
@@ -225,7 +225,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v5'
+    mdVs = 'v6'
 
     for month in monthsTest:
         print('处理中：', building, lift, month)

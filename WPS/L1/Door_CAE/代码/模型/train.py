@@ -103,6 +103,6 @@ def main():
 
 
 if __name__ == '__main__':
-    modelVersion = 'v5'
+    modelVersion = 'v6'
 
     main()
