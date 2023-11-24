@@ -45,7 +45,7 @@ def saveModel(model, trainDataShape, epochLoss):
                         encoding='utf-8')
     # 写入日志信息
     logging.info(modelVersion)
-    logging.info(f"生成时间：{datetime.datetime.now()}")
+    logging.info(f"生成时间：{datetime.now()}")
     logging.info(f"文件名称：{modelName}_{modelVersion}.pt")
     logging.info(f"训练数据：{trainDataShape[0]}条，{trainDataShape[1]}维，至少{validLen}维有效")
     logging.info(f"模型结构：卷积核={kernelSize}，步长={stride}，填充={padding}")
