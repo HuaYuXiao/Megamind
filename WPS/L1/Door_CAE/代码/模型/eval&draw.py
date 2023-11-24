@@ -205,7 +205,7 @@ def main(month):
     if len(abnormal_index):
         pickle_path = fr'{rootPath}\{month}\pickle'
         os.chdir(pickle_path)
-        seg_raw = pd.read_pickle(f'{modelName}_{month}')
+        seg_raw = pd.read_pickle(f'{modelName}_{month}.pkl')
 
         timeList = []
         # 使用 for 循环遍历字典
