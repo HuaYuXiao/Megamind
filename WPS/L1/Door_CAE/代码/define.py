@@ -22,7 +22,6 @@ import glob
 from matplotlib import dates as mdates
 import zipfile
 import tarfile
-# import yaml
 
 
 warnings.filterwarnings("ignore")
@@ -35,12 +34,12 @@ cpnt = 'Door'
 modelType = 'CAE'
 
 modelName = f'{building}_{lift}_{cpnt}'
-rootPath = fr'E:\{building}\{lift}'
+rootPath = fr'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
 monthsTrain = ['202308', '202309', '202310']
 monthsTest = ['202301', '202302', '202303','202304', '202305', '202306','202307']
-months = monthsTrain + monthsTest
+months = monthsTest + monthsTrain
 
 
 signalPath = fr'{prjPath}\数据\信号'
@@ -52,6 +51,7 @@ KDEPath = fr'{resultPath}\KDE图'
 watchPath = fr'{prjPath}\观测'
 codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{modelName}.xlsx"
+
 
 inputSize = 120
 validLen = 80

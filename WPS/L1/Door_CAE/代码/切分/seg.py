@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
+sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WPS\L1\Door_CAE\代码')
 from define import *
 
 
@@ -90,9 +90,9 @@ def main(month):
     # 检查文件夹是否非空
     if os.listdir(outputDirectory):
         warnings.warn("文件夹非空，将覆盖原文件", Warning)
-    with open(f'{building}_{lift}_Door_{month}', 'wb') as f:
+    with open(f'{building}_{lift}_Door_{month}.pkl', 'wb') as f:
         pickle.dump(doorListAll, f)
-    with open(f'{building}_{lift}_Car_{month}', 'wb') as f:
+    with open(f'{building}_{lift}_Car_{month}pkl', 'wb') as f:
         pickle.dump(carListAll, f)    
 
 
