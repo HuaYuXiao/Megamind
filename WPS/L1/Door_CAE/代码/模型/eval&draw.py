@@ -127,7 +127,7 @@ def plotExtend(df, month, segID, each_score):
     fig.tight_layout()
 
     chdir(fr'{resultPath}\{month}')
-    plt.savefig(f'{modelName}_{month}_#{segID}.png')
+    plt.savefig(f'{modelName}_{month}_#{segID}.jpg')
     plt.close('all')
 
 

@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WCH\L9\Door_CAE\代码')
 from define import *
 
 

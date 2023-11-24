@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WCH\L9\Door_CAE\代码')
 from define import *
 
 
@@ -9,7 +9,7 @@ def find_df(month, first_data, last_data):
     file_list = os.listdir(csvPath)
 
     for filename in file_list:
-        file_date = filename.replace(f"East Wing L2_", "").replace(".csv", "")
+        file_date = filename.replace(f"West Wing L9_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -161,7 +161,7 @@ def main(month):
     print(len(abnormal_index), abnormalScoreDict)
 
     if len(abnormal_index):
-        picklePath = fr'{rootPath}\{month}\pickle'
+        picklePath = fr'E:\{building}\{lift}\{month}\pickle'
         os.chdir(picklePath)
         seg_raw = pd.read_pickle(f'{pklName}_{month}.pkl')
 
