@@ -1,11 +1,9 @@
 # 基于自编码器的电梯异常检测方法
 
+![HitCount](https://img.shields.io/endpoint?url=https%3A%2F%2Fhits.dwyl.com%2FHuaYuXiao%2FUnsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders.json%3Fcolor%3Dpink)
 ![Static Badge](https://img.shields.io/badge/Python-3.11.5-blue?logo=python)
 ![Static Badge](https://img.shields.io/badge/PyTorch-2.1.0-blue?logo=pytorch)
 ![Static Badge](https://img.shields.io/badge/Windows_10-22H2-blue?logo=windows10)
-![Static Badge](https://img.shields.io/badge/PyCharm-2023.2.5-blue?logo=pycharm)
-![Static Badge](https://img.shields.io/badge/Visual_Studio_Code-1.84.2-blue?logo=visualstudiocode)
-![Static Badge](https://img.shields.io/badge/Github_Desktop-3.3.5-blue)
 
 ## 项目进展
 
