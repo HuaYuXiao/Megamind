@@ -87,7 +87,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v1'
 
     allScore = []
     for each_month in monthsTest:

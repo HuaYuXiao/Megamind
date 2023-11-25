@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
+sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WPS\L1\Door_CAE\代码')
 from define import *
 
 
@@ -127,7 +127,7 @@ def plotExtend(df, month, segID, each_score):
     fig.tight_layout()
 
     chdir(fr'{resultPath}\{month}')
-    plt.savefig(f'{modelName}_{month}_#{segID}.png')
+    plt.savefig(f'{modelName}_{month}_#{segID}.jpg')
     plt.close('all')
 
 
@@ -205,7 +205,7 @@ def main(month):
     if len(abnormal_index):
         pickle_path = fr'{rootPath}\{month}\pickle'
         os.chdir(pickle_path)
-        seg_raw = pd.read_pickle(f'{modelName}_{month}')
+        seg_raw = pd.read_pickle(f'{modelName}_{month}.pkl')
 
         timeList = []
         # 使用 for 循环遍历字典
@@ -225,7 +225,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v5'
+    mdVs = 'v6'
 
     for month in monthsTest:
         print('处理中：', building, lift, month)

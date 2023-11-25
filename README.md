@@ -67,5 +67,5 @@
 
 ## 环境配置
 
-- python3.9.13：C:\Users\MSI\AppData\Local\Programs\Python\Python39
-- python3.8.0：D:\Anaconda3
+![Static Badge](https://img.shields.io/badge/python-3.9.13-orange) ![Static Badge](https://img.shields.io/badge/python-3.8.0-orange)
+

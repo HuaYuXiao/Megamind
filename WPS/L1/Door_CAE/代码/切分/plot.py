@@ -44,7 +44,7 @@ def main(month):
     
     for cpnt in ['Door', 'Car']:
         os.chdir(picklePath)
-        with open(f'{building}_{lift}_{cpnt}_{month}', 'rb') as f:
+        with open(f'{building}_{lift}_{cpnt}_{month}.pkl', 'rb') as f:
             dataset = pickle.load(f)
 
         # 如果输出文件夹不存在，则创建它

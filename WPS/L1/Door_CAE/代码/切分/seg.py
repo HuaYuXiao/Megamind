@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WPS\L1\Door_CAE\代码')
+sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WPS\L1\Door_CAE\代码')
 from define import *
 
 
@@ -10,19 +10,16 @@ def preprocess(df):
                                 errors='coerce',
                                 format='%Y-%m-%d %H:%M:%S:%f')
 
-    df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
-    df.loc[df['Brake'] == 'NAN', 'Brake'] = np.nan
-    df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
-
     # convert object to float
     for i in ['Motor', 'Brake', 'Door', 'Distance']:
+        df.loc[df[i] == 'NAN', i] = np.nan
         df[i] = df[i].astype('float')
-
-    # 对每一列进行线性插值
-    df.interpolate(method='pad', inplace=True)
 
     # calculate the abs velocity
     df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
+
+    # Interpolate NaN values linearly
+    df.interpolate(method='pad', inplace=True)
 
     return df
 
@@ -32,11 +29,12 @@ def segDoor(df):
 
     df['doorFlag'] = df['Door'] > 0.18
 
-    doorseg_group = df[df['doorFlag'] == 1].groupby((df['doorFlag'] != 1).cumsum())
+    doorGroup = df.groupby((df['doorFlag'] != 1).cumsum())
 
-    for _, v in doorseg_group:
+    for _, v in doorGroup:
         # Door motion cycle list
         if len(v) > 60:    
+            v.drop('doorFlag', axis=1, inplace=True)
             doorList.append(v)
 
     return doorList
@@ -48,11 +46,12 @@ def segCar(df):
     # -1 indicates brake close and 1 indicates brake open
     df['carFlag'] = np.sign(df['Brake'] - 0.2)
 
-    carseg_group = df[df['carFlag'] == 1].groupby((df['carFlag'] != 1).cumsum())
+    carGroup = df.groupby((df['carFlag'] != 1).cumsum())
 
-    for _, v in carseg_group:
+    for _, v in carGroup:
         # Car motion cycle list
         if len(v) > 20:
+            v.drop('carFlag', axis=1, inplace=True)
             carList.append(v)
 
     return carList
@@ -91,9 +90,9 @@ def main(month):
     # 检查文件夹是否非空
     if os.listdir(outputDirectory):
         warnings.warn("文件夹非空，将覆盖原文件", Warning)
-    with open(f'{building}_{lift}_Door_{month}', 'wb') as f:
+    with open(f'{building}_{lift}_Door_{month}.pkl', 'wb') as f:
         pickle.dump(doorListAll, f)
-    with open(f'{building}_{lift}_Car_{month}', 'wb') as f:
+    with open(f'{building}_{lift}_Car_{month}pkl', 'wb') as f:
         pickle.dump(carListAll, f)    
 
 
