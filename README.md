@@ -1,5 +1,17 @@
 # 基于自编码器的电梯异常检测方法
 
+![Static Badge](https://img.shields.io/badge/Python-3.9.13-blue?logo=python)
+
+![Static Badge](https://img.shields.io/badge/PyTorch-2.0.1-blue?logo=pytorrch)
+![Static Badge](https://img.shields.io/badge/TensorFlow-blue?logo=tensorflow)
+
+![Static Badge](https://img.shields.io/badge/macOS-Sonama-blue?logo=macos)
+![Static Badge](https://img.shields.io/badge/Windows%2010-blue?logo=windows10)
+
+![Static Badge](https://img.shields.io/badge/PyCharm-2023.2.5-blue?logo=pycharm)
+![Static Badge](https://img.shields.io/badge/Visual%20Studio%20Code-1.84.2-blue?logo=visualstudiocode)
+![Static Badge](https://img.shields.io/badge/Github_Desktop-3.3.5-blue)
+
 ## 项目进展
 
 <table border="1">
@@ -65,7 +77,4 @@
 </table>
 
 
-## 环境配置
-
-![Static Badge](https://img.shields.io/badge/python-3.9.13-orange) ![Static Badge](https://img.shields.io/badge/python-3.8.0-orange)
 
