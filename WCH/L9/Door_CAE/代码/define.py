@@ -36,12 +36,12 @@ modelType = 'CAE'
 
 pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
 modelName = f'{building}_{lift}_{cpnt}'
-rootPath = fr'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\{building}\{lift}'
+rootPath = fr'E:\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
 monthsTrain = ['202304', '202305', '202306']
 monthsTest = ['202301', '202302', '202303']
-months = monthsTest + monthsTrain
+months = monthsTrain + monthsTest
 
 
 dataPath = fr'{prjPath}\数据'
@@ -55,8 +55,8 @@ watchPath = fr'{prjPath}\观测'
 codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 60
-validLen = 40
+inputSize = 120
+validLen = 60
 
 # Set hyperparameters
 kernelSize = 8
@@ -71,7 +71,7 @@ channelTiny = 128
 epoch = 100
 lr = 0.001
 magnification = 10
-thresAbnormal = 3
+thresAbnormal = 3.25
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
@@ -124,5 +124,5 @@ def plot(sequence, cpnt, month, segID, each_score=0):
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
     plt.title(f'{modelName} {month} #{segID} {duration}s {each_score}')
 
-    plt.savefig(f'{building}_{lift}_{cpnt}_{month} #{segID}.jpg')
+    plt.savefig(f'{building}_{lift}_{cpnt}_{month} #{segID}.png')
     plt.close('all')

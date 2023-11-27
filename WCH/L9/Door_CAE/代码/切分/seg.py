@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, 'E:\WCH\L9\Door_CAE\代码')
 from define import *
 
 
@@ -26,13 +26,13 @@ def preprocess(df):
 
 def segDoor(df):
     doorList = []
-    df['doorFlag'] = (df['Safety'] < 0.2) & (df['Door'] > 0.12)
+    df['doorFlag'] = (df['Safety'] < 0.2) & (df['Door'] > 0.06)
 
     doorGroup = df.groupby((df['doorFlag'] != 1).cumsum())
 
     for _, v in doorGroup:
         # Door motion cycle list
-        if max(v['Door']) > 0.2 and len(v) > validLen:
+        if max(v['Door']) > 0.1 and len(v) > validLen:
             # 假设 df 是你的 DataFrame，'column_to_remove' 是你要删除的列名
             v.drop(['doorFlag', 'Safety'], axis=1, inplace=True)
             doorList.append(v)
