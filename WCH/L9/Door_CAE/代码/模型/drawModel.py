@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WCH\L2\Door_CAE\代码')
+sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\WCH\L9\Door_CAE\代码')
 from define import *
 
 
@@ -87,7 +87,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v1'
+    modelVersion = 'v3'
 
     allScore = []
     for each_month in monthsTest:
