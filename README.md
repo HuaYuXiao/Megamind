@@ -1,11 +1,11 @@
-# 基于自编码器的电梯异常检测方法
+# Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders
 
 ![HitCount](https://img.shields.io/endpoint?url=https%3A%2F%2Fhits.dwyl.com%2FHuaYuXiao%2FUnsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders.json%3Fcolor%3Dpink)
 ![Static Badge](https://img.shields.io/badge/Python-3.11.5-blue?logo=python)
-![Static Badge](https://img.shields.io/badge/PyTorch-2.1.0-blue?logo=pytorch)
+![Static Badge](https://img.shields.io/badge/PyTorch-2.1.0-red?logo=pytorch)
 ![Static Badge](https://img.shields.io/badge/Windows_10-22H2-blue?logo=windows10)
 
-## 项目进展
+## Progress
 
 <table border="1">
   <tr> <th>Building</th> <td colspan="6">EMSD</td> 
