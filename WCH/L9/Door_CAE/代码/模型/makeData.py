@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, 'E:\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\WCH\L9\Door_CAE\代码')
 from define import *
 
 
@@ -10,8 +10,8 @@ def plotShort(testSeq, fileName, i):
     plt.title(f'{fileName}_{i}')
 
     # 显示图形
-    os.chdir(watchPath)
-    plt.savefig(f'{fileName}_{i}.png')
+    chdir(watchPath)
+    plt.savefig(f'{fileName}_{i}.jpg')
     plt.close('all')
 
 
@@ -54,7 +54,7 @@ def main(month):
         signal += testSeq
         index.append(i)
 
-        if testFlag:
+        if testFlag and i < 100:
             plotShort(testSeq, fileName, i)
 
     if not testFlag:
