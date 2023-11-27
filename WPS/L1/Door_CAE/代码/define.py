@@ -34,7 +34,7 @@ cpnt = 'Door'
 modelType = 'CAE'
 
 modelName = f'{building}_{lift}_{cpnt}'
-rootPath = fr'D:\Github\A-Novel-Self-supervised-Approach-for-Anomaly-Detection-of-Lifts-Based-on-LTSM-Autoencoder\{building}\{lift}'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
 monthsTrain = ['202308', '202309', '202310']
@@ -69,7 +69,7 @@ channelTiny = 128
 epoch = 100
 lr = 0.001
 magnification = 100
-thresAbnormal = 3.25
+thresAbnormal = 3
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
