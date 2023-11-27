@@ -36,7 +36,7 @@ modelType = 'CAE'
 
 pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
 modelName = f'{building}_{lift}_{cpnt}'
-rootPath = fr'E:\{building}\{lift}'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
 monthsTrain = ['202304', '202305', '202306']
@@ -44,19 +44,19 @@ monthsTest = ['202301', '202302', '202303']
 months = monthsTrain + monthsTest
 
 
-dataPath = fr'{prjPath}\数据'
-signalPath = fr'{dataPath}\信号'
-indexPath = fr'{dataPath}\序号'
-modelPath = fr'{prjPath}\模型'
-resultPath = fr'{prjPath}\结果'
-scatterPath = fr'{resultPath}\散点图'
-KDEPath = fr'{resultPath}\KDE图'
-watchPath = fr'{prjPath}\观测'
+dataPath = fr'{prjPath}\data'
+signalPath = fr'{dataPath}\signal'
+indexPath = fr'{dataPath}\index'
+modelPath = fr'{prjPath}\model'
+resultPath = fr'{prjPath}\result'
+scatterPath = fr'{resultPath}\scatter'
+KDEPath = fr'{resultPath}\KDE'
+watchPath = fr'{prjPath}\watch'
 codePath = fr'{prjPath}\代码'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 120
-validLen = 60
+inputSize = 60
+validLen = 40
 
 # Set hyperparameters
 kernelSize = 8
@@ -70,8 +70,8 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
-magnification = 10
-thresAbnormal = 3.25
+magnification = 20
+thresAbnormal = 4
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
@@ -124,5 +124,5 @@ def plot(sequence, cpnt, month, segID, each_score=0):
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
     plt.title(f'{modelName} {month} #{segID} {duration}s {each_score}')
 
-    plt.savefig(f'{building}_{lift}_{cpnt}_{month} #{segID}.png')
+    plt.savefig(f'{building}_{lift}_{cpnt}_{month} #{segID}.jpg')
     plt.close('all')
