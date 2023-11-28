@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "e:\FSD\L2\202208\main.py", line 31, in <module>
+    CarSeg_list, DoorSeg_list = Data_offlinesegment(df, paras, symbol)
+  File "e:\FSD\L2\202208\function.py", line 93, in Data_offlinesegment
+    smooth_seq = smoother.smooth(values.T).smooth_data.T
+  File "C:\Users\16282\AppData\Local\Programs\Python\Python36\lib\site-packages\tsmoothie\smoother.py", line 1524, in smooth
+    smoothed = kf.smooth(data)
+  File "C:\Users\16282\AppData\Local\Programs\Python\Python36\lib\site-packages\simdkalman\kalmanfilter.py", line 404, in smooth
+    verbose = verbose).smoothed
+  File "C:\Users\16282\AppData\Local\Programs\Python\Python36\lib\site-packages\simdkalman\kalmanfilter.py", line 562, in compute
+    result.smoothed.states.cov = 1*filtered_states.cov
+numpy.core._exceptions.MemoryError: Unable to allocate 316. MiB for an array with shape (9, 1152000, 2, 2) and data type float64

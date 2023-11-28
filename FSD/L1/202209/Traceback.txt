@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "e:\FSD\L1\202209\EMSDL8.py", line 9, in <module>
+    dataset = pickle.load(f)
+EOFError: Ran out of input
+
+
+Traceback (most recent call last):
+  File ".\EMSDL8.py", line 9, in <module>
+    dataset = pickle.load(f)
+AttributeError: Can't get attribute '_unpickle_block' on <module 'pandas._libs.internals' from 'C:\\Users\\MSI\\AppData\\Local\\Programs\\Python\\Python36\\lib\\site-packages\\pandas\\_libs\\internals.cp36-win_amd64.pyd'>

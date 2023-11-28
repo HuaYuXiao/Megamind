@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "e:\FSD\L1\202205\EMSDL8.py", line 9, in <module>
+    dataset = pickle.load(f)
+ModuleNotFoundError: No module named 'pandas.core.indexes.numeric'
+
+
+Traceback (most recent call last):
+  File "E:\FSD\L1\202205\EMSDL8.py", line 18, in <module>
+    dataset1 = sorted(dataset, key=get_first_time)
+  File "E:\FSD\L1\202205\EMSDL8.py", line 15, in get_first_time
+    return df.iloc[0]['Time']
+  File "D:\Anaconda3\envs\python3.6\lib\site-packages\pandas\core\indexing.py", line 1767, in __getitem__
+    return self._getitem_axis(maybe_callable, axis=axis)
+  File "D:\Anaconda3\envs\python3.6\lib\site-packages\pandas\core\indexing.py", line 2137, in _getitem_axis
+    self._validate_integer(key, axis)
+  File "D:\Anaconda3\envs\python3.6\lib\site-packages\pandas\core\indexing.py", line 2060, in _validate_integer
+    len_axis = len(self.obj._get_axis(axis))
+  File "D:\Anaconda3\envs\python3.6\lib\site-packages\pandas\core\generic.py", line 424, in _get_axis
+    return getattr(self, name)
+  File "D:\Anaconda3\envs\python3.6\lib\site-packages\pandas\core\generic.py", line 5270, in __getattr__
+    return object.__getattribute__(self, name)
+  File "pandas\_libs\properties.pyx", line 63, in pandas._libs.properties.AxisProperty.__get__
+  File "D:\Anaconda3\envs\python3.6\lib\site-packages\pandas\core\generic.py", line 5270, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'DataFrame' object has no attribute '_data'
