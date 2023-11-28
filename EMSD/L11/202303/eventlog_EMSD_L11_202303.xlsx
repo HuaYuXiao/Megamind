@@ -1,0 +1,81 @@
+﻿No.,Time,Event,Lift,Description
+1,2023-03-01 00:00:02.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+2,2023-03-02 00:00:03.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+3,2023-03-03 07:41:21.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 47.45 s at 1/F
+4,2023-03-03 12:05:30.600000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 31.3 s at 6/F
+5,2023-03-04 13:16:09.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 43.8 s at 4/F
+6,2023-03-06 07:33:39.800000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 33.8 s at 1/F
+7,2023-03-06 07:37:05.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 46.75 s at 1/F
+8,2023-03-06 08:45:39.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 38.4 s at 1/F
+9,2023-03-06 14:42:26.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 30.1 s at 1/F
+10,2023-03-06 23:09:32.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+11,2023-03-07 07:39:55.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 1/F
+12,2023-03-07 07:42:59.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 30.4 s at 1/F
+13,2023-03-07 08:55:41.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 33.6 s at 1/F
+14,2023-03-07 15:29:59.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+15,2023-03-08 07:50:05.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 1/F
+16,2023-03-10 08:34:12.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 35.9 s at 1/F
+17,2023-03-10 08:47:33.100000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 36.45 s at 1/F
+18,2023-03-10 12:01:30.850000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 33.3 s at 6/F
+19,2023-03-10 14:29:29.300000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+20,2023-03-10 14:29:59.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 39.25 s at 7/F
+21,2023-03-10 14:30:16.050000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+22,2023-03-10 14:30:36.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 7/F
+23,2023-03-10 14:32:44.500000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+24,2023-03-10 14:33:30.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 46.55 s at 7/F
+25,2023-03-10 14:33:47.200000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+26,2023-03-10 14:34:03.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 7/F
+27,2023-03-10 14:34:10.050000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+28,2023-03-10 14:34:35.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 7/F
+29,2023-03-10 14:34:44.050000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+30,2023-03-10 14:35:09.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 7/F
+31,2023-03-12 13:23:50.650000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 37.9 s at 1/F
+32,2023-03-13 08:54:27.200000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 32.85 s at 1/F
+33,2023-03-14 07:41:24.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 30.35 s at 1/F
+34,2023-03-14 09:05:46.150000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 37.05 s at 6/F
+35,2023-03-15 07:33:37.550000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 46.9 s at 1/F
+36,2023-03-16 07:44:49.000000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 41.0 s at 1/F
+37,2023-03-16 11:53:51.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 34.7 s at 6/F
+38,2023-03-17 09:01:59.300000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 30.1 s at 1/F
+39,2023-03-17 09:03:01.450000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 35.0 s at 6/F
+40,2023-03-20 07:09:14.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 37.45 s at 1/F
+41,2023-03-20 07:48:57.400000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 44.95 s at 1/F
+42,2023-03-21 07:42:15.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 33.6 s at 1/F
+43,2023-03-21 07:44:56.200000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 36.55 s at 1/F
+44,2023-03-21 12:46:37.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 32.55 s at 1/F
+45,2023-03-22 07:32:22.550000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 46.7 s at 1/F
+46,2023-03-22 12:35:45.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+47,2023-03-23 07:31:46.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 31.9 s at 1/F
+48,2023-03-23 07:33:02.700000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 39.9 s at 1/F
+49,2023-03-23 08:49:56.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 38.1 s at 1/F
+50,2023-03-23 13:08:47.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 54.35 s at 7/F
+51,2023-03-24 02:42:35.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+52,2023-03-24 07:36:13.600000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 50.1 s at 1/F
+53,2023-03-25 13:49:12.550000,Safety Tripped(Idle),EMSD HQ L11,Urgent - Safety tripped when lift is in idle
+54,2023-03-25 13:51:01.150000,Inspection Mode,EMSD HQ L11,Inspection mode - maintenance
+55,2023-03-25 13:51:51.700000,Inspection Mode,EMSD HQ L11,Inspection mode - maintenance
+56,2023-03-25 13:52:51.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 42.6 s at 7/F
+57,2023-03-25 14:08:42.050000,Inspection Mode,EMSD HQ L11,Inspection mode - maintenance
+58,2023-03-27 07:08:53.650000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 30.25 s at 1/F
+59,2023-03-27 08:53:54.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 50.25 s at 1/F
+60,2023-03-28 01:58:58.950000,Door anomaly,EMSD HQ L11,Anomaly door motor current magnitude:1.11 A
+61,2023-03-28 07:33:06.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 60.0 s at 1/F
+62,2023-03-28 07:37:36.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 47.65 s at 1/F
+63,2023-03-28 11:38:31.100000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 30.15 s at 6/F
+64,2023-03-28 12:02:42.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 34.1 s at 6/F
+65,2023-03-28 13:01:39.200000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 32.3 s at 1/F
+66,2023-03-28 15:15:04.700000,Brake Faults,EMSD HQ L11,anomaly brake peak current magnitude:1.15 A
+67,2023-03-29 07:37:49.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 58.8 s at 1/F
+68,2023-03-29 08:05:22.150000,Brake Faults,EMSD HQ L11,anomaly brake peak current magnitude:1.2 A
+69,2023-03-29 08:09:27.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 37.6 s at 1/F
+70,2023-03-29 08:29:35.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+71,2023-03-29 14:39:30.300000,Door anomaly,EMSD HQ L11,Anomaly door motor current magnitude:5.89 A
+72,2023-03-29 14:42:23.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+73,2023-03-29 14:56:27.250000,Door anomaly,EMSD HQ L11,Anomaly door motor current magnitude:5.89 A
+74,2023-03-29 15:25:19.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%
+75,2023-03-29 23:47:35.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 37.85 s at 1/F
+76,2023-03-30 07:02:11.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 59.5 s at 1/F
+77,2023-03-30 08:03:49.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 31.9 s at 1/F
+78,2023-03-30 08:47:08.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 39.8 s at 1/F
+79,2023-03-31 07:35:49.950000,Door anomaly,EMSD HQ L11,Door openning time lasts longer than 40.05 s at 1/F
+80,2023-03-31 23:59:55.950000,RMU Offline,EMSD HQ L11,Data loss rate > 50%

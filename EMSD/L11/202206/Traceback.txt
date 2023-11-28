@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Volumes/T7 Shield/EMSD/L11/202206/main.py", line 30, in <module>
+    CarSeg_list, DoorSeg_list = Data_offlinesegment(df, paras, symbol)
+  File "/Volumes/T7 Shield/EMSD/L11/202206/function.py", line 92, in Data_offlinesegment
+    smooth_seq = smoother.smooth(values.T).smooth_data.T
+  File "/Users/hyx020222/Library/Python/3.9/lib/python/site-packages/tsmoothie/smoother.py", line 1524, in smooth
+    smoothed = kf.smooth(data)
+  File "/Users/hyx020222/Library/Python/3.9/lib/python/site-packages/simdkalman/kalmanfilter.py", line 395, in smooth
+    return self.compute(
+  File "/Users/hyx020222/Library/Python/3.9/lib/python/site-packages/simdkalman/kalmanfilter.py", line 574, in compute
+    ms = filtered_states.mean[:,-1,:][...,np.newaxis]
+IndexError: index -1 is out of bounds for axis 1 with size 0
