@@ -33,12 +33,12 @@
                      <td>L1</td> <td>L2</td> </tr>
                      
   <tr> <th>Door Motor</th> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
-                     <td>LAE</td> <td>LAE</td> <td>TODO</td> <td>LAE</td> <td>TODO</td> <td>TODO</td> 
+                     <td>LAE</td> <td>CAE</td> <td>TODO</td> <td>CAE</td> <td>TODO</td> <td>TODO</td> 
                      <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
                      <td>CAE</td> 
                      <td>TODO</td> 
                      <td>TODO</td> <td>TODO</td> 
-                     <td>LAE</td> <td>LAE</td> <td>LAE</td> <td>LAE</td> 
+                     <td>LAE</td> <td>TODO</td> <td>TODO</td> <td>TODO</td> 
                      <td>CAE</td> 
                      <td>CAE</td> 
                      <td>LAE</td> 
