@@ -21,3 +21,5 @@ WCH/L9/Door_CAE/结果/202301/WCH_L9_Door_202301 \#11033.png
 WCH/L9/Door_CAE/代码/__pycache__/define.cpython-39.pyc
 *.iml
 *.json
+*.zip
+*.pyc
