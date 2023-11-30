@@ -1,11 +1,11 @@
 import sys
-sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\EMSD\L5\Door_CAE\scripts')
 from define import *
 
 
 def getScore(month):
     os.chdir(signalPath)
-    normal_name = f'信号_{modelName}_{month}.csv'
+    normal_name = f'signal_{modelName}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(fr'{modelPath}\{modelVersion}')
@@ -87,7 +87,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v1'
 
     allScore = []
     for each_month in monthsTest:

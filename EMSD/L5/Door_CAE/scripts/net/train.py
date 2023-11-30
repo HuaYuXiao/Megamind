@@ -7,7 +7,7 @@ def preData():
     trainData = pd.DataFrame()
     for month in monthsTrain:
         # 读取对应的CSV文件
-        trainDataEach = pd.read_csv(f'信号_{modelName}_{month}.csv')
+        trainDataEach = pd.read_csv(f'signal_{modelName}_{month}.csv')
         # 将数据追加到trainData中
         trainData = pd.concat([trainData, trainDataEach], ignore_index=True)
     trainDataShape = trainData.shape
@@ -29,7 +29,7 @@ def saveModel(model, trainDataShape, epochLoss):
     f.close()
 
     # 使用shutil库的copy函数进行拷贝
-    sourceFile = fr'{codePath}\模型\model.py'
+    sourceFile = fr'{codePath}\net\model.py'
     shutil.copy(sourceFile, modelPathv)
 
     # 绘制损失曲线
@@ -39,7 +39,7 @@ def saveModel(model, trainDataShape, epochLoss):
 
     os.chdir(modelPath)
     # 配置日志
-    logging.basicConfig(filename="模型总结.log",
+    logging.basicConfig(filename="summary.log",
                         level=logging.INFO,
                         format="%(message)s",
                         encoding='utf-8')
@@ -103,6 +103,6 @@ def main():
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v1'
 
     main()

@@ -1,15 +1,15 @@
 import sys
-sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\EMSD\L5\Door_CAE\scripts')
 from define import *
 
 
 def find_df(month, first_data, last_data):
-    csvPath = fr'E:\{building}\{lift}\{month}\rawcsv'
+    csvPath = fr'{rootPath}\{month}\rawcsv'
     # 获取文件夹下所有文件列表
     file_list = os.listdir(csvPath)
 
     for filename in file_list:
-        file_date = filename.replace(f"West Wing L9_", "").replace(".csv", "")
+        file_date = filename.replace(f"EMSD HQ L5_", "").replace(".csv", "")
         # 转换为日期格式
         file_date = pd.to_datetime(file_date).date()
 
@@ -91,11 +91,11 @@ def saveXlsx(month, abnormalScoreDict, timeList):
 
 def main(month):
     os.chdir(signalPath)
-    normal_name = f'信号_{modelName}_{month}.csv'
+    normal_name = f'signal_{modelName}_{month}.csv'
     normal = pd.read_csv(normal_name)
 
     os.chdir(indexPath)
-    index_name = f'序号_{modelName}_{month}.csv'
+    index_name = f'index_{modelName}_{month}.csv'
     index = pd.read_csv(index_name)
     index = index.values.tolist()
 
@@ -161,7 +161,7 @@ def main(month):
     print(len(abnormal_index), abnormalScoreDict)
 
     if len(abnormal_index):
-        picklePath = fr'E:\{building}\{lift}\{month}\pickle'
+        picklePath = fr'{rootPath}\{month}\pickle'
         os.chdir(picklePath)
         seg_raw = pd.read_pickle(f'{pklName}_{month}.pkl')
 
@@ -184,7 +184,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v3'
+    mdVs = 'v1'
 
     for month in monthsTest:
         print('处理中：', building, lift, month)

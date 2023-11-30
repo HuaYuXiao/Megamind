@@ -39,9 +39,9 @@ modelName = f'{building}_{lift}_{cpnt}'
 rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
-monthsTrain = ['202303', '202304', '202305', '202306']
-monthsTest = ['202307', '202308', '202309', '202310']
-months = monthsTrain + monthsTest
+monthsTest = ['202303', '202304', '202305', '202306']
+monthsTrain = ['202307', '202308', '202309', '202310']
+months = monthsTest + monthsTrain
 
 
 dataPath = fr'{prjPath}\data'
@@ -55,8 +55,8 @@ watchPath = fr'{prjPath}\watch'
 codePath = fr'{prjPath}\scripts'
 resultName = f"Bad_{modelName}.xlsx"
 
-inputSize = 60
-validLen = 40
+inputSize = 80
+validLen = 60
 
 # Set hyperparameters
 kernelSize = 8
@@ -71,7 +71,7 @@ channelTiny = 128
 epoch = 100
 lr = 0.001
 magnification = 20
-thresAbnormal = 4
+thresAbnormal = 3.5
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
@@ -97,7 +97,7 @@ def plot(sequence, cpnt, month, segID, each_score=0):
                     linewidth=4 if cpnt == 'Brake' else 2)
 
     ax1.tick_params(axis='y', labelcolor=colorLeft)
-    ax1.set_ylim([0, 0.5])
+    ax1.set_ylim([0, 2])
     ax1.set_ylabel('Door Motor / Brake Coil Current (A)', color=colorLeft)
 
     # instantiate a second axes that shares the same x-axis
@@ -110,7 +110,7 @@ def plot(sequence, cpnt, month, segID, each_score=0):
     # we already handled the x-label with ax1
     ax2.set_ylabel('Traction Motor Current (A)', color=colorRight)  
     ax2.tick_params(axis='y', labelcolor=colorRight)
-    ax2.set_ylim([0, 30])
+    ax2.set_ylim([0, 60])
     ax2.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M:%S'))
 
     # otherwise the right y-label is slightly clipped       

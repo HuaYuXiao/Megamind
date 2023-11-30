@@ -26,7 +26,7 @@ def preprocess(df):
 
 def segDoor(df):
     doorList = []
-    df['doorFlag'] = np.sign(0.005-df['Resv-3'])
+    df['doorFlag'] = (df['Resv-3'] < 0.05) & (df['Door'] > 0.1)
 
     doorGroup = df.groupby((df['doorFlag'] != 1).cumsum())
 
@@ -44,7 +44,7 @@ def segCar(df):
     carList = []
 
     # -1 indicates brake close and 1 indicates brake open
-    df['carFlag'] = np.sign(df['Brake']-0.01)
+    df['carFlag'] = np.sign(df['Brake']-0.1)
 
     carGroup = df.groupby((df['carFlag'] != 1).cumsum())
 

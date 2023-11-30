@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\EMSD\L5\Door_CAE\scripts')
 from define import *
 
 
@@ -21,16 +21,16 @@ def save_csv(fileName, signal, index):
     # 将NaN值替换为0
     signal.fillna(0, inplace=True)
     chdir(signalPath)
-    signal.to_csv('信号_'+fileName+'.csv', index=False)
+    signal.to_csv('signal_'+fileName+'.csv', index=False)
 
     index = pd.DataFrame(index)
     chdir(indexPath)
-    index.to_csv('序号_'+fileName+'.csv', index=False)
+    index.to_csv('index_'+fileName+'.csv', index=False)
 
 
 def main(month):
     fileName = f'{modelName}_{month}'
-    picklePath = fr'E:\{building}\{lift}\{month}\pickle'
+    picklePath = fr'{rootPath}\{month}\pickle'
 
     os.chdir(picklePath)
     with open(f'{pklName}_{month}.pkl', 'rb') as f:
