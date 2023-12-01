@@ -2,7 +2,7 @@ from define import *
 
 
 def preprocess(df):
-    df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
+    df = df[['Time', 'Motor', 'Brake', 'Door', 'Distance']]
 
     df['Time'] = pd.to_datetime(df['Time'], format='%Y-%m-%d %H:%M:%S:%f', errors='coerce')
     
@@ -14,7 +14,7 @@ def preprocess(df):
     df['Door'] = df['Door'].interpolate()
     
     # convert object to float
-    for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
+    for i in ['Motor', 'Brake', 'Door', 'Distance']:
         df[i] = df[i].astype('float')
 
     # calculate the abs velocity
@@ -26,7 +26,11 @@ def preprocess(df):
 def seg_door(df):
     DoorSeg_list = []
 
-    df['doorseg_flag'] = (df['Door'] > 0.06) & (df['Brake'] < 0.1)
+    # spilit for each little piece
+    # df['doorseg_flag'] = (df['Door'] > 0.06) & (df['Brake'] < 0.1)
+    # split for the whole period
+    df['doorseg_flag'] =  np.sign(0.1 - df['Brake'])
+
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
     
     for _, v in doorseg_group:
@@ -78,13 +82,10 @@ def process(floor, month):
     print(f'Door: {len(DoorSeg_list)}, Car: {len(CarSeg_list)}')
     # Save the list
     os.chdir(output_directory)
-    with open(f'PV_{floor}_Door_{month}', 'wb') as f:
+    with open(f'PV_{floor}_Door_{month}.pkl', 'wb') as f:
         pickle.dump(DoorSeg_list, f)
-    with open(f'PV_{floor}_Car_{month}', 'wb') as f:
-        pickle.dump(CarSeg_list, f)    
-    os.chdir(pickle_path)
-    # with open(f'PV_{floor}_Door_{month}', 'wb') as f:
-    #     pickle.dump(DoorSeg_list, f)
+    # with open(f'PV_{floor}_Car_{month}.pkl', 'wb') as f:
+    #     pickle.dump(CarSeg_list, f)    
 
 
 if __name__ == '__main__':

@@ -26,7 +26,10 @@ def preprocess(df):
 def seg_door(df):
     DoorSeg_list = []
 
-    df['doorseg_flag'] = (df['Door'] > 0.1) & (df['Brake'] < 0.1)
+    # spilit for each little piece
+    # df['doorseg_flag'] = (df['Door'] > 0.1) & (df['Brake'] < 0.1)
+    # split for the whole period
+    df['doorseg_flag'] =  np.sign(0.1 - df['Brake'])
 
     doorseg_group = df[df['doorseg_flag'] == 1].groupby((df['doorseg_flag'] != 1).cumsum())
     
@@ -63,7 +66,7 @@ def process(floor, month):
     # 检查文件夹是否非空
     elif os.listdir(output_directory):
         print(f"{output_directory} is not empty")
-        return
+        # return
 
     DoorSeg_list = []
     CarSeg_list = []
@@ -79,9 +82,9 @@ def process(floor, month):
     print(f'Door: {len(DoorSeg_list)}, Car: {len(CarSeg_list)}')
     # Save the list
     os.chdir(output_directory)
-    with open(f'PV_{floor}_Door_{month}', 'wb') as f:
+    with open(f'PV_{floor}_Door_{month}.pkl', 'wb') as f:
         pickle.dump(DoorSeg_list, f)
-    with open(f'PV_{floor}_Car_{month}', 'wb') as f:
+    with open(f'PV_{floor}_Car_{month}.pkl', 'wb') as f:
         pickle.dump(CarSeg_list, f)
 
 

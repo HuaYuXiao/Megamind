@@ -57,13 +57,13 @@ def plt_fig(sequence, fileID, segID):
     duration = (sequence.index[-1] - sequence.index[0]).total_seconds()
     ax1.set_xlabel(fileID + ' #' + str(segID) + ' duration:' + str(duration) + 's')
 
-    plt.savefig(f'{fileID}_#'+str(segID)+'.png', bbox_inches='tight')
+    plt.savefig(f'{fileID}_#'+str(segID)+'.jpg', bbox_inches='tight')
     plt.close('all')
 
 
 def process(floor, month):
     pickle_path = fr'E:\PV\{floor}\{month}\pickle'
-    fig_path = fr'E:\PV\{floor}\{month}\fig_door'
+    fig_path = fr'E:\PV\{floor}\{month}\figDoor'
     
     # 如果输出文件夹不存在，则创建它
     if not os.path.exists(fig_path):
@@ -75,7 +75,7 @@ def process(floor, month):
     
     os.chdir(pickle_path)
     file_name = f'PV_{floor}_Door_{month}'
-    with open(file_name, 'rb') as f:
+    with open(f'{file_name}.pkl', 'rb') as f:
         dataset = pickle.load(f)
 
     os.chdir(fig_path)
