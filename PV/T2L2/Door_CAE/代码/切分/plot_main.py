@@ -81,7 +81,7 @@ def process(floor, month):
         dataset = pickle.load(f)
 
     os.chdir(fig_path)
-    for i in trange(100):
+    for i in trange(len(dataset)):
         seq = dataset[i]
         seq['Time'] = pd.to_datetime(seq['Time'])
         seq=seq.set_index('Time')

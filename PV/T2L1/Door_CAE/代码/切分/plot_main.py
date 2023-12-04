@@ -17,15 +17,9 @@ def plt_fig(sequence, file_name, segID):
                     color='#2C9F2C',
                     label='Brake')
 
-    lns3 = ax1.plot(sequence['Safety'],
-                    linestyle='-',
-                    linewidth=2,
-                    color='#9467BD',
-                    label='Safety')
-
     ax1.tick_params(axis='y', labelcolor=color)
     ax1.set_ylim([0, 0.9])
-    ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color)
+    ax1.set_ylabel('Door/Brake Current (A)', color=color)
 
     # instantiate a second axes that shares the same x-axis
     ax2 = ax1.twinx()
@@ -47,7 +41,7 @@ def plt_fig(sequence, file_name, segID):
     fig.tight_layout()  # otherwise the right y-label is slightly clipped
 
     # set all labels in one legend
-    lns = lns1 + lns2 + lns3 + lns4
+    lns = lns1 + lns2 + lns4
     labs = [l.get_label() for l in lns]
 
     # ax1.legend(lns, labs, ncol=4, loc='upper center')
@@ -82,7 +76,7 @@ def process(floor, month):
         dataset = pickle.load(f)
 
     os.chdir(fig_path)
-    for i in trange(100):
+    for i in trange(len(dataset)):
         seq = dataset[i]
         seq['Time'] = pd.to_datetime(seq['Time'])
         seq=seq.set_index('Time')

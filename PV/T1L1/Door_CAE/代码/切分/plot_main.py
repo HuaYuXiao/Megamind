@@ -58,7 +58,8 @@ def plt_fig(sequence, fileID, segID):
 
     plt.savefig(f'{fileID}_#'+str(segID)+'.jpg', bbox_inches='tight')
     plt.close('all')
-        
+
+
 def process(floor, month):
     pickle_path = fr'E:\PV\{floor}\{month}\pickle'
     fig_path = fr'E:\PV\{floor}\{month}\figDoor'
@@ -77,7 +78,7 @@ def process(floor, month):
         dataset = pickle.load(f)
 
     os.chdir(fig_path)
-    for i in trange(100):
+    for i in trange(len(dataset)):
         seq = dataset[i]
         seq['Time'] = pd.to_datetime(seq['Time'])
         seq=seq.set_index('Time')
