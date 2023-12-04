@@ -30,7 +30,7 @@ def find_df(csv_path, first_data, last_data):
             # 读取CSV文件中的数据
             df = pd.read_csv(filename, index_col = False)
 
-            df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
+            df = df[['Time', 'Motor', 'Brake', 'Door', 'Distance']]
             df['Time'] = pd.to_datetime(df['Time'], errors='coerce', format='%Y-%m-%d %H:%M:%S:%f')
             df = df.set_index('Time')
 
@@ -38,7 +38,7 @@ def find_df(csv_path, first_data, last_data):
             df = df.loc[first_data : last_data]
 
             # convert object to float
-            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
+            for i in ['Motor', 'Brake', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
 
             df.loc[df['Motor'] == 'NAN', 'Motor'] = np.nan
@@ -140,7 +140,7 @@ def draw_extend(df, month, segID, each_score, save_path):
     ax4.legend(lns_lower, labs_lower)
 
     os.chdir(save_path)
-    plt.savefig('PV T1L1_'+month + '_Door_#' + str(segID))
+    plt.savefig('PV T1L1_'+month + '_Door_#' + str(segID)+'.jpg')
     plt.close('all')
 
 

@@ -70,11 +70,6 @@ def process(floor, month):
     # 如果输出文件夹不存在，则创建它
     if not os.path.exists(fig_path):
         os.makedirs(fig_path)
-    # 检查文件夹是否非空
-    elif os.listdir(fig_path):  
-        print(f"{fig_path} is not empty")
-        # return
-    
     os.chdir(pickle_path)
     file_name = f'PV_{floor}_Door_{month}'
     with open(f'{file_name}.pkl', 'rb') as f:
@@ -96,7 +91,7 @@ if __name__ == '__main__':
                 '2023-03-08', '2023-03-19', '2023-03-24', '2023-03-30',
                 '2023-04-21',
                 '2023-05-02', '2023-05-31', '2023-05-24',
-                '2023-06-05', '2023-06-16', '2023-06-23', '2023-06-27'
+                '2023-06-05', '2023-06-16', '2023-06-23', '2023-06-27',
                 '2023-07-19', '2023-07-21', '2023-07-30',
                 '2023-08-10', '2023-08-21']
     # 将日期列表转换为numpy.datetime64对象
