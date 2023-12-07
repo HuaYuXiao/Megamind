@@ -57,7 +57,7 @@ def save_model(model, train_data_shape, epoch_loss):
         file.write('\n')
         file.write(f"模型结构：卷积核={kernel_size}，步长={stride}，填充={padding}")    
         file.write('\n')
-        file.write(f"训练效果：{epoch}轮，不收敛")
+        file.write(f"训练效果：{epoch}轮，收敛")
         file.write('\n')
         file.write("测试结果：未测试")
         file.write('\n\n')
