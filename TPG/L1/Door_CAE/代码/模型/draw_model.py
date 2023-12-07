@@ -56,22 +56,8 @@ def draw_scatter(y_data, month):
 
 
 def draw_KDE(y_data, month):
-    mean = np.mean(y_data)
-    mean = round(mean, 2)
-
     # 将 y 轴数据转换为 NumPy 数组
     y_array = np.array(y_data)
-
-    percent5 = np.percentile(y_array, 5)
-    percent5 = round(percent5, 2)
-    percent25 = np.percentile(y_array, 25)
-    percent25 = round(percent25, 2)
-    median = np.percentile(y_array, 50)
-    median = round(median, 2)
-    percent75 = np.percentile(y_array, 75)
-    percent75 = round(percent75, 2)
-    percent95 = np.percentile(y_array, 95)
-    percent95 = round(percent95, 2)
 
     # 使用高斯核密度估计
     kde = gaussian_kde(y_array)
@@ -88,12 +74,6 @@ def draw_KDE(y_data, month):
     plt.xlabel('score')
     plt.ylabel('Probability Density')
     plt.title('Probability Density Plot of '+month)
-    # plt.text(3.5, 1.4, f'   mean   = {str(mean)}')
-    # plt.text(3.5, 1.3, f'percent5  = {str(percent5)}')
-    # plt.text(3.5, 1.2, f'percent25 = {str(percent25)}')
-    # plt.text(3.5, 1.1, f'  median  = {str(median)}')
-    # plt.text(3.5, 1,   f'percent75 = {str(percent75)}')
-    # plt.text(3.5, 0.9, f'percent95 = {str(percent95)}')
 
     os.chdir(KDE_path)
     plt.savefig(f'KDE_{month}.png')
@@ -109,7 +89,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    model_version = 'v3'
+    model_version = 'v5'
     all_score = []
 
     for each_month in months:
