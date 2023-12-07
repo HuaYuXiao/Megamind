@@ -17,6 +17,8 @@ import openpyxl
 import pickle
 import shutil
 import datetime
+import matplotlib.dates as mdates
+
 
 warnings.filterwarnings('ignore')
 # 设置打印选项，显示整数而不是科学计数法
@@ -31,18 +33,19 @@ cpnt = 'Door'
 mdNm = f'{bld}_{lift}_{cpnt}'
 months = ['202301', '202302', '202303','202304', '202305', '202306','202307', '202308', '202309']
 
-signal_path = fr'E:\{bld}\{lift}\Door_CAE\数据\信号'
-index_path = fr'E:\{bld}\{lift}\Door_CAE\数据\序号'
-model_path = fr'E:\{bld}\{lift}\Door_CAE\模型'
-scatter_path = fr'E:\{bld}\{lift}\Door_CAE\结果\散点'
-KDE_path = fr'E:\{bld}\{lift}\Door_CAE\结果\KDE'
-result_path = fr'E:\{bld}\{lift}\Door_CAE\结果'
-watch_path = fr'E:\{bld}\{lift}\Door_CAE\观测'
-code_path = fr'E:\{bld}\{lift}\Door_CAE\代码'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\TPG\L1\Door_CAE'
+signal_path = fr'{rootPath}\数据\信号'
+index_path = fr'{rootPath}\数据\序号'
+model_path = fr'{rootPath}\模型'
+resultPath = fr'{rootPath}\结果'
+scatter_path = fr'{resultPath}\散点'
+KDE_path = fr'{resultPath}\KDE'
+watch_path = fr'{rootPath}\观测'
+code_path = fr'{rootPath}\代码'
 result_name = f"异常样本_{bld}_{lift}.xlsx"
 
 # Define the loss functions
-criterion = nn.MSELoss(reduction='sum').cuda()
+criterion = nn.L1Loss(reduction='mean').cuda()
 epoch = 100
 lr = 0.001
 input_size = 160
