@@ -2,7 +2,7 @@ from define import *
 
 
 def preprocess(df):
-    df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
+    df = df[['Time', 'Motor', 'Brake', 'Door', 'Distance']]
 
     df['Time'] = pd.to_datetime(df['Time'],
                                 errors='coerce',
@@ -13,7 +13,7 @@ def preprocess(df):
     df.loc[df['Door'] == 'NAN', 'Door'] = np.nan
 
     # convert object to float
-    for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
+    for i in ['Motor', 'Brake', 'Door', 'Distance']:
         df[i] = df[i].astype('float')
 
     # calculate the abs velocity
@@ -25,7 +25,7 @@ def preprocess(df):
 def seg_door(df):
     doorList = []
 
-    df['doorFlag'] = (df['Door'] > 0.05) & (df['Brake'] < 0.2)
+    df['doorFlag'] = (df['Brake'] < 0.2)
 
     doorseg_group = df[df['doorFlag'] == 1].groupby((df['doorFlag'] != 1).cumsum())
 
@@ -87,9 +87,9 @@ def process(month):
         print(f"{output_directory} is not empty")
         # return
     os.chdir(output_directory)
-    with open(f'TPG_{lift}_Car_{month}', 'wb') as f:
+    with open(f'TPG_{lift}_Car_{month}.pkl', 'wb') as f:
         pickle.dump(carList1, f)
-    with open(f'TPG_{lift}_Door_{month}', 'wb') as f:
+    with open(f'TPG_{lift}_Door_{month}.pkl', 'wb') as f:
         pickle.dump(doorList1, f)
 
 
