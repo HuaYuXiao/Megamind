@@ -18,14 +18,14 @@ def find_df(month, first_data, last_data):
             # 读取CSV文件中的数据
             df = pd.read_csv(filename, index_col=False)
 
-            df = df[['Time', 'Motor', 'Brake', 'Safety', 'Door', 'Distance']]
+            df = df[['Time', 'Motor', 'Brake', 'Door', 'Distance']]
             df['Time'] = pd.to_datetime(df['Time'], errors='coerce', format='%Y-%m-%d %H:%M:%S:%f')
             df = df.set_index('Time')
             # 根据时间段提取对应的数据，数据中的时间列为'Time'
             df = df.loc[first_data: last_data]
 
             # convert object to float
-            for i in ['Motor', 'Brake', 'Safety', 'Door', 'Distance']:
+            for i in ['Motor', 'Brake', 'Door', 'Distance']:
                 df[i] = df[i].astype(float)
 
             # calculate the abs velocity
@@ -62,12 +62,11 @@ def draw_extend(df, month, segID, each_score):
     fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
 
     lns2 = ax1.plot(df['Brake'], color='#2C9F2C', label='Brake')
-    lns3 = ax1.plot(df['Safety'], color='#9467BD', label='Safety')
     lns1 = ax1.plot(df['Door'], color='#1F77B4', label='Door',linewidth=4)
 
     ax1.grid(False)
     ax1.tick_params(axis='y', labelcolor=color_left)
-    ax1.set_ylabel('Door/Brake/Safety Current (A)', color=color_left)
+    ax1.set_ylabel('Door/Brake Current (A)', color=color_left)
     ax1.set_ylim([0, 0.5])
 
     # instantiate a second axes that shares the same x-axis
@@ -80,20 +79,20 @@ def draw_extend(df, month, segID, each_score):
     ax2.set_ylim([0, 60])
 
     # set all labels in one legend
-    lns_upper = lns1 + lns2 + lns3 + lns4
+    lns_upper = lns1 + lns2 + lns4
     labs_upper = [l.get_label() for l in lns_upper]
     ax1.legend(lns_upper, labs_upper)
-    plt.title(f'{bld} | {month} | Door | #{segID} | {each_score}')
+    plt.title(f'{bld} | {df.index[0]} | Door | #{segID} | {each_score}')
     plt.xticks()
     # otherwise the right y-label is slightly clipped
     fig.tight_layout()
 
-    save_path = fr'E:\{bld}\{lift}\Door_CAE\结果\AI\{month}'
+    save_path = fr'E:\{bld}\{lift}\Door_CAE\结果\{month}'
     # Save the list，如果输出文件夹不存在，则创建它
     if not os.path.exists(save_path):
         os.makedirs(save_path)
     os.chdir(save_path)
-    plt.savefig(f'{bld}_{month}_Door_#{segID}.png')
+    plt.savefig(f'{bld}_{month}_Door_#{segID}.jpg')
     plt.close('all')
 
 
@@ -134,7 +133,7 @@ def process(month):
 
             whole_score.append(s)
 
-            save_path = fr'E:\{bld}\{lift}\Door_CAE\结果\AI\{month}'
+            save_path = fr'E:\{bld}\{lift}\Door_CAE\结果\{month}'
             if s > abnormal_threshold:
                 plt.figure()  # 设置图像大小为12x5英寸
 
@@ -173,7 +172,7 @@ def process(month):
 
     pickle_path = fr'E:\{bld}\{lift}\{month}\pickle'
     os.chdir(pickle_path)
-    doorseg_raw = pd.read_pickle(f'{bld}_{lift}_Door_{month}')
+    doorseg_raw = pd.read_pickle(f'{bld}_{lift}_Door_{month}.pkl')
     # 使用 for 循环遍历字典
     for each_id, each_score in abnormal_score_dict.items():
         each_seq = doorseg_raw[each_id]
@@ -188,7 +187,7 @@ def process(month):
 
 
 if __name__ == '__main__':
-    mdVs = 'v4'
+    mdVs = 'v5'
 
     for month in months:
         print('处理中：', month)
