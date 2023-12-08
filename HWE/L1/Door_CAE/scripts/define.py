@@ -28,8 +28,8 @@ import concurrent.futures
 warnings.filterwarnings("ignore")
 
 
-building = 'WCH'
-lift = 'L9'
+building = 'HWE'
+lift = 'L1'
 
 cpnt = 'Door'
 modelType = 'CAE'
@@ -39,9 +39,9 @@ modelName = f'{building}_{lift}_{cpnt}'
 rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
-monthsTrain = ['202304', '202305', '202306']
-monthsTest = ['202301', '202302', '202303']
-months = monthsTrain + monthsTest
+monthsTrain = ['202309', '202310', '202311']
+monthsTest = ['202206', '202209']
+months = monthsTest + monthsTrain
 
 
 dataPath = fr'{prjPath}\data'
