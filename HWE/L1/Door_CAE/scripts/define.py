@@ -52,7 +52,7 @@ resultPath = fr'{prjPath}\result'
 scatterPath = fr'{resultPath}\scatter'
 KDEPath = fr'{resultPath}\KDE'
 watchPath = fr'{prjPath}\watch'
-codePath = fr'{prjPath}\代码'
+codePath = fr'{prjPath}\scripts'
 resultName = f"异常样本_{modelName}.xlsx"
 
 inputSize = 200
