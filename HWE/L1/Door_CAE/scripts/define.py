@@ -97,7 +97,7 @@ def plot(sequence, cpnt, month, segID, each_score=0):
                     linewidth=4 if cpnt == 'Brake' else 2)
 
     ax1.tick_params(axis='y', labelcolor=colorLeft)
-    ax1.set_ylim([0, 1])
+    ax1.set_ylim([0, 1.5])
     ax1.set_ylabel('Door Motor / Brake Coil Current (A)', color=colorLeft)
 
     # instantiate a second axes that shares the same x-axis
