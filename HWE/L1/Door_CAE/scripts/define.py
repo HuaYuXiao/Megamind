@@ -34,16 +34,14 @@ lift = 'L1'
 cpnt = 'Door'
 modelType = 'CAE'
 
-pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
-modelName = f'{building}_{lift}_{cpnt}'
-rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
-prjPath = fr'{rootPath}\{cpnt}_{modelType}'
-
 monthsTrain = ['202303', '202304', '202305']
 monthsTest = ['202206', '202209']
 months = monthsTest + monthsTrain
 
-
+pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
+modelName = f'{building}_{lift}_{cpnt}'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
+prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 dataPath = fr'{prjPath}\data'
 signalPath = fr'{dataPath}\signal'
 indexPath = fr'{dataPath}\index'
@@ -70,7 +68,7 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
-magnification = 20
+magnification = 10
 thresAbnormal = 4
 
 colorLeft = 'tab:blue'
