@@ -28,22 +28,20 @@ import concurrent.futures
 warnings.filterwarnings("ignore")
 
 
-building = 'WCH'
-lift = 'L9'
+building = 'HWE'
+lift = 'L2'
 
 cpnt = 'Door'
 modelType = 'CAE'
+
+monthsTrain = ['202303', '202304', '202305']
+monthsTest = ['202206']
+months = monthsTest + monthsTrain
 
 pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
 modelName = f'{building}_{lift}_{cpnt}'
 rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
-
-monthsTrain = ['202304', '202305', '202306']
-monthsTest = ['202301', '202302', '202303']
-months = monthsTrain + monthsTest
-
-
 dataPath = fr'{prjPath}\data'
 signalPath = fr'{dataPath}\signal'
 indexPath = fr'{dataPath}\index'
@@ -52,11 +50,11 @@ resultPath = fr'{prjPath}\result'
 scatterPath = fr'{resultPath}\scatter'
 KDEPath = fr'{resultPath}\KDE'
 watchPath = fr'{prjPath}\watch'
-codePath = fr'{prjPath}\代码'
+codePath = fr'{prjPath}\scripts'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 60
-validLen = 40
+inputSize = 100
+validLen = 80
 
 # Set hyperparameters
 kernelSize = 8
@@ -70,7 +68,7 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
-magnification = 20
+magnification = 10
 thresAbnormal = 4
 
 colorLeft = 'tab:blue'
@@ -97,7 +95,7 @@ def plot(sequence, cpnt, month, segID, each_score=0):
                     linewidth=4 if cpnt == 'Brake' else 2)
 
     ax1.tick_params(axis='y', labelcolor=colorLeft)
-    ax1.set_ylim([0, 0.5])
+    ax1.set_ylim([0, 1.5])
     ax1.set_ylabel('Door Motor / Brake Coil Current (A)', color=colorLeft)
 
     # instantiate a second axes that shares the same x-axis
@@ -110,7 +108,7 @@ def plot(sequence, cpnt, month, segID, each_score=0):
     # we already handled the x-label with ax1
     ax2.set_ylabel('Traction Motor Current (A)', color=colorRight)  
     ax2.tick_params(axis='y', labelcolor=colorRight)
-    ax2.set_ylim([0, 30])
+    ax2.set_ylim([0, 40])
     ax2.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M:%S'))
 
     # otherwise the right y-label is slightly clipped       

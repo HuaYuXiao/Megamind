@@ -1,10 +1,10 @@
 import sys
-sys.path.insert(0, 'E:\WCH\L9\Door_CAE\代码')
+sys.path.insert(0, r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\HWE\L2\Door_CAE\scripts')
 from define import *
 
 
 def main(month):
-    picklePath = fr'E:\{building}\{lift}\{month}\pickle'
+    picklePath = fr'{rootPath}\{month}\pickle'
     
     for cpnt in ['Door', 'Car']:
         os.chdir(picklePath)
@@ -12,7 +12,7 @@ def main(month):
             dataset = pickle.load(f)
 
         # 如果输出文件夹不存在，则创建它
-        figPath = fr'E:\{building}\{lift}\{month}\fig{cpnt}'
+        figPath = fr'{rootPath}\{month}\fig{cpnt}'
         chdir(figPath)
         for i in trange(100):
             seq = dataset[i]
@@ -24,7 +24,7 @@ def main(month):
 
 if __name__ == '__main__':
     for month in months:
-        print('处理中：', building, lift, month)
+        print('processing: ', building, lift, month)
         try:
             main(month)
         except EOFError as e:
