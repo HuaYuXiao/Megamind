@@ -7,7 +7,7 @@ class CAE(nn.Module):
     def __init__(self):
         super(CAE, self).__init__()
         
-        # 编码器部分
+        # 编码器部分，上采样
         self.encoder = nn.Sequential(
             nn.Conv1d(in_channels=channelBig,
                       out_channels=channelMid,
@@ -23,7 +23,7 @@ class CAE(nn.Module):
             nn.ReLU()
         )
         
-        # 解码器部分
+        # 解码器部分，下采样
         self.decoder = nn.Sequential(
             nn.ConvTranspose1d(in_channels=channelTiny,
                                out_channels=channelMid,

@@ -68,6 +68,9 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
+# 定义 Smooth L1 损失函数
+criterion = nn.SmoothL1Loss(reduction='mean')
+
 magnification = 10
 thresAbnormal = 4
 

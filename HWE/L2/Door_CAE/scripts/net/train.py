@@ -3,7 +3,7 @@ from model import *
 
 def preData():
     os.chdir(signalPath)
-    # 初始化一个空的DataFrame
+    # 初始化一个空DataFrame
     trainData = pd.DataFrame()
     for month in monthsTrain:
         # 读取对应的.csv文件
@@ -28,7 +28,7 @@ def saveModel(model, trainDataShape, epochLoss):
         torch.save(model, f)
     f.close()
 
-    # 使用shutil库的copy函数进行拷贝
+    # 使用shutil.copy进行拷贝
     sourceFile = fr'{codePath}\net\model.py'
     shutil.copy(sourceFile, modelPathv)
 
@@ -48,7 +48,8 @@ def saveModel(model, trainDataShape, epochLoss):
     logging.info(f"生成时间：{datetime.now()}")
     logging.info(f"文件名称：{modelName}_{modelType}_{modelVersion}.pt")
     logging.info(f"训练数据：{trainDataShape[0]}条，去长补短至{trainDataShape[1]}维，有归一化")
-    logging.info(f"模型结构：卷积核={kernelSize}，步长={stride}，填充={padding}")
+    logging.info(f"Super Parameters: 卷积核={kernelSize}，步长={stride}，填充={padding}")
+    logging.info(f"Loss Function: {criterion}")
     logging.info(f"Train result: {epoch}轮，收敛")
     logging.info(f"测试配置：倍率={magnification}，阈值={thresAbnormal}")
     logging.info("Test result: Not tested yet")
@@ -88,7 +89,7 @@ if __name__ == '__main__':
             # Clear the gradients of the optimizer
             optimizer.zero_grad()
             # Compute the loss
-            loss = nn.L1Loss(reduction='mean')(yPred, x).cuda()
+            loss = criterion(yPred, x).cuda()
             # Backward pass to compute the gradients
             loss.backward()
             # Store the loss value
