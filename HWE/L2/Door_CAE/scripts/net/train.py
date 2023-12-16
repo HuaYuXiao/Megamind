@@ -6,15 +6,15 @@ def preData():
     # 初始化一个空的DataFrame
     trainData = pd.DataFrame()
     for month in monthsTrain:
-        # 读取对应的CSV文件
+        # 读取对应的.csv文件
         trainDataEach = pd.read_csv(f'signal_{modelName}_{month}.csv')
         # 将数据追加到trainData中
         trainData = pd.concat([trainData, trainDataEach], ignore_index=True)
     trainDataShape = trainData.shape
     trainData = np.array(trainData)
-    # convert it to PyTorch FloatTensor
+    # convert np.array to torch.FloatTensor
     trainData = torch.FloatTensor(trainData)
-    # Create 数据 loaders for training and testing
+    # Create data.DataLoader for training and testing
     trainData = data.DataLoader(trainData, batchSize, shuffle=True, drop_last=True)
 
     return trainData, trainDataShape
@@ -57,7 +57,9 @@ def saveModel(model, trainDataShape, epochLoss):
     logging.shutdown()
 
 
-def main():
+if __name__ == '__main__':
+    modelVersion = 'v3'
+
     trainData, trainDataShape = preData()
 
     # Create an instance of the CAE 模型
@@ -78,15 +80,15 @@ def main():
             x = x.cuda()  
             # Forward pass through the model
             yPred = model(x)
-            # 使用pad函数补零到inputSize
+            # 使用F.pad补零到inputSize
             outputSize = yPred.size(1)
             yPred = F.pad(yPred, (0, inputSize-outputSize))
             # Remove unnecessary dimensions from the predictions
             yPred = yPred.squeeze()  
-            # # Clear the gradients of the optimizer
+            # Clear the gradients of the optimizer
             optimizer.zero_grad()
             # Compute the loss
-            loss = nn.MSELoss(reduction='mean')(yPred, x).cuda()
+            loss = nn.L1Loss(reduction='mean')(yPred, x).cuda()
             # Backward pass to compute the gradients
             loss.backward()
             # Store the loss value
@@ -100,9 +102,3 @@ def main():
         losses = [] 
 
     saveModel(model, trainDataShape, epochLoss)
-
-
-if __name__ == '__main__':
-    modelVersion = 'v1'
-
-    main()
