@@ -45,7 +45,7 @@ def saveModel(model, trainDataShape, epochLoss):
                         encoding='utf-8')
     # 写入日志信息
     logging.info(modelVersion)
-    logging.info(f"生成时间：{datetime.now()}")
+    logging.info(f"Time {datetime.now()}")
     logging.info(f"文件名称：{modelName}_{modelType}_{modelVersion}.pt")
     logging.info(f"训练数据：{trainDataShape[0]}条，去长补短至{trainDataShape[1]}维，有归一化")
     logging.info(f"Super Parameters: 卷积核={kernelSize}，步长={stride}，填充={padding}")
@@ -59,7 +59,7 @@ def saveModel(model, trainDataShape, epochLoss):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v4'
 
     trainData, trainDataShape = preData()
 
