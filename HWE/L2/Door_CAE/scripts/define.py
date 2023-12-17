@@ -71,8 +71,8 @@ lr = 0.001
 # 定义 Smooth L1 损失函数
 criterion = nn.SmoothL1Loss(reduction='mean')
 
-magnification = 10
-thresAbnormal = 4
+magnification = 20
+thresAbnormal = 3
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
