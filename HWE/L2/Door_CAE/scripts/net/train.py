@@ -26,7 +26,6 @@ def saveModel(model, trainDataShape, epochLoss):
     chdir(modelPathv)
     with open(f'{modelName}_{modelType}_{modelVersion}.pt', 'wb') as f:
         torch.save(model, f)
-    f.close()
 
     # 使用shutil.copy进行拷贝
     sourceFile = fr'{codePath}\net\model.py'
