@@ -58,7 +58,7 @@ def saveModel(model, trainDataShape, epochLoss):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v1'
 
     trainData, trainDataShape = preData()
 
@@ -88,7 +88,7 @@ if __name__ == '__main__':
             # Clear the gradients of the optimizer
             optimizer.zero_grad()
             # Compute the loss
-            loss = nn.MSELoss(reduction='mean')(yPred, x).cuda()
+            loss = criterion(yPred, x).cuda()
             # Backward pass to compute the gradients
             loss.backward()
             # Store the loss value

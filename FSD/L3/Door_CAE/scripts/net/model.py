@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0,r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\HWE\L2\Door_CAE\scripts')
+sys.path.insert(0,r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\FSD\L3\Door_CAE\scripts')
 from define import *
 
 
