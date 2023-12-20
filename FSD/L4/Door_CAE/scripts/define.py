@@ -53,7 +53,7 @@ watchPath = fr'{prjPath}\watch'
 codePath = fr'{prjPath}\scripts'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 240
+inputSize = 200
 validLen = 120
 
 # Set hyperparameters
@@ -68,6 +68,8 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
+
+criterion = nn.SmoothL1Loss(reduction='mean')
 magnification = 10
 thresAbnormal = 4
 
