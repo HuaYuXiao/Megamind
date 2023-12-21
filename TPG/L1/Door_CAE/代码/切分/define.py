@@ -18,4 +18,7 @@ mpl.rcParams['agg.path.chunksize'] = 10000
 
 bld = 'TPG'
 lift = 'L1'
+
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{bld}\{lift}'
+
 months = ['202301','202302','202303','202304','202305','202306','202307','202308','202309']
