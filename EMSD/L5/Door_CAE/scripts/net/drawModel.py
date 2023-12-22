@@ -36,11 +36,18 @@ def getScore(month):
 
 
 def drawScatter(score, month):
-    if month == 'all':
-        plt.figure(figsize=(24, 8))
-
-    # 绘制散点图，使用数据点的索引作为 x 轴值
-    plt.scatter(range(len(score)), score, color='red', marker='o', s=2, alpha=0.5)
+    # 绘制散点图，根据条件设置散点颜色
+    colors = np.where(np.array(score) > thresAbnormal, 'red', 'green')
+    plt.scatter(range(len(score)), 
+                score, 
+                c=colors, 
+                marker='o', 
+                s=1, 
+                alpha=0.5)
+    # 绘制异常阈值的分割线
+    plt.axhline(y=thresAbnormal, 
+                color='blue', 
+                linestyle='--')
 
     # 计算平均分布的刻度位置
     numPoints = len(score)
@@ -81,7 +88,7 @@ def draw_KDE(score, month):
 def main(month):
     wholeScore = getScore(month)
     drawScatter(wholeScore, month)
-    draw_KDE(wholeScore, month)
+    # draw_KDE(wholeScore, month)
 
     return wholeScore
 
@@ -95,5 +102,5 @@ if __name__ == '__main__':
         wholeScore = main(each_month)
         allScore += wholeScore
     drawScatter(allScore, 'all')
-    draw_KDE(allScore, 'all')
+    # draw_KDE(allScore, 'all')
     

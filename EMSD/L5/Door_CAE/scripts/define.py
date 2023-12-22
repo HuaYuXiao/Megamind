@@ -39,7 +39,7 @@ modelName = f'{building}_{lift}_{cpnt}'
 rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
-monthsTest = ['202303', '202304', '202305', '202306']
+monthsTest = ['202304', '202305']
 monthsTrain = ['202307', '202308', '202309', '202310']
 months = monthsTest + monthsTrain
 
@@ -70,6 +70,7 @@ channelTiny = 128
 
 epoch = 100
 lr = 0.001
+
 magnification = 20
 thresAbnormal = 3.5
 
