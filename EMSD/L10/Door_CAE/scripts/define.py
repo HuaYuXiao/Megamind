@@ -28,14 +28,14 @@ import concurrent.futures
 warnings.filterwarnings("ignore")
 
 
-building = 'HWE'
-lift = 'L2'
+building = 'EMSD'
+lift = 'L10'
 
 cpnt = 'Door'
 modelType = 'CAE'
 
-monthsTrain = ['202303', '202304', '202305']
-monthsTest = ['202206']
+monthsTrain = ['202301', '202303', '202304']
+monthsTest = ['202302', '202305']
 months = monthsTest + monthsTrain
 
 pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
@@ -53,8 +53,8 @@ watchPath = fr'{prjPath}\watch'
 codePath = fr'{prjPath}\scripts'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 100
-validLen = 80
+inputSize = 240
+validLen = 160
 
 # Set hyperparameters
 kernelSize = 8
@@ -71,7 +71,7 @@ lr = 0.001
 # 定义 Smooth L1 损失函数
 criterion = nn.SmoothL1Loss(reduction='mean')
 
-magnification = 20
+magnification = 10
 thresAbnormal = 3
 
 colorLeft = 'tab:blue'
