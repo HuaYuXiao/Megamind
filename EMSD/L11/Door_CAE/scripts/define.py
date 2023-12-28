@@ -53,7 +53,7 @@ watchPath = fr'{prjPath}\watch'
 codePath = fr'{prjPath}\scripts'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 80
+inputSize = 90
 validLen = 60
 
 # Set hyperparameters
@@ -72,7 +72,7 @@ lr = 0.001
 criterion = nn.SmoothL1Loss(reduction='mean')
 
 magnification = 20
-thresAbnormal = 3
+thresAbnormal = 2.75
 
 colorLeft = 'tab:blue'
 colorRight = 'tab:red'
