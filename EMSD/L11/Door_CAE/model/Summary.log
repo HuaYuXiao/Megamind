@@ -35,6 +35,6 @@ Time 2023-12-31 09:34:38.312941
 Super Parameters: 卷积核=8，步长=3，填充=3
 Loss Function: SmoothL1Loss()
 Train result: 100轮，收敛
-测试配置：倍率=20，阈值=3
-Test result: Not tested yet
+测试配置：倍率=20，阈值=2.75
+Test result: Tested, better
 
