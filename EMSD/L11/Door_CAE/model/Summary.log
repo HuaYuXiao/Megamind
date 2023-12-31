@@ -6,7 +6,7 @@ Super Parameters: 卷积核=8，步长=3，填充=3
 Loss Function: SmoothL1Loss()
 Train result: 100轮，收敛
 测试配置：倍率=20，阈值=3
-Test result: Not tested yet
+Test result: Tested, horible
 
 v2
 Time 2023-12-27 20:40:41.354305
@@ -16,7 +16,7 @@ Super Parameters: 卷积核=8，步长=3，填充=3
 Loss Function: SmoothL1Loss()
 Train result: 100轮，收敛
 测试配置：倍率=20，阈值=2.75
-Test result: Not tested yet
+Test result: Tested, horible
 
 v3
 Time 2023-12-28 17:02:03.834903
@@ -26,5 +26,15 @@ Super Parameters: 卷积核=8，步长=3，填充=3
 Loss Function: SmoothL1Loss()
 Train result: 100轮，收敛
 测试配置：倍率=20，阈值=2.75
+Test result: Tested, better
+
+v4
+Time 2023-12-31 09:34:38.312941
+文件名称：EMSD_L11_Door_CAE_v4.pt
+训练数据：203423条，去长补短至90维，有归一化
+Super Parameters: 卷积核=8，步长=3，填充=3
+Loss Function: SmoothL1Loss()
+Train result: 100轮，收敛
+测试配置：倍率=20，阈值=3
 Test result: Not tested yet
 

@@ -58,7 +58,7 @@ def saveModel(model, trainDataShape, epochLoss):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v3'
+    modelVersion = 'v4'
 
     trainData, trainDataShape = preData()
 
