@@ -43,6 +43,7 @@ monthsTest = ['202304', '202305']
 monthsTrain = ['202307', '202308', '202309', '202310']
 months = monthsTest + monthsTrain
 
+signalList = ['Motor','Brake','Safety','Door','Resv-1','Resv-2','Resv-3']
 
 dataPath = fr'{prjPath}\data'
 signalPath = fr'{dataPath}\signal'
