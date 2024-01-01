@@ -4,19 +4,16 @@ from define import *
 
 
 def preprocess(df):
-    df = df[['Time', 'Motor', 'Brake', 'Door', 'Distance', 'Resv-3']]
+    df = df[['Time']+signalList]
 
     df['Time'] = pd.to_datetime(df['Time'],
                                 errors='coerce',
                                 format='%Y-%m-%d %H:%M:%S:%f')
 
     # convert object to float
-    for i in ['Motor', 'Brake', 'Door', 'Distance', 'Resv-3']:
+    for i in signalList:
         df.loc[df[i] == 'NAN', i] = np.nan
         df[i] = df[i].astype('float')
-
-    # calculate the abs velocity
-    df['Velocity'] = np.abs(df['Distance'].diff(periods=20))
 
     # Interpolate NaN values linearly
     df.interpolate(method='pad', inplace=True)
@@ -34,7 +31,7 @@ def segDoor(df):
         # Door motion cycle list
         if max(v['Door']) > 0.1 and len(v) > validLen:
             # 假设 df 是你的 DataFrame，'column_to_remove' 是你要删除的列名
-            v.drop(['doorFlag', 'Resv-3'], axis=1, inplace=True)
+            v.drop(['doorFlag'], axis=1, inplace=True)
             doorList.append(v)
 
     return doorList
@@ -54,13 +51,14 @@ def segCar(df):
             # 使用rolling方法进行均值滤波
             v['Motor'] = v['Motor'].rolling(window=10).mean()
             v['Motor'] = v['Motor'].rolling(window=5).mean()
-            v.drop(['carFlag', 'Resv-3'], axis=1, inplace=True)
+            v.drop(['carFlag'], axis=1, inplace=True)
             carList.append(v)
 
     return carList
 
 
 def main(month):
+    print(f'Processing {month}')
     inputDirectory = fr'{rootPath}\{month}\rawcsv'
     outputDirectory = fr'{rootPath}\{month}\pickle'
     
@@ -100,7 +98,7 @@ def main(month):
 
 
 if __name__ == '__main__':
-    for month in months:
+    for month in ['202304','202305']:
         try:
             main(month)
         except FileNotFoundError as e:
