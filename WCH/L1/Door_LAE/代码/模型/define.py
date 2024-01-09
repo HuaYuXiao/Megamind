@@ -26,7 +26,8 @@ building = 'WCH'
 lift = 'L1'
 months = ['202301', '202302', '202303', '202304', '202305', '202306']
 
-projectPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}\Door_LAE'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
+projectPath = fr'{rootPath}\Door_LAE'
 watch_path = fr'{projectPath}\观察'
 signal_path = fr'{projectPath}\数据\信号'
 index_path = fr'{projectPath}\数据\序号'
