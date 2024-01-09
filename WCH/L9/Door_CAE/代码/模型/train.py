@@ -24,7 +24,7 @@ def saveModel(model, trainDataShape, epochLoss):
     # 保存模型文件
     modelPathv = fr'{modelPath}\{modelVersion}'
     chdir(modelPathv)
-    with open(f'{modelName}_{modelVersion}.pt', 'wb') as f:
+    with open(f'{modelName}_{modelType}_{modelVersion}.pt', 'wb') as f:
         torch.save(model, f)
     f.close()
 
@@ -32,10 +32,19 @@ def saveModel(model, trainDataShape, epochLoss):
     sourceFile = fr'{codePath}\模型\model.py'
     shutil.copy(sourceFile, modelPathv)
 
+
     # 绘制损失曲线
     plt.plot(epochLoss)
-    plt.savefig(f'{modelName}_{modelVersion}.png')
+    plt.title('Loss Curve')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.legend(['Train'], loc='upper right')
+    plt.grid(True)
+    plt.tight_layout()
+
+    plt.savefig(f'{modelName}_{modelType}_{modelVersion}.png')
     plt.close('all')
+
 
     os.chdir(modelPath)
     # 配置日志
