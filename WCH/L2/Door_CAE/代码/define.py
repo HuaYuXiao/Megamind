@@ -36,7 +36,7 @@ modelType = 'CAE'
 
 pklName = f'{building}_{lift}_Door' if cpnt == 'Door' else f'{building}_{lift}_Car'
 modelName = f'{building}_{lift}_{cpnt}'
-rootPath = fr'E:\{building}\{lift}'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}'
 prjPath = fr'{rootPath}\{cpnt}_{modelType}'
 
 monthsTrain = ['202304', '202305', '202306']
