@@ -22,14 +22,16 @@ warnings.filterwarnings('ignore')
 mpl.rcParams['agg.path.chunksize'] = 10000
 
 
+building = 'WCH'
 lift = 'L1'
 months = ['202301', '202302', '202303', '202304', '202305', '202306']
 
-watch_path = fr'E:\WCH\{lift}\Door_v2\观察'
-signal_path = fr'E:\WCH\{lift}\Door_v2\数据\信号'
-index_path = fr'E:\WCH\{lift}\Door_v2\数据\序号'
-model_path = fr'E:\WCH\{lift}\Door_v2\模型'
-result_path = fr'E:\WCH\{lift}\Door_v2\结果'
+projectPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\{building}\{lift}\Door_LAE'
+watch_path = fr'{projectPath}\观察'
+signal_path = fr'{projectPath}\数据\信号'
+index_path = fr'{projectPath}\数据\序号'
+model_path = fr'{projectPath}\模型'
+result_path = fr'{projectPath}\结果'
 result_name = f"异常样本_{lift}.xlsx"
 
 threshold_max = 0.1

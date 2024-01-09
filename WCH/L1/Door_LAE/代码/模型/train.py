@@ -65,6 +65,17 @@ if __name__ == '__main__':
     with open(model_version+'.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
-    # Plot the epoch loss
+
+
+    # 绘制损失曲线
     plt.plot(epoch_loss)
-    plt.savefig(model_version+'.png')
+
+    plt.title('Loss Curve')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.legend(['Train'], loc='upper right')
+    plt.grid(True)
+    plt.tight_layout()
+
+    plt.savefig(f'{building}_{lift}_Door_LAE_{model_version}.png')
+    plt.close('all')
