@@ -4,7 +4,7 @@ from define import *
 
 
 def find_df(month, first_data, last_data):
-    csvPath = fr'E:\{building}\{lift}\{month}\rawcsv'
+    csvPath = fr'{rootPath}\{month}\rawcsv'
     # 获取文件夹下所有文件列表
     file_list = os.listdir(csvPath)
 
@@ -161,7 +161,7 @@ def main(month):
     print(len(abnormal_index), abnormalScoreDict)
 
     if len(abnormal_index):
-        picklePath = fr'E:\{building}\{lift}\{month}\pickle'
+        picklePath = fr'{rootPath}\{month}\pickle'
         os.chdir(picklePath)
         seg_raw = pd.read_pickle(f'{pklName}_{month}.pkl')
 
@@ -173,9 +173,9 @@ def main(month):
             timeList.append(each_seq.index[0])
 
             # 获取第一个数据，将first_data向前推迟30秒
-            first_data = each_seq.index[0] - pd.Timedelta(seconds=30)
+            first_data = each_seq.index[0] - pd.Timedelta(seconds=10)
             # 获取最后一个数据，将last_data向后推迟30秒
-            last_data = each_seq.index[-1] + pd.Timedelta(seconds=30)
+            last_data = each_seq.index[-1] + pd.Timedelta(seconds=10)
             df = find_df(month, first_data, last_data)
             chdir(fr'{resultPath}\{month}')
             plot(df, cpnt, month, each_id, each_score)
