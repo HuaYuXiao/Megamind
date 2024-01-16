@@ -16,6 +16,7 @@ import torch.nn as nn
 import torch.optim as optim
 import openpyxl
 from torch.utils.data import TensorDataset
+import torch.nn.functional as F
 
 
 warnings.filterwarnings('ignore')
@@ -31,7 +32,7 @@ projectPath = fr'{rootPath}\Door_LAE'
 watch_path = fr'{projectPath}\观察'
 signal_path = fr'{projectPath}\数据\信号'
 index_path = fr'{projectPath}\数据\序号'
-model_path = fr'{projectPath}\模型'
+model_path = fr'{projectPath}\模型\v1'
 result_path = fr'{projectPath}\结果'
 result_name = f"异常样本_{lift}.xlsx"
 
