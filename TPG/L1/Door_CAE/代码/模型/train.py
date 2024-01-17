@@ -33,10 +33,20 @@ def save_model(model, train_data_shape, epoch_loss):
     source_file = fr'{code_path}\模型\model.py'
     shutil.copy(source_file, mdPs)
 
+
     # 绘制损失曲线
     plt.plot(epoch_loss)
-    plt.savefig(f'{mdNm}_{mdVs}.png')
+
+    plt.title('Loss Curve')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.legend(['Train'], loc='upper right')
+    plt.grid(True)
+    plt.tight_layout()
+
+    plt.savefig(f'{mdNm}_CAE_{mdVs}.png')
     plt.close('all')
+
 
     # 打开或创建.txt文件来写入数据
     os.chdir(model_path)

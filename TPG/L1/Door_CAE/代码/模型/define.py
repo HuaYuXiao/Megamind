@@ -33,15 +33,16 @@ cpnt = 'Door'
 mdNm = f'{bld}_{lift}_{cpnt}'
 months = ['202301', '202302', '202303','202304', '202305', '202306','202307', '202308', '202309']
 
-rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\TPG\L1\Door_CAE'
-signal_path = fr'{rootPath}\数据\信号'
-index_path = fr'{rootPath}\数据\序号'
-model_path = fr'{rootPath}\模型'
-resultPath = fr'{rootPath}\结果'
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\TPG\L1'
+prjPath = fr'{rootPath}\Door_CAE'
+signal_path = fr'{prjPath}\数据\信号'
+index_path = fr'{prjPath}\数据\序号'
+model_path = fr'{prjPath}\模型'
+resultPath = fr'{prjPath}\结果'
 scatter_path = fr'{resultPath}\散点'
 KDE_path = fr'{resultPath}\KDE'
-watch_path = fr'{rootPath}\观测'
-code_path = fr'{rootPath}\代码'
+watch_path = fr'{prjPath}\观测'
+code_path = fr'{prjPath}\代码'
 result_name = f"异常样本_{bld}_{lift}.xlsx"
 
 # Define the loss functions
