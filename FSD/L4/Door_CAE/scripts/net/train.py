@@ -7,7 +7,7 @@ def preData():
     trainData = pd.DataFrame()
     for month in monthsTrain:
         # 读取对应的.csv文件
-        trainDataEach = pd.read_csv(f'signal_{modelName}_{month}.csv')
+        trainDataEach = pd.read_csv(f'信号_{modelName}_{month}.csv')
         # 将数据追加到trainData中
         trainData = pd.concat([trainData, trainDataEach], ignore_index=True)
     trainDataShape = trainData.shape
@@ -68,7 +68,7 @@ def saveModel(model, trainDataShape, epochLoss):
 
 
 if __name__ == '__main__':
-    modelVersion = 'v1'
+    modelVersion = 'v2'
 
     trainData, trainDataShape = preData()
 

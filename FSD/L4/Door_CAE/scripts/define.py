@@ -53,8 +53,8 @@ watchPath = fr'{prjPath}\watch'
 codePath = fr'{prjPath}\scripts'
 resultName = f"异常样本_{modelName}.xlsx"
 
-inputSize = 200
-validLen = 120
+inputSize = 150
+validLen = 100
 
 # Set hyperparameters
 kernelSize = 8
@@ -85,7 +85,7 @@ def chdir(path):
 
 
 def plot(sequence, cpnt, month, segID, each_score=0):
-    fig, ax1 = plt.subplots(figsize=(25.6, 9.6))
+    fig, ax1 = plt.subplots(figsize=(18, 8))
 
     lns1 = ax1.plot(sequence['Door'],
                     color='#1F77B4',
