@@ -42,7 +42,7 @@ result_name = f"异常样本_{lift}.xlsx"
 
 batch_size = 512
 # Define the loss functions
-criterion = nn.MSELoss(reduction='sum').cuda()
+criterion = nn.MSELoss(reduction='mean').cuda()
 input_size = 400
 # Set hyperparameters
 channel_big = 256
