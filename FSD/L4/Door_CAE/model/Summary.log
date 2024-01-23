@@ -14,5 +14,5 @@ v2
 模型结构：卷积核=8，步长=3，填充=3
 Train result: 100轮，收敛
 测试配置：倍率=10，阈值=4
-Test result: Not tested yet
+Test result: Tested, mutiple found only
 
