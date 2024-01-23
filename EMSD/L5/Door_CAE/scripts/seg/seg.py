@@ -23,7 +23,7 @@ def preprocess(df):
 
 def segDoor(df):
     doorList = []
-    df['doorFlag'] = (df['Resv-3'] < 0.05) & (df['Door'] > 0.1)
+    df['doorFlag'] = (df['Brake'] < 0.1)
 
     doorGroup = df.groupby((df['doorFlag'] != 1).cumsum())
 
@@ -41,7 +41,7 @@ def segCar(df):
     carList = []
 
     # -1 indicates brake close and 1 indicates brake open
-    df['carFlag'] = np.sign(df['Brake']-0.1)
+    df['carFlag'] = (df['Brake'] > 0.1)
 
     carGroup = df.groupby((df['carFlag'] != 1).cumsum())
 
@@ -91,14 +91,14 @@ def main(month):
     # 检查文件夹是否非空
     if os.listdir(outputDirectory):
         print("文件夹非空，将覆盖原文件")
-    with open(f'{building}_{lift}_Door_{month}.pkl', 'wb') as f:
+    with open(f'{building}_{lift}_Door_{month}_long.pkl', 'wb') as f:
         pickle.dump(doorListAll, f)
-    with open(f'{building}_{lift}_Car_{month}.pkl', 'wb') as f:
+    with open(f'{building}_{lift}_Car_{month}_long.pkl', 'wb') as f:
         pickle.dump(carListAll, f)    
 
 
 if __name__ == '__main__':
-    for month in ['202304','202305']:
+    for month in months:
         try:
             main(month)
         except FileNotFoundError as e:
