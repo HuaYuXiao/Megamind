@@ -21,12 +21,23 @@ def pre_data():
 def save_model(ai_model, epoch_loss):
     # Set the current working directory
     os.chdir(model_path)
-    with open('QMH_L3_door4_v5.pt', 'wb') as f:
+    with open('QMH_L3_Door_CAE_v5.pt', 'wb') as f:
         torch.save(ai_model, f)
     f.close()
-    # Plot the epoch loss
+
+
+    # 绘制损失曲线
     plt.plot(epoch_loss)
-    plt.savefig('QMH_L3_door4_v5.png')
+
+    plt.title('Loss Curve')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.legend(['Train'], loc='upper right')
+    plt.grid(True)
+    plt.tight_layout()
+
+    plt.savefig(f'QMH_L3_Door_CAE_v5.png')
+    plt.close('all')
 
 
 if __name__ == '__main__':

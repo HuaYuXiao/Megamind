@@ -23,14 +23,18 @@ pd.set_option('display.float_format', '{:.0f}'.format)
 plt.rcParams['font.size'] = 12
 
 
+building = 'QMH'
 lift = 'L3'
+cpnt = 'Door'
+modelType = 'CAE'
+
 months = ['202209', '202210', '202211', '202212', '202301', '202302', '202303']
 
-signal_path = fr'E:\QMH\{lift}\pro_Door\数据\normal'
-index_path = fr'E:\QMH\{lift}\pro_Door\数据\index'
-pickle_path = fr'E:\QMH\{lift}\pro_Door\数据\pickle'
-model_path = fr'E:\QMH\{lift}\pro_Door_v4\模型'
-save_path = fr'E:\QMH\{lift}\pro_Door_v4\图片\AI'
+
+normal_path = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\QMH\L3\Door_LAE\数据\normal'
+index_path = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\QMH\L3\Door_LAE\数据\index'
+pickle_path = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\QMH\L3\Door_LAE\数据\pickle'
+model_path = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\QMH\L3\Door_CAE\模型'
 scatter_path = fr'E:\QMH\{lift}\pro_Door_v4\结果\散点'
 KDE_path = fr'E:\QMH\{lift}\pro_Door_v4\结果\KDE'
 result_path = fr'E:\QMH\{lift}\pro_Door_v4\结果'
