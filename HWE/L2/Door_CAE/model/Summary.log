@@ -36,3 +36,13 @@ Train result: 100轮，收敛
 测试配置：倍率=20，阈值=3
 Test result: Tested, well done
 
+v4
+Time 2024-01-23 22:26:49.889432
+文件名称：HWE_L2_Door_CAE_v4.pt
+训练数据：79829条，去长补短至100维，有归一化
+Super Parameters: 卷积核=8，步长=3，填充=3
+Loss Function: SmoothL1Loss()
+Train result: 100轮，收敛
+测试配置：倍率=20，阈值=3
+Test result: Not tested yet
+
