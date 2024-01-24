@@ -29,7 +29,8 @@ def save_csv(file_name, normal, index):
 
 
 def process(month):
-    os.chdir(pickle_path)
+    picklePath = fr'{rootPath}/{month}/pickle'
+    os.chdir(picklePath)
     file_name = f'PV_{floor}_Door_{month}'
     with open(file_name, 'rb') as f:
         dataset = pickle.load(f)
