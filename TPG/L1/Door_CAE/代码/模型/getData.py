@@ -29,7 +29,7 @@ def save_csv(file_name, signal, index):
 
 
 def process(month):
-    pickle_path = fr'E:\{bld}\{lift}\{month}\pickle'
+    pickle_path = fr'{rootPath}\{month}\pickle'
     os.chdir(pickle_path)
     file_name = f'{bld}_{lift}_Door_{month}'
     with open(file_name, 'rb') as f:
