@@ -22,9 +22,9 @@ mpl.rcParams['agg.path.chunksize'] = 10000
 
 pickle_path = r'E:\PV\T1L2\pro_Door\数据\pickle'
 watch_path = r'E:\PV\T1L2\pro_Door\观察'
-normal_path = r'E:\PV\T1L2\pro_Door\数据\normal'
+normal_path = r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\PVT\T1L2\Door_LAE\数据\normal'
 index_path = r'E:\PV\T1L2\pro_Door\数据\index'
-model_path = r'E:\PV\T1L2\pro_Door\模型'
+model_path = r'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\PVT\T1L2\Door_LAE\模型'
 
 
 threshold_max = 0.15
