@@ -21,16 +21,18 @@ warnings.filterwarnings('ignore')
 mpl.rcParams['agg.path.chunksize'] = 10000
 
 
+building = 'PVT'
 lift = 'T1L1'
 months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', '202308']
 
+rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\PVT\T1L1'
 pickle_path = fr'E:\PV\{lift}\pro_Door\数据\pickle'
 watch_path = fr'E:\PV\{lift}\pro_Door\观察'
-signal_path = fr'E:\PV\{lift}\pro_Door\数据\normal'
-index_path = fr'E:\PV\{lift}\pro_Door\数据\index'
-model_path = fr'E:\PV\{lift}\pro_Door\模型\v1'
-scatter_path = r'E:\QMH\L3\pro_Door\result\scatter'
-KDE_path = r'E:\QMH\L3\pro_Door\result\KDE'
+normal_path = fr'{rootPath}\Door_CAE\数据\normal'
+index_path = fr'{rootPath}\Door_CAE\数据\index'
+model_path = fr'{rootPath}\Door_CAE\模型'
+scatter_path = fr'{rootPath}\pro_Door\result\scatter'
+KDE_path = fr'{rootPath}\result\KDE'
 
 threshold_max = 0.2
 input_size = 25
