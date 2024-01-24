@@ -62,7 +62,7 @@ if __name__ == '__main__':
 
     # Set the current working directory
     os.chdir(model_path)
-    with open('PV_T1L1_Door_v1.pt', 'wb') as f:
+    with open('PV_T1L1_Door_v2.pt', 'wb') as f:
         torch.save(ai_model, f) 
     f.close()
 
@@ -77,5 +77,5 @@ if __name__ == '__main__':
     plt.grid(True)
     plt.tight_layout()
 
-    plt.savefig(f'PVT_T1L1_Door_v1.png')
+    plt.savefig(f'PVT_T1L1_Door_LAE_v2.png')
     plt.close('all')

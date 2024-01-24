@@ -28,9 +28,9 @@ months = ['202301', '202302', '202303', '202304', '202305', '202306', '202307', 
 rootPath = fr'E:\Unsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders\PVT\T1L1'
 pickle_path = fr'E:\PV\{lift}\pro_Door\数据\pickle'
 watch_path = fr'E:\PV\{lift}\pro_Door\观察'
-normal_path = fr'{rootPath}\Door_CAE\数据\normal'
-index_path = fr'{rootPath}\Door_CAE\数据\index'
-model_path = fr'{rootPath}\Door_CAE\模型'
+normal_path = fr'{rootPath}\Door_LAE\数据\normal'
+index_path = fr'{rootPath}\Door_LAE\数据\index'
+model_path = fr'{rootPath}\Door_LAE\模型'
 scatter_path = fr'{rootPath}\pro_Door\result\scatter'
 KDE_path = fr'{rootPath}\result\KDE'
 
