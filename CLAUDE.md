@@ -10,16 +10,16 @@ Unsupervised fault detection system for elevators using autoencoders, developed 
 
 - Python 3.9.13, PyTorch 2.1.0 (CUDA GPU), Windows 10
 - No package manager, build system, tests, CI/CD, or linter configs exist
-- Key dependencies: `torch`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `pymysql`, `pymongo`, `redis`, `tsmoothie`, `scipy`, `openpyxl`
+- Key dependencies: `torch`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `pymongo`, `redis`, `tsmoothie`, `scipy`, `openpyxl`
 
 ## Architecture
 
 Two main pipelines, both in `src/`:
 
 **Online pipeline** (real-time monitoring):
-- Entry: `OnlineTest_Start.py` — loads sensor data from MySQL/MongoDB/Redis, segments into cycles, applies Kalman filtering, runs anomaly detection with trained models
+- Entry: `OnlineTest_Start.py` — loads sensor data from MongoDB/Redis, segments into cycles, applies Kalman filtering, runs anomaly detection with trained models
 - Utilities: `utils_OnlineTest.py` (data loading, distance/velocity filtering)
-- DB config: `config.txt` (credentials), `ConstantUtil.py` (config loader), `MySqlUtil.py`, `MongoUtil.py`, `RedisUtil.py`
+- DB config: `config.txt` (credentials), `ConstantUtil.py` (config loader), `MongoUtil.py`, `RedisUtil.py`
 
 **Offline pipeline** (batch processing for training data prep):
 - Entry: `main_offlineSegment.py` — reads CSV files, segments elevator rides into car-motion and door-motion cycles, saves as pickle
@@ -33,7 +33,13 @@ Two main pipelines, both in `src/`:
 | `Motor_CAE/` | Conv1D AutoEncoder for traction motor |
 | `Brake_CAE/` | Conv1D AutoEncoder for brake coil |
 
-Each module contains: `model.py` (PyTorch model), `train.py` (training loop with Adam + MSE loss), `define.py` (hyperparameters/paths), `eval*.py` (evaluation + anomaly flagging). Model checkpoints are `.pt` files with version suffixes.
+Each module contains: `model.py` (PyTorch model), `train.py` (training loop with Adam + MSE loss), `define.py` (hyperparameters/paths), `eval*.py` (evaluation + anomaly flagging), and visualization scripts (`drawModel.py`/`plot.py`). Model checkpoints are `.pt` files with version suffixes.
+
+`Door_CAE/` also has Jupyter notebooks for interactive data exploration: `split.ipynb` (data segmentation), `makeData.ipynb` (data preparation), `eval&draw.ipynb` (evaluation + visualization), `drawModel.ipynb` (model architecture visualization), `unzip.ipynb`.
+
+## CAE Architecture Document
+
+`CAE.md` in the project root contains detailed architecture documentation for the 1D Convolutional AutoEncoder, including layer-by-layer tensor dimension derivations, hyperparameter tables for all three CAE variants (Brake/Door/Motor), and the anomaly scoring mechanism.
 
 ## Elevator Parameters
 

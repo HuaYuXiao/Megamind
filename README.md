@@ -1,34 +1,11 @@
 # ![logo](https://github.com/HuaYuXiao/Unsupervised-Fault-Detection-in-Elevators-Using-Autoencoders/assets/117464811/0cf45499-7ced-49d1-8bcb-212f83ce42a3) Unsupervised Fault Detection System in Elevators Using Autoencoders
 
-![HitCount](https://img.shields.io/endpoint?url=https%3A%2F%2Fhits.dwyl.com%2FHuaYuXiao%2FUnsupervised-Fault-Detection-System-in-Elevators-Using-Autoencoders.json%3Fcolor%3Dpink)
-![Static Badge](https://img.shields.io/badge/Python-3.9.13-3776AB?logo=python)
-![Static Badge](https://img.shields.io/badge/PyTorch-2.1.0-EE4C2C?logo=pypytorch)
-![Static Badge](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter)
-![Static Badge](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql)
 ![Static Badge](https://img.shields.io/badge/MongoDB-6.0-47A248?logo=mongodb)
 ![Static Badge](https://img.shields.io/badge/Redis-7.0-DC382D?logo=redis)
-![Static Badge](https://img.shields.io/badge/Windows_10-22H2-0078D6?logo=windows10)
-![Static Badge](https://img.shields.io/badge/License-CC0_1.0-lightgrey)
+![Static Badge](https://img.shields.io/badge/Python-3.9.13-3776AB?logo=python)
+![Static Badge](https://img.shields.io/badge/PyTorch-2.1.0-EE4C2C?logo=pypytorch)
 
 > 面向城市电梯运维场景的无监督异常检测系统，基于自研 1D 卷积自编码器（CNN AutoEncoder），实现门电机、牵引电机、制动器线圈三大核心部件的实时故障预警。
-
----
-
-## 目录
-
-- [项目简介](#项目简介)
-- [系统架构](#系统架构)
-- [核心特性](#核心特性)
-- [技术栈](#技术栈)
-- [数据流设计](#数据流设计)
-- [模型架构](#模型架构)
-- [性能基准](#性能基准)
-- [项目结构](#项目结构)
-- [电梯覆盖范围](#电梯覆盖范围)
-- [快速开始](#快速开始)
-- [使用说明](#使用说明)
-- [贡献指南](#贡献指南)
-- [许可证](#许可证)
 
 ---
 
@@ -87,16 +64,10 @@
 │  │  ─────────────────────  │    │  ─────────────────────   │             │
 │  │  持久化存储              │    │  热数据缓存              │             │
 │  │  180亿条历史记录         │    │  实时状态 & 最新数据     │             │
-│  │  按月分集合 (data_YYYYMM)│    │  电梯运行状态哈希表      │             │
-│  │  分片 + 副本集           │    │  结果ID/楼层/时间戳      │             │
+│  │  原生 timeseries 集合    │    │  电梯运行状态哈希表      │             │
+│  │  自动桶聚合 + 压缩       │    │  结果ID/楼层/时间戳      │             │
+│  │  设备元数据 & 测点配置   │    │                           │             │
 │  └─────────────────────────┘    └─────────────────────────┘             │
-│                                                                          │
-│  ┌─────────────────────────┐                                            │
-│  │      MySQL              │                                            │
-│  │  ─────────────────────  │                                            │
-│  │  设备元数据 & 测点配置   │                                            │
-│  │  电梯基础信息管理        │                                            │
-│  └─────────────────────────┘                                            │
 └──────────────────────────────┬───────────────────────────────────────────┘
                                ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
@@ -129,9 +100,8 @@
 
 - **MQTT Broker**：接收 RMU（远程监控单元）上传的传感器数据，支持 20Hz 采样率下的低延迟传输
 - **Kafka Cluster**：作为消息缓冲层，解耦生产者（传感器网关）与消费者（流处理引擎），保障高吞吐与消息可靠性
-- **MongoDB**：持久化存储全部历史数据，按月分集合（`data_YYYYMM`），支持分片与副本集扩展，累计存储 **180 亿条**记录
+- **MongoDB**：持久化存储全部历史数据，使用原生 timeseries Collection 自动桶聚合与压缩，支持分片与副本集扩展，累计存储 **180 亿条**记录
 - **Redis**：缓存电梯实时运行状态（`result_id`、`lift_id`、`floor_id`、`last_status`、时间窗口），供前端与告警服务低延迟查询
-- **MySQL**：存储设备元数据与测点配置，管理电梯基础信息
 
 ### 2. 自研 1D 卷积自编码器 — 去标签化异常检测
 
@@ -163,16 +133,15 @@
 |:---|:---|:---|
 | **数据采集** | MQTT | RMU 传感器数据实时接入 |
 | **消息队列** | Apache Kafka | 高吞吐消息缓冲与解耦 |
-| **持久化存储** | MongoDB (分片 + 副本集) | 180 亿条历史记录存储 |
-| **热数据缓存** | Redis | 电梯实时状态缓存 |
-| **元数据管理** | MySQL 8.0 | 设备与测点配置 |
+| **持久化存储** | MongoDB 6.0 (原生 timeseries + 分片 + 副本集) | 180 亿条历史记录 + 设备元数据 |
+| **热数据缓存** | Redis 7.0 | 电梯实时状态缓存 |
 | **深度学习** | PyTorch 2.1.0 (CUDA) | 1D 卷积自编码器模型训练与推理 |
 | **信号处理** | tsmoothie (KalmanSmoother) | 电流信号平滑滤波 |
 | **数据处理** | pandas, NumPy | 数据清洗、切分、特征工程 |
 | **可视化** | matplotlib, seaborn | 散点图、KDE 图、时序图 |
 | **模型评估** | scipy (gaussian_kde) | 核密度估计与异常评分 |
 | **结果导出** | openpyxl | Excel 异常报告生成 |
-| **数据库驱动** | pymysql, pymongo, redis-py | Python 数据库连接 |
+| **数据库驱动** | pymongo, redis-py | Python 数据库连接 |
 
 ---
 
@@ -228,8 +197,8 @@ MongoDB 实时数据查询
 ┌───────────────────────┐
 │   实时数据组装         │
 │   ─────────────────    │
-│   拼装 _id 查询        │  ← timestamp + point_id
-│   多测点并行查询       │  ← Motor, Brake, Safety, Door, Distance
+│   时间范围查询         │  ← ts + point_id
+│   批量测点查询         │  ← Motor, Brake, Safety, Door, Distance
 │   DataFrame 组装       │
 └───────────┬───────────┘
             ▼
@@ -345,7 +314,6 @@ Megamind/
 └── src/                               # 全部源代码
     ├── config.txt                     # 数据库连接配置
     ├── ConstantUtil.py                # 配置文件加载器
-    ├── MySqlUtil.py                   # MySQL 数据访问层
     ├── MongoUtil.py                   # MongoDB 数据访问层
     ├── RedisUtil.py                   # Redis 数据访问层
     ├── paras_lift.py                  # 25+ 部电梯的参数定义
@@ -462,7 +430,6 @@ Megamind/
 
 - Python 3.9.13
 - CUDA 11.x (推荐，用于 GPU 训练)
-- MySQL 8.0
 - MongoDB 6.0
 - Redis 7.0
 
@@ -471,7 +438,7 @@ Megamind/
 ```bash
 pip install torch==2.1.0+cu118 -f https://download.pytorch.org/whl/torch_stable.html
 pip install pandas numpy matplotlib seaborn
-pip install pymysql pymongo redis
+pip install pymongo redis
 pip install tsmoothie scipy openpyxl tqdm
 ```
 
@@ -480,10 +447,6 @@ pip install tsmoothie scipy openpyxl tqdm
 编辑 `src/config.txt`，填入实际的数据库连接信息：
 
 ```
-db_ip=<MySQL主机IP>
-db_user=<MySQL用户名>
-db_password=<MySQL密码>
-db_database=<MySQL数据库名>
 mongo_ip=<MongoDB主机IP>:<端口>
 mongo_user=<MongoDB用户名>
 mongo_password=<MongoDB密码>
@@ -518,7 +481,7 @@ directoryPath = "/path/to/csv/data/"  # CSV 数据目录
 以制动器 CAE 模型为例：
 
 ```bash
-cd src/Brake_CAE/代码
+cd src/Brake_CAE
 python train.py
 ```
 
@@ -538,7 +501,7 @@ threshold_max = 10   # 最大异常阈值
 ### 3. 异常检测评估
 
 ```bash
-cd src/Brake_CAE/代码
+cd src/Brake_CAE
 python "eval&draw.py"      # 评估 + 可视化
 python "eval&matrix.py"    # 混淆矩阵评估
 ```

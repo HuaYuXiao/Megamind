@@ -5,7 +5,6 @@ Created on Fri Oct  7 17:04:16 2022
 @author: SJ CHAI
 """
 
-import MySqlUtil
 import MongoUtil
 import RedisUtil
 
@@ -20,22 +19,11 @@ import seaborn as sns
 import matplotlib.dates as mdates
 #%% 定义。。
 
-meansObj={ 'dlcgq':['962712300012','962712300013','962712300014','962712300015','962712300016','962712300017',
+meansObj={ 'current':['962712300012','962712300013','962712300014','962712300015','962712300016','962712300017',
                     '962712300018','962712300022','962712300021','962712300025','962712300024','962712300028','962712300027'],
-             'jlcgq':['962712300019']}
+             'distance':['962712300019']}
 TITLES=['Time','Motor','Brake','Safety','Door','Resv-1','Resv-2','Resv-3','FFT-Motor Freq',
         'FFT-Motor Mag','FFT-Resv1 Freq','FFT-Resv1 Mag','FFT-Resv2 Freq','FFT-Resv2 Mag','Distance']
-
-def getPoints(stationId,devId,devType,means):
-    meanSql=""
-    for index in range(len(means)):
-        if index==0:
-            meanSql+=means[index]
-        else :
-            meanSql+=","+means[index]
-    sql="SELECT p.C0110_POINT_ID,p.C0110_FARM_TERM_NO FROM sys_m_point p,sys_m_device d WHERE p.C0003_DEVID=d.C0003_DEVID and p.C0002_STATION_NO="+'%d'%stationId+" and d.c0003_parent_id="+devId+" and d.C0003_DEVTYPE='"+devType+"' and p.C0029_MEASTYPEID in ("+meanSql+") order by p.sort"
-    #print(sql)
-    return  MySqlUtil.getData(sql)
 
 #获取时间点列表
 def getTimes(dateStr,num):
@@ -50,101 +38,53 @@ def getTimes(dateStr,num):
 
 
 def Load_Build_DataFrame(dateStr, paras, Lift_ID): # 从数据库抓取和组装数据
-    
+
     if dateStr=='' or len(dateStr)==0:
         nowTime = datetime.now()
     else:
         nowTime= datetime.strptime(dateStr,'%Y-%m-%d %H:%M:%S')
     times=getTimes(nowTime,1)
-    #获取电梯设备列表
-    #
-    # sql="SELECT d.`C0003_DEVID`,d.`C0003_DEVNAME`,d.`C0002_STATION_NO`,d.`C0002_STATION_NAME`,d.`c0003_field31`  FROM sys_m_device d WHERE c0003_devtype='dt' and c0003_field31 is not null  AND clean_flag IS NOT NULL AND clean_flag!=4 "
-    # sql="SELECT d.`C0003_DEVID`,d.`C0003_DEVNAME`,d.`C0002_STATION_NO`,d.`C0002_STATION_NAME`,d.`c0003_field31`  FROM sys_m_device d WHERE c0003_devtype='dt' and c0003_field31 is not null and C0003_DEVID=541434160882"
-    sql="SELECT d.`C0003_DEVID`,d.`C0003_DEVNAME`,d.`C0002_STATION_NO`,d.`C0002_STATION_NAME`,d.`c0003_field31`  FROM sys_m_device d WHERE c0003_devtype='dt' and c0003_field31 is not null and C0003_DEVID=" + str(Lift_ID)
-    
-    datas = MySqlUtil.getData(sql)
-    #meansObj = json.loads(MEANS_JSON)
-    #处理单个电梯设备
+
+    # 初始化 MongoDB 连接
     MongoUtil.MongodbModule.Init()
     RedisUtil.RedisUtil.Init()
-    
-    threads = []
-    for data in datas :
-        if (data[4] is  None or len(data[4]) == 0):
-            continue
-    
-        #print('thread')
-        # thread=threading.Thread(target=devThread,args=(data,times,nowTime))
-        # thread.start()
-        # threads.append(thread)
-        
-    
-        
-    collName = "data_" + nowTime.strftime("%Y%m")
-    
+
+    # 从 MongoDB 查询电梯设备信息
+    elevator = MongoUtil.MongodbModule.findElevator(Lift_ID)
+    if elevator is None or not elevator.get('module_name'):
+        raise ValueError("电梯设备未找到或 module_name 为空: " + str(Lift_ID))
+
     points = []
     frameData = {}
     timeStrs = []
     for time in times:
         timeStrs.append(
-            time[0:4] + "-" + time[4:6] + "-" + time[6:8] + " " + time[8:10] + ":" + time[10:12] + ":" + time[
-                                                                                                         12:14] + ":" + time[
-                                                                                                                        14:])
+            time[0:4] + "-" + time[4:6] + "-" + time[6:8] + " " + time[8:10] + ":" + time[10:12] + ":" + time[12:14] + ":" + time[14:])
     frameData['Time'] = timeStrs
+
+    # 从 MongoDB 查询测点列表
     for devtype in meansObj.keys():
         means = meansObj[devtype]
-        # 获取电梯设备的电流传感器、距离传感器设备的测点
-        tempPoints = getPoints(data[2], data[0], devtype, means)
-        for point in tempPoints:
-            points.append(point[0])
-    # 从mongodb中获取数据，拼装_id进行查询
-    for index in range(len(points)):
-        point = points[index]
-        ids = []
-        for time in times:
-            ids.append(time + "_" + '%d' % point)
-        mondata = MongoUtil.MongodbModule.findData("db_xgdt", collName, ids)
+        points.extend(MongoUtil.MongodbModule.findSensorPoints(Lift_ID, devtype, means))
+
+    # 计算时间范围，单次查询所有测点的时序数据
+    startTime = datetime.strptime(times[0], "%Y%m%d%H%M%S%f")
+    endTime = datetime.strptime(times[-1], "%Y%m%d%H%M%S%f")
+    mondata = MongoUtil.MongodbModule.findTimeSeries(points, startTime, endTime)
+
+    # 按测点组装 DataFrame 列
+    for index, point in enumerate(points):
         framKeyData = []
         for time in times:
-            if (time not in mondata):
+            ts_data = mondata.get(time)
+            if ts_data is None or point not in ts_data:
                 framKeyData.append(np.nan)
             else:
-                framKeyData.append(mondata[time]['value'])
-    
+                framKeyData.append(ts_data[point])
         frameData[TITLES[index + 1]] = framKeyData
-    # 组装为pandas 数据对象
+
     df = pd.DataFrame(frameData)
-    # print(df)    
-    
-    return df, data
-    
-# def Dist_Vel_Filter(df,V_max,a_max,P_min,P_max,T): #康哥提供的算法
-    
-#     i = 0   
-#     while i < len(df):
-#         if P_min < df['Distance'][i+1] < P_max:
-#             df['Velocity'][i+1] = np.abs(df['Distance'][i+1] - df['Distance'][i])/T
-            
-#             if df['Velocity'][i+1] < V_max:
-                
-#                 df['Accelerate'][i+1] = np.abs(2*(df['Distance'][i+1] - df['Distance'][i]-df['Velocity'][i]*T)/(T*T))
-                
-#                 if df['Accelerate'][i+1] < a_max:
-#                     df['Velocity'][i+1] = np.abs(df['Distance'][i+1] - df['Distance'][i])/T
-#                     df['Distance'][i+1] = df['Distance'][i] + (df['Velocity'][i]+df['Velocity'][i+1])*T/2
-                
-#                 else:
-#                     df['Velocity'][i+1] = df['Velocity'][i] + a_max*T
-                
-#             else:
-#                 df['Velocity'][i+1] = df['Velocity'][i]
-                
-            
-#         else: 
-#             df['Velocity'][i+1]=0 
-                
-    
-#     return df
+    return df, elevator
 
 
 # CHAI's method

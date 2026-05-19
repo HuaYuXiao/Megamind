@@ -11,8 +11,6 @@ os.chdir('C:/Users/SJ CHAI/Dropbox/Spyder_Dropbox/Elevator EMSD code/runErgatian
 # os.chdir('C:/Users/chais/Dropbox/Spyder_Dropbox/Elevator EMSD code/runErgatianScript/hkdtscripts')
 # os.chdir('C:/Users/sjcha/Dropbox/Spyder_Dropbox/Elevator EMSD code/runErgatianScript/hkdtscripts')
 
-import MySqlUtil
-import MongoUtil
 import RedisUtil
 
 from datetime import datetime,timedelta
@@ -55,11 +53,9 @@ paras = paras_QEBL8
 
 Lift_ID = paras['Lift_ID']
 
-df, data = Load_Build_DataFrame(dateStr, paras, Lift_ID) #从数据库直接读取数据
+df, elevator = Load_Build_DataFrame(dateStr, paras, Lift_ID) #从数据库直接读取数据
 
-
-
-module = importlib.import_module('devpy' + data[4])
+module = importlib.import_module('devpy' + elevator['module_name'])
 operation_class = getattr(module, "runMethod")
 result,CarSeg_Stats,DoorSeg_Stats = operation_class(df)
 print(result)    
