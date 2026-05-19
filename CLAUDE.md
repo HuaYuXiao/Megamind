@@ -1,0 +1,54 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+Unsupervised fault detection system for elevators using autoencoders, developed for Hong Kong's Electrical and Mechanical Services Department (EMSD). The system monitors three elevator components — Door Motor, Traction Motor, and Brake Coil — using 1D Convolutional AutoEncoder (CAE) architecture. Anomalies are detected via reconstruction error exceeding learned thresholds.
+
+## Tech Stack
+
+- Python 3.9.13, PyTorch 2.1.0 (CUDA GPU), Windows 10
+- No package manager, build system, tests, CI/CD, or linter configs exist
+- Key dependencies: `torch`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `pymysql`, `pymongo`, `redis`, `tsmoothie`, `scipy`, `openpyxl`
+
+## Architecture
+
+Two main pipelines, both in `src/`:
+
+**Online pipeline** (real-time monitoring):
+- Entry: `OnlineTest_Start.py` — loads sensor data from MySQL/MongoDB/Redis, segments into cycles, applies Kalman filtering, runs anomaly detection with trained models
+- Utilities: `utils_OnlineTest.py` (data loading, distance/velocity filtering)
+- DB config: `config.txt` (credentials), `ConstantUtil.py` (config loader), `MySqlUtil.py`, `MongoUtil.py`, `RedisUtil.py`
+
+**Offline pipeline** (batch processing for training data prep):
+- Entry: `main_offlineSegment.py` — reads CSV files, segments elevator rides into car-motion and door-motion cycles, saves as pickle
+- Utilities: `utils_offlineSegment.py` (segmentation + Kalman smoothing), `utils_ErgatianLifts.py`
+
+**Component modules** — each in its own directory under `src/`:
+
+| Directory | Architecture |
+|-----------|-------------|
+| `Door_CAE/` | Conv1D AutoEncoder for door motor |
+| `Motor_CAE/` | Conv1D AutoEncoder for traction motor |
+| `Brake_CAE/` | Conv1D AutoEncoder for brake coil |
+
+Each module contains: `model.py` (PyTorch model), `train.py` (training loop with Adam + MSE loss), `define.py` (hyperparameters/paths), `eval*.py` (evaluation + anomaly flagging). Model checkpoints are `.pt` files with version suffixes.
+
+## Elevator Parameters
+
+`paras_lift.py` defines per-elevator configuration dicts (25+ elevators across 10+ buildings: EMSD, WCH, PV, WPS, OBS, VTC, FSD, TPG, QMH, QEH, HWE). Each dict contains sensor ranges, floor positions, door waveform types, and anomaly thresholds. The naming convention is `paras_{Building}{LiftID}` (e.g., `paras_EMSDHQL08`, `paras_FSDL1`).
+
+## Sensor Data
+
+Columns: Time, Motor, Brake, Safety, Door, Resv-1, Resv-2, Resv-3, Distance (plus computed Velocity, FFT features). Data comes from RMU (Remote Monitoring Units) installed on elevators.
+
+## Running Scripts
+
+Scripts are run directly as standalone Python files. No orchestration framework. Each component's `train.py` and `eval*.py` have hardcoded file paths (typically `E:\` drive) that must be adjusted per environment.
+
+## Language Notes
+
+- Most variable names, comments, and docstrings are in Chinese
+- Directory names mix Chinese (`代码`, `模型`, `切分`) and English (`code`, `scripts`, `net`)
+- The README progress table tracks which building/lift/component combinations have been completed (CAE/VAE/TODO)

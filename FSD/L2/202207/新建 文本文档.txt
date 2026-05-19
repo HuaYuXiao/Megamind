@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "e:\FSD\L2\202207\main.py", line 53, in <module>
-    pickle.dump(DoorSeg_list1, f)
-MemoryError
