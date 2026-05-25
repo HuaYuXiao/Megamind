@@ -41,13 +41,26 @@ Each module contains: `model.py` (PyTorch model), `train.py` (training loop with
 
 `CAE.md` in the project root contains detailed architecture documentation for the 1D Convolutional AutoEncoder, including layer-by-layer tensor dimension derivations, hyperparameter tables for all three CAE variants (Brake/Door/Motor), and the anomaly scoring mechanism.
 
+## Database Architecture
+
+**MongoDB** (`db_xgdt` database):
+- `elevators` collection: device metadata, keyed by `lift_id` (e.g., `QEBL8`)
+- `sensor_points` collection: measurement point configs with `elevator_id`, `device_type`, `measurement_type_id`
+- `sensor_data` collection: timeseries data with `meta.point_id` and `ts` fields, stores 180 billion records
+
+**Redis** (db 1):
+- Hash keys store elevator runtime status: `result_id`, `lift_id`, `floor_id`, `last_status`, `period_start`, `period_end`, `post_time`, `is_reset`
+- Used for low-latency queries from frontend and alert services
+
+**Connection setup**: `MongoUtil.py` and `RedisUtil.py` are singleton modules. `ConstantUtil.py` loads credentials from `config.txt`. MongoDB authenticates via `admin` database; Redis uses connection pool.
+
 ## Elevator Parameters
 
 `paras_lift.py` defines per-elevator configuration dicts (25+ elevators across 10+ buildings: EMSD, WCH, PV, WPS, OBS, VTC, FSD, TPG, QMH, QEH, HWE). Each dict contains sensor ranges, floor positions, door waveform types, and anomaly thresholds. The naming convention is `paras_{Building}{LiftID}` (e.g., `paras_EMSDHQL08`, `paras_FSDL1`).
 
 ## Sensor Data
 
-Columns: Time, Motor, Brake, Safety, Door, Resv-1, Resv-2, Resv-3, Distance (plus computed Velocity, FFT features). Data comes from RMU (Remote Monitoring Units) installed on elevators.
+Columns: Time, Motor, Brake, Safety, Door, Resv-1, Resv-2, Resv-3, Distance (plus computed Velocity, FFT features). Data comes from RMU (Remote Monitoring Units) installed on elevators at 20Hz sampling rate.
 
 ## Running Scripts
 

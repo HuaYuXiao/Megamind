@@ -1,0 +1,25 @@
+# 核心框架
+torch==2.1.0+cu118
+
+# 数据处理
+pandas
+numpy
+scipy
+
+# 可视化
+matplotlib
+seaborn
+
+# 数据库
+pymongo
+redis
+
+# 消息队列
+kafka-python
+
+# 信号处理
+tsmoothie
+
+# 工具库
+openpyxl
+tqdm

@@ -1,12 +1,15 @@
-db_ip=47.242.188.37
-db_user=root
-db_password=rhxd@164
-db_database=db_xgdt
-mongo_ip=47.242.188.37:27000
+# MongoDB 配置
+mongo_ip=localhost:27017
 mongo_user=admin
-mongo_password=rhxd1234
+mongo_password=your_mongodb_password
 
-redis_ip=47.242.188.37
-redis_port=6300
-redis_db=0
-redis_password=rhxd1234
+# Redis 配置
+redis_ip=localhost
+redis_port=6379
+redis_db=1
+redis_password=your_redis_password
+
+# Kafka 配置
+kafka_bootstrap_servers=localhost:9092
+kafka_topic=elevator_status_change
+kafka_group_id=cache_sync_group
